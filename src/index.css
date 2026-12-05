@@ -76,7 +76,7 @@
 
   .btn {
     @apply relative inline-flex select-none items-center justify-center gap-2 overflow-hidden
-      px-7 py-4 font-display text-[0.78rem] font-bold uppercase tracking-[0.16em]
+      rounded-full px-7 py-4 font-display text-[0.78rem] font-bold uppercase tracking-[0.16em]
       transition-[background-color,color,transform,box-shadow] duration-300
       disabled:pointer-events-none disabled:opacity-50;
   }

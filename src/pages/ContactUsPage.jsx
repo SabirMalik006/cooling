@@ -1,13 +1,11 @@
 import { useRef } from 'react';
-import { ArrowUpRight, CalendarCheck, ClipboardList, Clock3, Phone, ShieldCheck } from 'lucide-react';
+import { ArrowDown, CalendarCheck, ClipboardList, ShieldCheck } from 'lucide-react';
 
 import useReveals from '../animations/useReveals';
 import useReducedMotion from '../hooks/useReducedMotion';
 import ServiceRequestForm from '../components/layout/ServiceRequestForm';
 import ServiceAreasMarquee from '../components/sections/ServiceAreasMarquee';
 import LocationSection from '../components/sections/LocationSection';
-import ContactCoverageSection from '../components/sections/ContactCoverageSection';
-import { siteConfig } from '../data/siteConfig';
 
 const HIGHLIGHTS = [
   {
@@ -30,7 +28,16 @@ const HIGHLIGHTS = [
 export default function ContactUsPage() {
   const rootRef = useRef(null);
   const reduced = useReducedMotion();
-  const phoneHref = siteConfig.phone ? `tel:${siteConfig.phone.replace(/[^\d+]/g, '')}` : null;
+
+  const scrollToForm = () => {
+    const section = document.getElementById('request-service');
+    if (!section) return;
+    section.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    const firstField = section.querySelector('input, select, textarea');
+    if (firstField) {
+      window.setTimeout(() => firstField.focus({ preventScroll: true }), reduced ? 0 : 700);
+    }
+  };
 
   useReveals(rootRef, { reduced, start: 'top 88%' });
 
@@ -93,7 +100,9 @@ export default function ContactUsPage() {
 
               <p className="fade-up mt-6 max-w-[52ch] text-[1rem] leading-[1.75] text-white/85 drop-shadow-[0_2px_10px_rgba(8,23,47,0.45)] sm:text-[1.06rem]">
                 Tell us what your space needs and choose the service that fits. We review every
-                request and come back with clear next steps — no autoresponders, no guesswork.
+                request and come back with clear next steps — no autoresponders, no guesswork. To
+                get our services in your town, fill out the form below and we&apos;ll take it from
+                there.
               </p>
 
               <div
@@ -101,57 +110,28 @@ export default function ContactUsPage() {
                 className="fade-up mt-9 h-px w-full max-w-[30rem] bg-gradient-to-r from-white/25 via-white/10 to-transparent"
               />
 
-              <div className="fade-up mt-7 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-                {phoneHref && siteConfig.phone && (
-                  <a
-                    href={phoneHref}
-                    aria-label={`Call ${siteConfig.name} at ${siteConfig.phone}`}
-                    className="group relative inline-flex shrink-0 items-center gap-3.5 overflow-hidden rounded-full border border-white/20 bg-gradient-to-br from-[#FF7518] via-iso-orange to-[#D0490A] py-2 pl-2 pr-6 shadow-[0_20px_45px_-20px_rgba(244,90,10,0.85),inset_0_1px_0_0_rgba(255,255,255,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_26px_55px_-20px_rgba(244,90,10,0.95),inset_0_1px_0_0_rgba(255,255,255,0.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              <div className="fade-up mt-7 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                  <button
+                    type="button"
+                    onClick={scrollToForm}
+                    className="group relative inline-flex shrink-0 items-center gap-3 self-start overflow-hidden rounded-full border border-white/25 bg-white/10 py-2 pl-5 pr-2.5 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.6),inset_0_1px_0_0_rgba(255,255,255,0.18)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-white/45 hover:bg-white/[0.16] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:self-auto"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -inset-y-10 -left-1/3 w-1/3 rotate-12 bg-white/25 blur-lg transition-transform duration-700 ease-out group-hover:translate-x-[520%]"
-                    />
-
-                    <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/15 ring-1 ring-white/35 backdrop-blur-sm transition duration-300 group-hover:bg-white/25">
-                      <Phone className="h-[1.05rem] w-[1.05rem] text-white" aria-hidden="true" />
-                      <span
+                    <span className="relative font-display text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-white">
+                      Fill contact form
+                    </span>
+                    <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-iso-orange text-white shadow-[0_12px_28px_-12px_rgba(244,90,10,0.9)] transition duration-300 group-hover:shadow-[0_16px_34px_-12px_rgba(244,90,10,1)]">
+                      <ArrowDown
+                        className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                        strokeWidth={2.2}
                         aria-hidden="true"
-                        className="absolute inset-0 rounded-full ring-1 ring-white/40 transition duration-500 group-hover:scale-110 group-hover:opacity-0"
                       />
                     </span>
-
-                    <span className="relative flex flex-col items-start leading-none">
-                      <span className="text-[0.52rem] font-semibold uppercase tracking-[0.26em] text-white/80">
-                        Call now
-                      </span>
-                      <span className="mt-1.5 font-display text-[1.02rem] font-bold tabular-nums tracking-[0.04em] text-white">
-                        {siteConfig.phone}
-                      </span>
-                    </span>
-
-                    <ArrowUpRight
-                      className="relative ml-0.5 h-4 w-4 text-white/70 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
-                      aria-hidden="true"
-                    />
-                  </a>
-                )}
-
-                <ul className="flex flex-col gap-2.5 text-[0.72rem] uppercase tracking-[0.16em] text-white/75 sm:items-start">
-                  <li className="inline-flex items-center gap-2.5">
-                    <Clock3 className="h-4 w-4 shrink-0 text-iso-blue" aria-hidden="true" />
-                    Straightforward follow-up
-                  </li>
-                  <li className="inline-flex items-center gap-2.5">
-                    <span className="h-2 w-2 shrink-0 rounded-full bg-iso-orange" aria-hidden="true" />
-                    Heating &amp; cooling
-                  </li>
-                </ul>
+                  </button>
               </div>
             </div>
 
             <div className="fade-up lg:col-span-5">
-              <div className="relative overflow-hidden rounded-sm border border-white/15 bg-white/[0.08] shadow-[0_30px_80px_-45px_rgba(0,0,0,0.7)] backdrop-blur-md">
+              <div className="group relative overflow-hidden rounded-lg border border-white/15 bg-gradient-to-b from-white/[0.12] to-white/[0.06] shadow-[0_30px_80px_-45px_rgba(0,0,0,0.7)] backdrop-blur-md transition duration-500 hover:border-white/25">
                 <div
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-[3px]"
@@ -161,39 +141,53 @@ export default function ContactUsPage() {
                   aria-hidden="true"
                   className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-iso-blue/20 blur-2xl"
                 />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-16 -left-16 h-44 w-44 rounded-full bg-iso-orange/15 blur-2xl"
+                />
 
-                <div className="relative flex items-center justify-between gap-4 border-b border-white/10 px-6 py-5 sm:px-7">
-                  <p className="font-display text-[0.6rem] font-semibold uppercase tracking-wide2 text-iso-blue">
-                    How it works
-                  </p>
-                  <span className="border border-white/15 bg-white/5 px-2.5 py-1 font-display text-[0.56rem] font-semibold uppercase tracking-[0.16em] text-white/60">
+                <div className="relative flex items-center justify-between gap-4 border-b border-white/12 px-6 py-5 sm:px-7">
+                  <div className="flex items-center gap-2.5">
+                    <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                      {!reduced && (
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-iso-orange opacity-70" />
+                      )}
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-iso-orange" />
+                    </span>
+                    <p className="font-display text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-white">
+                      How it works
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-full border border-iso-orange/40 bg-iso-orange/15 px-3 py-1 font-display text-[0.56rem] font-semibold uppercase tracking-[0.16em] text-iso-orange">
                     3 steps
                   </span>
                 </div>
 
-                <ol className="relative px-6 py-6 sm:px-7">
+                <ol className="relative px-4 py-5 sm:px-5 sm:py-6">
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-12 left-[2.75rem] top-12 w-px bg-gradient-to-b from-iso-orange/50 via-white/20 to-transparent sm:left-[3rem]"
+                    className="absolute bottom-12 left-[2.6rem] top-12 w-px bg-gradient-to-b from-iso-orange/60 via-white/25 to-transparent sm:left-[2.9rem]"
                   />
                   {HIGHLIGHTS.map((item, index) => {
                     const Icon = item.icon;
                     return (
                       <li
                         key={item.title}
-                        className={`relative flex gap-4 ${index > 0 ? 'mt-6 border-t border-white/[0.07] pt-6' : ''}`}
+                        className={`relative -mx-2 flex gap-4 rounded-md px-2 py-2 transition duration-300 hover:bg-white/[0.07] ${
+                          index > 0 ? 'mt-4 border-t border-white/[0.08] pt-5' : ''
+                        }`}
                       >
-                        <span className="relative z-10 mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 bg-navy-deep text-iso-orange shadow-[0_0_0_4px_rgba(8,23,47,0.55)]">
-                          <Icon className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                        <span className="relative z-10 mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-full border border-iso-orange/45 bg-navy-deep text-iso-orange shadow-[0_0_0_4px_rgba(8,23,47,0.7),0_0_24px_-6px_rgba(244,90,10,0.55)] transition duration-300 group-hover:border-iso-orange/70">
+                          <Icon className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.8} aria-hidden="true" />
                         </span>
-                        <div className="pt-0.5">
-                          <p className="font-display text-[0.56rem] font-semibold uppercase tracking-[0.18em] text-white/50">
+                        <div className="min-w-0 pt-0.5">
+                          <p className="font-display text-[0.56rem] font-semibold uppercase tracking-[0.18em] text-iso-orange/85">
                             Step {String(index + 1).padStart(2, '0')}
                           </p>
-                          <h2 className="mt-1 text-[1rem] font-semibold leading-snug text-white">
+                          <h2 className="mt-1 font-display text-[1.05rem] font-bold leading-snug text-white">
                             {item.title}
                           </h2>
-                          <p className="mt-1.5 text-[0.86rem] leading-[1.65] text-white/[0.72]">
+                          <p className="mt-1.5 text-[0.88rem] leading-[1.65] text-white/[0.78]">
                             {item.body}
                           </p>
                         </div>
@@ -209,14 +203,12 @@ export default function ContactUsPage() {
 
       <ServiceAreasMarquee />
 
-      <ContactCoverageSection />
-
       <LocationSection />
 
       <section
         id="request-service"
         aria-label="Service request"
-        className="relative overflow-hidden bg-iso-soft-white py-10 sm:py-12 lg:py-16"
+        className="relative scroll-mt-24 overflow-hidden bg-iso-soft-white py-8 sm:py-10 lg:py-12"
       >
         <div
           aria-hidden="true"

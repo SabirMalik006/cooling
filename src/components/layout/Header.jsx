@@ -148,30 +148,30 @@ export default function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {siteConfig.phone && (
               <a
                 href={`tel:${siteConfig.phone.replace(/[^+\d]/g, '')}`}
                 aria-label={`Call ${siteConfig.name} at ${siteConfig.phone}`}
-                className={`group inline-flex items-center gap-2.5 border p-1.5 transition-colors duration-300 lg:py-1.5 lg:pl-1.5 lg:pr-3.5 ${
+                className={`group inline-flex items-center gap-2.5 rounded-full border py-1.5 pl-1.5 pr-1.5 transition-colors duration-300 sm:pr-4 ${
                   overHero
-                    ? 'border-white/25 hover:border-white/50 hover:bg-white/10'
+                    ? 'border-white/25 hover:border-white/55 hover:bg-white/10'
                     : 'border-navy/15 hover:border-navy/35 hover:bg-navy/[0.04]'
                 }`}
               >
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-iso-orange text-white shadow-[0_6px_16px_-8px_rgba(244,90,10,0.9)] transition group-hover:bg-[#d44e06]">
-                  <Phone className="h-[0.9rem] w-[0.9rem]" aria-hidden="true" />
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-iso-orange text-white shadow-[0_6px_16px_-8px_rgba(244,90,10,0.9)] transition group-hover:bg-[#d44e06] group-hover:shadow-[0_8px_20px_-8px_rgba(244,90,10,1)]">
+                  <Phone className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
                 </span>
-                <span className="hidden flex-col items-start leading-none lg:flex">
+                <span className="hidden flex-col items-start leading-none sm:flex">
                   <span
-                    className={`text-[0.5rem] font-semibold uppercase tracking-[0.22em] ${
+                    className={`text-[0.48rem] font-semibold uppercase tracking-[0.22em] ${
                       overHero ? 'text-white/60' : 'text-iso-charcoal/60'
                     }`}
                   >
                     Call now
                   </span>
                   <span
-                    className={`mt-1.5 font-display text-[0.76rem] font-bold tracking-[0.06em] ${
+                    className={`mt-1 font-display text-[0.74rem] font-bold tracking-[0.06em] ${
                       overHero ? 'text-white' : 'text-navy'
                     }`}
                   >
@@ -181,7 +181,11 @@ export default function Header() {
               </a>
             )}
 
-            <Button href={siteConfig.cta.primary.href} variant="primary" className="hidden sm:inline-flex">
+            <Button
+              href={siteConfig.cta.primary.href}
+              variant="primary"
+              className="hidden rounded-full px-5 py-3 text-[0.7rem] tracking-[0.14em] sm:inline-flex lg:px-6"
+            >
               {siteConfig.cta.primary.label}
             </Button>
 
@@ -192,10 +196,10 @@ export default function Header() {
               aria-label="Open menu"
               aria-expanded={open}
               aria-controls="mobile-navigation"
-              className={`grid h-11 w-11 place-items-center border transition xl:hidden ${
+              className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border transition xl:hidden ${
                 overHero
-                  ? 'border-white/30 text-white hover:border-white/70'
-                  : 'border-navy/20 text-navy hover:border-navy/60'
+                  ? 'border-white/30 text-white hover:border-white/70 hover:bg-white/10'
+                  : 'border-navy/20 text-navy hover:border-navy/60 hover:bg-navy/[0.04]'
               }`}
             >
               <Menu className="h-5 w-5" aria-hidden="true" />

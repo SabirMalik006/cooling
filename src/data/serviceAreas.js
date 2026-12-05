@@ -69,17 +69,15 @@ export const serviceAreasSorted = [...serviceAreas].sort((a, b) =>
 export const serviceAreaCount = serviceAreas.length;
 
 export const coverageRegions = [
-  { label: 'Maryland', note: 'Anne Arundel, Baltimore, Howard, PG & beyond' },
-  { label: 'Washington, DC', note: 'District-wide residential & light commercial' },
-  { label: 'Northern Virginia', note: 'Alexandria, Arlington, Fairfax & Loudoun' },
-  { label: 'Delaware', note: 'New Castle, Kent & Sussex counties' },
-  { label: 'Pennsylvania', note: 'York, Adams & Lancaster county line' },
+  { label: 'Maryland', note: 'Baltimore, Columbia & Annapolis' },
+  { label: 'Washington, DC', note: 'Capitol Hill, Georgetown & Dupont Circle' },
+  { label: 'Virginia', note: 'Arlington, Alexandria & Fairfax' },
 ];
 
 export const coverageNote =
   'Coverage outside our Millersville base is confirmed for each request — tell us your ZIP code and we will let you know.';
 
-export const coverageLead = `From our Millersville base we take heating and cooling requests across ${coverageRegions.length} regions and ${serviceAreaCount}+ named communities. Find your town below, or send your ZIP and we will confirm coverage.`;
+export const coverageLead = `From our Millersville base we take heating and cooling requests across ${coverageRegions.length} regions. Find your town below, or send your ZIP and we will confirm coverage.`;
 
 export default {
   hq,

@@ -7,14 +7,13 @@ import { siteConfig } from '../../data/siteConfig';
 import {
   coverageLead,
   coverageRegions,
-  serviceAreaCount,
   serviceAreasSorted,
 } from '../../data/serviceAreas';
 import SectionHeading from '../ui/SectionHeading';
 import Button from '../ui/Button';
 
 const STATS = [
-  { value: `${serviceAreaCount}+`, label: 'Communities covered' },
+  { value: 'ZIP', label: 'Confirmed first' },
   { value: `${coverageRegions.length}`, label: 'Regions served' },
   { value: '1', label: 'Local Millersville base' },
 ];
@@ -60,7 +59,7 @@ export default function ServiceCoverageSection() {
               tone="light"
               id="coverage-heading"
               eyebrow="Service Coverage"
-              lines={[`${serviceAreaCount}+ communities.`, 'One local team.']}
+              lines={['Local communities.', 'One local team.']}
               lead={coverageLead}
             />
           </div>
@@ -143,7 +142,7 @@ export default function ServiceCoverageSection() {
                 </p>
                 <span className="inline-flex items-center gap-2 border border-white/15 bg-white/5 px-2.5 py-1 font-display text-[0.56rem] font-semibold uppercase tracking-[0.16em] text-white/60">
                   <MapPin className="h-3 w-3 text-iso-orange" aria-hidden="true" />
-                  {serviceAreaCount} listed
+                  All listed
                 </span>
               </div>
 

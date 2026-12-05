@@ -35,7 +35,7 @@ export const siteConfig = {
     { label: 'Home', href: '/' },
     { label: 'About Us', href: '/about' },
     { label: 'Services', href: '/#services' },
-    { label: 'Service Areas', href: '/#service-areas' },
+    { label: 'Service Areas', href: '/service-areas' },
   ],
 
   social: [],

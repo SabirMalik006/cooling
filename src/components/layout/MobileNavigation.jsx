@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { X } from 'lucide-react';
+import { Phone, X } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import Button from '../ui/Button';
 
@@ -46,7 +46,7 @@ export default function MobileNavigation({ open, onClose, activeHref }) {
               type="button"
               onClick={onClose}
               aria-label="Close menu"
-              className="grid h-11 w-11 place-items-center border border-white/20 text-white transition hover:border-white/60"
+              className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-white transition hover:border-white/60 hover:bg-white/10"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -84,12 +84,38 @@ export default function MobileNavigation({ open, onClose, activeHref }) {
             variants={itemVariants}
             initial="hidden"
             animate="show"
-            className="mt-10 flex flex-col gap-4"
+            className="mt-10 flex flex-col gap-3"
           >
-            <Button href={siteConfig.cta.primary.href} onClick={onClose} variant="primary">
+            {siteConfig.phone && (
+              <a
+                href={`tel:${siteConfig.phone.replace(/[^+\d]/g, '')}`}
+                aria-label={`Call ${siteConfig.name} at ${siteConfig.phone}`}
+                className="group inline-flex items-center gap-3 self-start rounded-full border border-white/25 py-1.5 pl-1.5 pr-5 transition-colors hover:border-white/60 hover:bg-white/10"
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-iso-orange text-white shadow-[0_6px_16px_-8px_rgba(244,90,10,0.9)] transition group-hover:bg-[#d44e06]">
+                  <Phone className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+                </span>
+                <span className="flex flex-col items-start leading-none">
+                  <span className="text-[0.5rem] font-semibold uppercase tracking-[0.22em] text-white/55">
+                    Call now
+                  </span>
+                  <span className="mt-1.5 font-display text-[0.82rem] font-bold tracking-[0.06em] text-white">
+                    {siteConfig.phone}
+                  </span>
+                </span>
+              </a>
+            )}
+
+            <Button
+              href={siteConfig.cta.primary.href}
+              onClick={onClose}
+              variant="primary"
+              className="rounded-full px-6 py-3.5"
+            >
               {siteConfig.cta.primary.label}
             </Button>
-            <p className="text-sm leading-relaxed text-white/55">
+
+            <p className="mt-1 text-sm leading-relaxed text-white/55">
               {siteConfig.address.line1}
               <br />
               {siteConfig.address.line2}

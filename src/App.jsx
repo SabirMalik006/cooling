@@ -7,11 +7,14 @@ import Footer from './components/layout/Footer';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ContactUsPage from './pages/ContactUsPage';
+import ServiceAreasPage from './pages/ServiceAreasPage';
+import AdminPage from './pages/AdminPage';
 
 function RoutesWithScroll() {
   useScrollToHash();
 
   const { pathname } = useLocation();
+  const isAdmin = pathname.startsWith('/admin');
 
   useEffect(() => {
     const timer = window.setTimeout(() => ScrollTrigger.refresh(), 350);
@@ -20,15 +23,18 @@ function RoutesWithScroll() {
 
   return (
     <>
+      {!isAdmin && <Header />}
       <main id="main">
         <Routes>
+          <Route path="/admin/*" element={<AdminPage />} />
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact-us" element={<ContactUsPage />} />
+          <Route path="/service-areas" element={<ServiceAreasPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>
-      <Footer />
+      {!isAdmin && <Footer />}
     </>
   );
 }
@@ -51,7 +57,6 @@ export default function App() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <Header />
       <RoutesWithScroll />
     </BrowserRouter>
   );

@@ -1,7 +1,7 @@
-import { MapPin, Phone } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 
 import { siteConfig } from '../../data/siteConfig';
-import { coverageRegions, serviceAreaCount } from '../../data/serviceAreas';
+import { coverageRegions } from '../../data/serviceAreas';
 import SectionHeading from '../ui/SectionHeading';
 import Button from '../ui/Button';
 
@@ -11,14 +11,12 @@ const COVERAGE_MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(
 )}&z=9&output=embed`;
 
 const STATS = [
-  { value: `${serviceAreaCount}+`, label: 'Communities' },
+  { value: 'ZIP', label: 'Confirmed first' },
   { value: String(coverageRegions.length), label: 'Regions' },
   { value: '1', label: 'Local base' },
 ];
 
-export default function ContactCoverageSection() {
-  const phoneHref = siteConfig.phone ? `tel:${siteConfig.phone.replace(/[^\d+]/g, '')}` : null;
-
+export default function ContactCoverageSection({ requestHref = '#request-service' }) {
   return (
     <section
       id="coverage"
@@ -34,7 +32,7 @@ export default function ContactCoverageSection() {
               id="contact-coverage-heading"
               eyebrow="Proudly serving our community"
               lines={['Proudly Serving', 'These Local Areas']}
-              lead={`${coverageRegions.length} regions and ${serviceAreaCount}+ named communities, all handled from our ${siteConfig.address.city} base — coverage is confirmed with your ZIP before anything is booked.`}
+              lead={`${coverageRegions.length} regions, all handled from our ${siteConfig.address.city} base — coverage is confirmed with your ZIP before anything is booked.`}
               className="max-w-[32rem]"
             />
 
@@ -55,18 +53,9 @@ export default function ContactCoverageSection() {
             </dl>
 
             <div className="fade-up mt-auto flex flex-col gap-3 pt-7 sm:flex-row sm:flex-wrap sm:items-center">
-              <Button href="#request-service" className="whitespace-nowrap">
+              <Button href={requestHref} className="whitespace-nowrap">
                 Request service
               </Button>
-              {phoneHref && siteConfig.phone && (
-                <a
-                  href={phoneHref}
-                  className="inline-flex items-center gap-2.5 whitespace-nowrap border border-navy/20 px-4 py-3 font-display text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-navy/80 transition hover:border-navy/50 hover:text-navy"
-                >
-                  <Phone className="h-4 w-4 text-iso-orange" aria-hidden="true" />
-                  {siteConfig.phone}
-                </a>
-              )}
             </div>
           </div>
 
@@ -122,7 +111,7 @@ export default function ContactCoverageSection() {
             <p className="mt-2.5 text-[0.72rem] leading-relaxed text-iso-charcoal/60">
               Don’t see your town?{' '}
               <a
-                href="#request-service"
+                href={requestHref}
                 className="font-semibold text-iso-orange transition hover:text-navy"
               >
                 Send your ZIP →

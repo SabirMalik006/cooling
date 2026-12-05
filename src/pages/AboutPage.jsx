@@ -10,21 +10,18 @@ import {
   Quote,
   Target,
   Truck,
-  Users,
 } from 'lucide-react';
 import useReveals from '../animations/useReveals';
 import useReducedMotion from '../hooks/useReducedMotion';
 import { siteConfig } from '../data/siteConfig';
 import { activeServices } from '../data/services';
-import { coverageRegions, hq, serviceAreaCount } from '../data/serviceAreas';
+import { coverageRegions, hq } from '../data/serviceAreas';
 import Button from '../components/ui/Button';
 import ownerPortrait from '../assets/img/owner-portrait.jpg';
 import technicianImage from '../assets/img/why-technician.jpg';
 import interiorImage from '../assets/img/why-interior.jpg';
 import equipmentRoof from '../assets/img/equipment-roof.jpg';
 import heatPump from '../assets/img/heat-pump.jpg';
-import airflowFans from '../assets/img/airflow-fans.jpg';
-import homeExterior from '../assets/img/home-exterior.jpg';
 
 function StatCounter({ value, suffix = '', label }) {
   const ref = useRef(null);
@@ -93,8 +90,8 @@ function StatCounter({ value, suffix = '', label }) {
 }
 
 const COMPANY_STATS = [
-  { value: serviceAreaCount, suffix: '+', label: 'Communities covered' },
-  { value: coverageRegions.length, label: 'Regions served' },
+  { value: coverageRegions.length, label: 'Regions Served' },
+  { value: 365, label: 'Days of Comfort' },
   { value: activeServices.length, label: 'Service categories' },
   { value: 1, label: 'Local base' },
 ];
@@ -103,7 +100,7 @@ const COVERAGE_POINTS = [
   {
     icon: MapPin,
     title: 'Regional coverage',
-    body: 'Homes and light commercial spaces across Maryland, Washington, DC and Northern Virginia — with Delaware and Pennsylvania confirmed request by request.',
+    body: 'Homes and light commercial spaces across Maryland, Washington, DC and Virginia — with every request confirmed against our Millersville base before it is booked.',
   },
   {
     icon: BadgeCheck,
@@ -135,9 +132,9 @@ const OWNER = {
   years: '20+',
   yearsLabel: 'Years in the trade',
   intro:
-    'ISO Mechanical started the way most good trades do: one owner, one van, and a habit of finishing what he started. He spent his early years on installs and service calls around Anne Arundel County before building the company around a rule he still repeats — diagnose first, explain honestly, then recommend.',
+    'ISO Mechanical started the way most good trades do: one owner, one van, and a habit of finishing what he started. After years on installs and service calls around Anne Arundel County, he built the company around one rule — diagnose first, explain honestly, then recommend.',
   quote: 'A system should make sense to the person paying for it.',
-  body: 'Today he still reviews plans and walks the jobs that need a second set of eyes, working directly with homeowners and property managers across Maryland, Washington, DC and Northern Virginia. No call centre, no script — the person who answers for the work is the person who signs off on it.',
+  body: 'Today he still reviews plans and walks the jobs that need a second look, working directly with homeowners and property managers across Maryland, DC and Virginia. No call centre, no script — the person who answers for the work signs off on it.',
   credentials: ['Licensed & insured', '20+ years in heating & cooling', 'Based in Millersville, MD'],
 };
 
@@ -156,29 +153,6 @@ const MISSION_PILLARS = [
     icon: HeartHandshake,
     title: 'Care that lasts',
     body: 'A job is finished when the system performs and the customer understands it — with follow-through that does not end at the door.',
-  },
-];
-
-const TEAM_CARDS = [
-  {
-    image: technicianImage,
-    title: 'On-site specialists',
-    body: 'Experienced hands on every visit, focused on careful diagnosis and workmanship you can rely on.',
-  },
-  {
-    image: equipmentRoof,
-    title: 'Installation & equipment',
-    body: 'From rooftop units to indoor systems, we plan and handle equipment with precision and respect for the property.',
-  },
-  {
-    image: airflowFans,
-    title: 'Airflow & performance',
-    body: 'Comfort depends on balance — we look at distribution, airflow and system behaviour, not just the box on the wall.',
-  },
-  {
-    image: homeExterior,
-    title: 'Homes & properties',
-    body: 'Serving homeowners and property managers with a team that treats every space like it has to keep running.',
   },
 ];
 
@@ -258,7 +232,7 @@ export default function AboutPage() {
               </li>
               <li className="flex items-center gap-2">
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-iso-blue" />
-                {serviceAreaCount}+ communities
+                Local communities
               </li>
               <li className="flex items-center gap-2">
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-iso-orange" />
@@ -362,12 +336,12 @@ export default function AboutPage() {
               <p className="fade-up mt-4 max-w-[54ch] text-[0.98rem] leading-[1.8] text-iso-charcoal/70">
                 Every space behaves differently. A south-facing room, an older duct run, a building
                 with a busy schedule — the right heating and cooling solution reflects how the space
-                is used, not a template. That is the standard ISO Mechanical works to, from{' '}
-                {hq.city}, {hq.stateAbbr} across {coverageRegions.length} regions and{' '}
-                {serviceAreaCount}+ named communities.
+                is used, not a template. That is the standard ISO Mechanical upholds, delivering
+                reliable heating and cooling solutions from our base in {hq.city}, {hq.stateAbbr},
+                to communities across Maryland, Washington, D.C., and Virginia.
               </p>
 
-              <div className="fade-up mt-8 flex flex-wrap items-end gap-x-8 gap-y-5">
+              <div className="fade-up mt-8">
                 <address className="border-l-2 border-iso-orange pl-4 not-italic">
                   <p className="font-display text-[0.56rem] font-semibold uppercase tracking-wide2 text-navy/50">
                     Based in
@@ -378,10 +352,6 @@ export default function AboutPage() {
                     {siteConfig.address.line2}
                   </p>
                 </address>
-
-                <Button href="/contact-us" variant="dark">
-                  Talk to Us
-                </Button>
               </div>
             </div>
 
@@ -451,7 +421,7 @@ export default function AboutPage() {
       <section
         id="service-locations"
         aria-labelledby="coverage-heading"
-        className="relative isolate overflow-hidden bg-navy-deep py-16 text-white sm:py-20 lg:py-24"
+        className="relative isolate overflow-hidden bg-navy-deep py-12 text-white sm:py-14 lg:py-16"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -left-32 -top-24 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(64,136,204,0.28),transparent_68%)] blur-3xl" />
@@ -470,7 +440,7 @@ export default function AboutPage() {
 
               <h2
                 id="coverage-heading"
-                className="mt-5 max-w-[24ch] text-[clamp(1.62rem,3.9vw,3rem)] font-bold leading-[1.06] tracking-tight text-white"
+                className="mt-4 max-w-[24ch] text-[clamp(1.5rem,3.2vw,2.5rem)] font-bold leading-[1.08] tracking-tight text-white"
               >
                 <span className="reveal-line">
                   <span>Heating and cooling across</span>
@@ -481,8 +451,8 @@ export default function AboutPage() {
               </h2>
             </div>
 
-            <div className="lg:col-span-5 lg:pb-2">
-              <p className="fade-up max-w-[46ch] text-[0.98rem] leading-[1.8] text-white/70">
+            <div className="lg:col-span-5 lg:pb-1">
+              <p className="fade-up max-w-[46ch] text-[0.92rem] leading-[1.7] text-white/70">
                 Residential and light commercial customers across {coverageRegions.length} regions
                 get the same heating, cooling and indoor air quality service from the same team —
                 planned in {hq.city} and delivered wherever the work is.
@@ -490,35 +460,41 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-8">
-            <div className="fade-up lg:col-span-5">
+          <div className="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-12 lg:gap-8">
+            <div className="fade-up lg:col-span-4">
               <div className="flex h-full flex-col border border-white/12 bg-white/[0.04] backdrop-blur-sm">
-                <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6">
+                <div className="flex items-center gap-3 border-b border-white/10 px-5 py-3 sm:px-6">
                   <p className="font-display text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-white/55">
                     Where we work
                   </p>
-                  <span className="whitespace-nowrap border border-iso-orange/40 px-2 py-1 font-display text-[0.56rem] font-semibold uppercase tracking-[0.14em] text-iso-orange">
-                    {serviceAreaCount}+ communities
-                  </span>
+                  <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-iso-orange"
+                  />
                 </div>
 
                 <ol className="flex flex-1 flex-col divide-y divide-white/10">
                   {coverageRegions.map((region, index) => (
-                    <li key={region.label} className="group flex flex-1">
-                      <div className="flex flex-1 items-center gap-4 px-5 py-4 transition duration-300 hover:bg-white/[0.05] sm:px-6">
-                        <span className="font-display text-[0.58rem] font-bold tracking-[0.14em] text-white/30 transition group-hover:text-iso-orange">
+                    <li key={region.label} className="group relative flex flex-1">
+                      <div className="flex flex-1 items-center gap-3.5 px-5 py-3 transition duration-300 hover:bg-white/[0.05] sm:px-6 sm:py-4">
+                        <span
+                          aria-hidden="true"
+                          className="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-iso-orange transition-transform duration-300 group-hover:scale-y-100"
+                        />
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/15 bg-white/5 font-display text-[0.68rem] font-bold tracking-[0.08em] text-white/45 transition duration-300 group-hover:border-iso-orange/60 group-hover:bg-iso-orange/15 group-hover:text-iso-orange">
                           {String(index + 1).padStart(2, '0')}
                         </span>
                         <div className="min-w-0">
-                          <p className="font-display text-[1rem] font-semibold leading-snug text-white">
+                          <p className="font-display text-[1.3rem] font-bold leading-snug text-white transition group-hover:text-white sm:text-[1.45rem]">
                             {region.label}
                           </p>
-                          <p className="mt-1 text-[0.78rem] leading-relaxed text-white/55">
+                          <p className="mt-1.5 text-[0.95rem] leading-relaxed text-white/60">
                             {region.note}
                           </p>
                         </div>
                         <MapPin
-                          className="ml-auto h-3.5 w-3.5 shrink-0 text-white/25 transition group-hover:text-iso-orange"
+                          className="ml-auto h-4 w-4 shrink-0 text-white/25 transition group-hover:translate-x-0.5 group-hover:text-iso-orange"
                           strokeWidth={1.8}
                           aria-hidden="true"
                         />
@@ -527,53 +503,62 @@ export default function AboutPage() {
                   ))}
                 </ol>
 
-                <p className="mt-auto border-t border-white/10 px-5 py-4 text-[0.76rem] leading-relaxed text-white/45 sm:px-6">
-                  Outside these areas? Send your ZIP code and we will confirm coverage before
-                  anything is booked.
-                </p>
+                <div className="mt-auto border-t border-white/10 bg-gradient-to-br from-iso-orange/[0.16] via-transparent to-iso-blue/[0.12] px-5 py-3.5 sm:px-6">
+                  <p className="text-[0.8rem] leading-relaxed text-white/70">
+                    <span className="font-display font-bold text-white">
+                      Serving Virginia, Maryland and DC.
+                    </span>{' '}
+                    Tell us the address and the system, and we will confirm whether it is in range —
+                    usually with a straight answer on the same request.
+                  </p>
+                  <Button
+                    href="/contact-us"
+                    variant="primary"
+                    className="mt-3 w-full justify-center rounded-full px-5 py-2.5 text-[0.68rem] tracking-[0.14em]"
+                  >
+                    Check My Area
+                  </Button>
+                </div>
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+            <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:col-span-8 lg:grid-cols-3">
               {COVERAGE_POINTS.map((point, index) => {
                 const Icon = point.icon;
                 const isLast = index === COVERAGE_POINTS.length - 1;
                 return (
                   <div
                     key={point.title}
-                    className={`fade-up group relative overflow-hidden border border-white/12 bg-white/[0.03] p-5 transition duration-500 hover:border-iso-orange/40 hover:bg-white/[0.06] sm:p-6 ${
-                      isLast ? 'sm:col-span-2' : ''
+                    className={`fade-up group relative overflow-hidden border border-white/12 bg-white/[0.04] px-4 py-4 text-center transition duration-500 hover:-translate-y-1 hover:border-iso-orange/45 hover:bg-white/[0.07] sm:px-5 sm:py-5 ${
+                      isLast ? 'sm:col-span-2 lg:col-span-2' : ''
                     }`}
                     style={{ transitionDelay: `${index * 60}ms` }}
                   >
                     <span
                       aria-hidden="true"
-                      className="absolute -right-6 -top-6 h-16 w-16 rounded-full bg-iso-orange/10 blur-xl transition group-hover:bg-iso-orange/20"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-iso-orange/70 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                     />
-                    <span className="relative grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5">
-                      <Icon className="h-[1.15rem] w-[1.15rem] text-iso-orange" strokeWidth={1.7} aria-hidden="true" />
+                    <span
+                      aria-hidden="true"
+                      className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-iso-orange/10 blur-2xl transition group-hover:bg-iso-orange/25"
+                    />
+                    <span className="relative mx-auto grid h-10 w-10 place-items-center rounded-full border border-iso-orange/30 bg-iso-orange/10 transition group-hover:border-iso-orange/60 group-hover:bg-iso-orange/20">
+                      <Icon className="h-4 w-4 text-iso-orange" strokeWidth={1.7} aria-hidden="true" />
                     </span>
-                    <h3 className="relative mt-4 font-display text-[1.02rem] font-bold leading-snug text-white">
+                    <h3 className="relative mt-3 font-display text-[1.05rem] font-bold leading-snug text-white sm:text-[1.12rem]">
                       {point.title}
                     </h3>
-                    <p className="relative mt-2.5 max-w-[38ch] text-[0.86rem] leading-relaxed text-white/65">
+                    <span
+                      aria-hidden="true"
+                      className="relative mx-auto mt-2.5 block h-px w-8 bg-gradient-to-r from-iso-orange to-iso-blue"
+                    />
+                    <p className="relative mx-auto mt-2.5 max-w-[40ch] text-[0.9rem] leading-relaxed text-white/70">
                       {point.body}
                     </p>
                   </div>
                 );
               })}
             </div>
-          </div>
-
-          <div className="fade-up mt-8 flex flex-col items-start justify-between gap-5 border border-white/12 bg-white/[0.04] px-5 py-5 sm:flex-row sm:items-center sm:px-6">
-            <p className="max-w-[52ch] text-[0.9rem] leading-relaxed text-white/70">
-              <span className="font-semibold text-white">Serving Virginia, Maryland and DC.</span>{' '}
-              Tell us the address and the system, and we will confirm whether it is in range —
-              usually with a straight answer on the same request.
-            </p>
-            <Button href="/contact-us" variant="primary" className="shrink-0">
-              Check My Area
-            </Button>
           </div>
         </div>
       </section>
@@ -582,7 +567,7 @@ export default function AboutPage() {
       <section
         id="owner"
         aria-labelledby="owner-heading"
-        className="relative overflow-hidden bg-iso-soft-white py-16 sm:py-20 lg:py-24"
+        className="relative overflow-hidden bg-iso-soft-white py-14 sm:py-16 lg:py-20"
       >
         <div
           aria-hidden="true"
@@ -598,7 +583,7 @@ export default function AboutPage() {
         />
 
         <div className="shell relative">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
             <div className="lg:col-span-5">
               <figure className="fade-up relative mx-auto w-full max-w-[23rem] lg:mx-0 lg:max-w-none">
                 <span
@@ -656,7 +641,7 @@ export default function AboutPage() {
 
               <h2
                 id="owner-heading"
-                className="mt-4 max-w-[20ch] text-[clamp(1.7rem,3.9vw,3rem)] font-bold leading-[1.04] tracking-tight text-navy"
+                className="mt-3 max-w-[22ch] text-[clamp(1.45rem,3vw,2.35rem)] font-bold leading-[1.08] tracking-tight text-navy"
               >
                 <span className="reveal-line">
                   <span>The person behind</span>
@@ -666,15 +651,15 @@ export default function AboutPage() {
                 </span>
               </h2>
 
-              <div className="fade-up mt-4 inline-flex flex-wrap items-center gap-x-4 gap-y-2">
-                <span className="relative inline-block font-display text-[clamp(1.35rem,2.6vw,1.85rem)] font-extrabold tracking-tight text-navy">
+              <div className="fade-up mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+                <span className="relative inline-block font-display text-[clamp(1.6rem,3.2vw,2.4rem)] font-extrabold leading-none tracking-tight text-navy">
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-[0.12em] h-[0.38em] bg-iso-orange/20"
+                    className="pointer-events-none absolute inset-x-0 bottom-[0.1em] h-[0.34em] bg-iso-orange/25"
                   />
                   <span className="relative">{OWNER.name}</span>
                 </span>
-                <span className="inline-flex items-center gap-2 border-l border-navy/15 pl-4 font-display text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-iso-charcoal/55">
+                <span className="inline-flex items-center gap-2 rounded-full border border-navy/12 bg-white px-3.5 py-1.5 font-display text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-iso-charcoal/70 shadow-[0_10px_24px_-20px_rgba(9,24,44,0.5)]">
                   <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-iso-orange" />
                   {OWNER.role}
                 </span>
@@ -684,7 +669,7 @@ export default function AboutPage() {
                 {OWNER.intro}
               </p>
 
-              <figure className="fade-up relative mt-5 overflow-hidden border border-navy/10 bg-white p-5 shadow-[0_24px_50px_-36px_rgba(9,24,44,0.35)] sm:p-6">
+              <figure className="fade-up relative mt-4 overflow-hidden border border-navy/10 bg-white p-5 shadow-[0_24px_50px_-36px_rgba(9,24,44,0.35)] sm:p-6">
                 <span
                   aria-hidden="true"
                   className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-iso-orange via-iso-orange/70 to-iso-orange/20"
@@ -710,11 +695,11 @@ export default function AboutPage() {
                 </figcaption>
               </figure>
 
-              <p className="fade-up mt-5 max-w-[54ch] text-[0.95rem] leading-[1.75] text-iso-charcoal/70">
+              <p className="fade-up mt-4 max-w-[54ch] text-[0.95rem] leading-[1.75] text-iso-charcoal/70">
                 {OWNER.body}
               </p>
 
-              <ul className="fade-up mt-5 flex flex-wrap gap-2.5">
+              <ul className="fade-up mt-4 flex flex-wrap gap-2.5">
                 {OWNER.credentials.map((item) => (
                   <li
                     key={item}
@@ -725,19 +710,6 @@ export default function AboutPage() {
                   </li>
                 ))}
               </ul>
-
-              <div className="fade-up mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <Button href="/contact-us" variant="primary">
-                  Talk to Us
-                </Button>
-                <a
-                  href={`tel:${siteConfig.phone.replace(/[^\d+]/g, '')}`}
-                  className="flex items-center gap-2 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-navy/60 transition hover:text-navy"
-                >
-                  <Phone className="h-4 w-4 text-iso-orange" strokeWidth={1.9} aria-hidden="true" />
-                  {siteConfig.phone}
-                </a>
-              </div>
             </div>
           </div>
         </div>
@@ -747,7 +719,7 @@ export default function AboutPage() {
       <section
         id="our-mission"
         aria-labelledby="mission-heading"
-        className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
+        className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20"
       >
         <div
           aria-hidden="true"
@@ -759,7 +731,7 @@ export default function AboutPage() {
         />
 
         <div className="shell relative">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
             <div className="lg:col-span-6">
               <div className="eyebrow fade-up text-iso-orange">
                 <span aria-hidden="true" className="h-px w-8 bg-iso-orange" />
@@ -768,7 +740,7 @@ export default function AboutPage() {
 
               <h2
                 id="mission-heading"
-                className="mt-5 max-w-[18ch] text-[clamp(1.85rem,3.9vw,3.05rem)] font-bold leading-[1.04] tracking-tight text-navy"
+                className="mt-4 max-w-[20ch] text-[clamp(1.5rem,3.2vw,2.5rem)] font-bold leading-[1.08] tracking-tight text-navy"
               >
                 <span className="reveal-line">
                   <span>Comfort built on</span>
@@ -778,33 +750,42 @@ export default function AboutPage() {
                 </span>
               </h2>
 
-              <p className="fade-up mt-6 max-w-[54ch] text-[1rem] leading-[1.8] text-iso-charcoal/80">
-                Our mission is simple: deliver heating and cooling work that people can trust.
-                From the first conversation to the finished job, we focus on clear answers, careful
-                workmanship and systems that make everyday spaces feel right in every season.
+              <p className="fade-up mt-5 max-w-[54ch] text-[1rem] leading-[1.75] text-iso-charcoal/85">
+                Our mission is simple: heating and cooling work people can trust. From the first
+                conversation to the finished job — clear answers, careful workmanship, and systems
+                that feel right in every season.
               </p>
-              <p className="fade-up mt-4 max-w-[54ch] text-[0.98rem] leading-[1.8] text-iso-charcoal/70">
-                That means looking beyond the equipment — understanding the home, the property and
-                the people who rely on it — so every solution is practical, honest and built to last.
+              <p className="fade-up mt-3 max-w-[54ch] text-[0.95rem] leading-[1.75] text-iso-charcoal/70">
+                So we look beyond the equipment — the home, the property and the people in it — to
+                build solutions that are practical, honest and made to last.
               </p>
 
-              <div className="mt-8 space-y-4">
+              <div className="mt-6 space-y-3 sm:mt-7 sm:space-y-4">
                 {MISSION_PILLARS.map((pillar, index) => {
                   const Icon = pillar.icon;
                   return (
                     <div
                       key={pillar.title}
-                      className="fade-up group flex gap-4 border border-navy/10 bg-iso-soft-white p-4 transition duration-500 hover:border-iso-orange/40 hover:bg-white sm:p-5"
+                      className="fade-up group relative flex gap-4 overflow-hidden border border-navy/10 bg-iso-soft-white p-4 transition duration-500 hover:-translate-y-0.5 hover:border-iso-orange/40 hover:bg-white hover:shadow-[0_24px_50px_-38px_rgba(9,24,44,0.45)] sm:p-5"
                       style={{ transitionDelay: `${index * 80}ms` }}
                     >
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 top-0 h-full w-[3px] origin-top scale-y-0 bg-iso-orange transition-transform duration-500 group-hover:scale-y-100"
+                      />
                       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-navy/10 bg-white text-iso-orange transition duration-500 group-hover:border-iso-orange/40 group-hover:bg-iso-orange group-hover:text-white">
                         <Icon className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
                       </span>
-                      <div>
-                        <h3 className="font-display text-[1rem] font-bold text-navy">
-                          {pillar.title}
-                        </h3>
-                        <p className="mt-1.5 text-[0.88rem] leading-relaxed text-iso-charcoal/75">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2.5">
+                          <span className="font-display text-[0.58rem] font-bold tracking-[0.14em] text-iso-orange/70">
+                            0{index + 1}
+                          </span>
+                          <h3 className="font-display text-[1.02rem] font-bold text-navy">
+                            {pillar.title}
+                          </h3>
+                        </div>
+                        <p className="mt-1.5 text-[0.9rem] leading-relaxed text-iso-charcoal/75">
                           {pillar.body}
                         </p>
                       </div>
@@ -827,8 +808,8 @@ export default function AboutPage() {
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-deep/55 via-transparent to-transparent"
                   />
-                  <figcaption className="absolute bottom-4 left-4 border-l-2 border-iso-orange pl-3">
-                    <p className="font-display text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-white/85">
+                  <figcaption className="absolute bottom-3 left-3 rounded-full border border-white/25 bg-black/40 px-3 py-1 backdrop-blur-sm sm:bottom-4 sm:left-4">
+                    <p className="font-display text-[0.56rem] font-semibold uppercase tracking-[0.16em] text-white sm:text-[0.58rem]">
                       Comfort you can feel
                     </p>
                   </figcaption>
@@ -841,15 +822,15 @@ export default function AboutPage() {
                   <img
                     src={heatPump}
                     alt="Outdoor heating and cooling equipment"
-                    className="aspect-[4/5] w-full object-cover transition duration-[1400ms] ease-out hover:scale-[1.05]"
+                    className="aspect-square w-full object-cover transition duration-[1400ms] ease-out hover:scale-[1.05] sm:aspect-[4/5]"
                     loading="lazy"
                   />
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-deep/60 via-transparent to-transparent"
                   />
-                  <figcaption className="absolute bottom-3 left-3 right-3">
-                    <p className="font-display text-[0.54rem] font-semibold uppercase tracking-[0.14em] text-white/85">
+                  <figcaption className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3">
+                    <p className="inline-block rounded-full border border-white/25 bg-black/40 px-2.5 py-1 font-display text-[0.52rem] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm sm:text-[0.54rem]">
                       Systems that perform
                     </p>
                   </figcaption>
@@ -862,15 +843,15 @@ export default function AboutPage() {
                   <img
                     src={equipmentRoof}
                     alt="Rooftop HVAC equipment maintained with care"
-                    className="aspect-[4/5] w-full object-cover transition duration-[1400ms] ease-out hover:scale-[1.05]"
+                    className="aspect-square w-full object-cover transition duration-[1400ms] ease-out hover:scale-[1.05] sm:aspect-[4/5]"
                     loading="lazy"
                   />
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-deep/60 via-transparent to-transparent"
                   />
-                  <figcaption className="absolute bottom-3 left-3 right-3">
-                    <p className="font-display text-[0.54rem] font-semibold uppercase tracking-[0.14em] text-white/85">
+                  <figcaption className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3">
+                    <p className="inline-block rounded-full border border-white/25 bg-black/40 px-2.5 py-1 font-display text-[0.52rem] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm sm:text-[0.54rem]">
                       Work done right
                     </p>
                   </figcaption>
@@ -881,103 +862,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* the trusted team */}
-      <section
-        id="trusted-team"
-        aria-labelledby="team-heading"
-        className="relative isolate overflow-hidden bg-navy-deep py-16 text-white sm:py-20 lg:py-24"
-      >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -left-24 top-0 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(64,136,204,0.22),transparent_68%)] blur-3xl" />
-          <div className="absolute -bottom-28 -right-20 h-[24rem] w-[24rem] rounded-full bg-[radial-gradient(circle,rgba(240,110,40,0.18),transparent_68%)] blur-3xl" />
-          <div className="absolute inset-0 opacity-[0.05] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:72px_72px]" />
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-        </div>
-
-        <div className="shell relative">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
-            <div className="lg:col-span-7">
-              <div className="eyebrow fade-up text-iso-orange">
-                <span aria-hidden="true" className="h-px w-8 bg-iso-orange" />
-                <span className="text-white/55">The Trusted Team</span>
-              </div>
-
-              <h2
-                id="team-heading"
-                className="mt-5 max-w-[20ch] text-[clamp(1.85rem,3.9vw,3rem)] font-bold leading-[1.04] tracking-tight text-white"
-              >
-                <span className="reveal-line">
-                  <span>People you can count on,</span>
-                </span>
-                <span className="reveal-line">
-                  <span className="text-iso-orange">work you can trust.</span>
-                </span>
-              </h2>
-            </div>
-
-            <div className="lg:col-span-5 lg:pb-1">
-              <p className="fade-up max-w-[46ch] text-[0.98rem] leading-[1.8] text-white/70">
-                Behind every visit is a team that shows up prepared, communicates clearly and treats
-                your space with respect — bringing the same care to homes and properties across the
-                region.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-5">
-            {TEAM_CARDS.map((card, index) => (
-              <article
-                key={card.title}
-                className="fade-up group relative overflow-hidden border border-white/10 bg-white/[0.03]"
-                style={{ transitionDelay: `${index * 80}ms` }}
-              >
-                <div className="mask-reveal relative aspect-[4/5] overflow-hidden">
-                  <img
-                    src={card.image}
-                    alt={card.title}
-                    className="h-full w-full object-cover transition duration-[1400ms] ease-out group-hover:scale-[1.06]"
-                    loading="lazy"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/25 to-transparent opacity-90 transition duration-500 group-hover:opacity-100"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent opacity-0 transition duration-500 group-hover:opacity-100"
-                  />
-                </div>
-
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <span
-                    aria-hidden="true"
-                    className="mb-3 block h-[3px] w-8 rounded-full bg-iso-orange transition-all duration-500 group-hover:w-12"
-                  />
-                  <h3 className="font-display text-[1.05rem] font-bold leading-snug text-white">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2 text-[0.82rem] leading-relaxed text-white/70">
-                    {card.body}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="fade-up mt-10 flex flex-wrap items-center justify-between gap-5 border-t border-white/10 pt-8">
-            <div className="flex items-center gap-3 text-white/70">
-              <Users className="h-5 w-5 text-iso-orange" strokeWidth={1.8} aria-hidden="true" />
-              <p className="text-[0.9rem] leading-relaxed">
-                A committed team, guided by <span className="font-semibold text-white">{OWNER.name}</span>, serving
-                Maryland, DC and Northern Virginia.
-              </p>
-            </div>
-            <Button href="/contact-us" variant="primary" className="shrink-0">
-              Work With Us
-            </Button>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

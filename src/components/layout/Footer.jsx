@@ -142,7 +142,7 @@ export default function Footer() {
                 .map((community) => (
                   <li key={community.name}>
                     <Link
-                      to="/#service-areas"
+                      to="/service-areas"
                       className="link-underline text-[0.9rem] text-white/65 transition hover:text-white"
                     >
                       {community.name}
@@ -151,7 +151,7 @@ export default function Footer() {
                 ))}
             </ul>
             <Link
-              to="/#service-areas"
+              to="/service-areas"
               className="mt-4 inline-block font-display text-[0.62rem] font-bold uppercase tracking-[0.16em] text-iso-blue"
             >
               Coverage details
