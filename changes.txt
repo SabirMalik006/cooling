@@ -1,0 +1,354 @@
+========================================================================
+ISO MECHANICAL — CLIENT CHANGES TRACKER
+Services Page Redesign
+========================================================================
+Date opened: 2026-12-07
+Status: IN PROGRESS — frontend-only implementation (no backend)
+Code changes: Implementation started per design-services.txt
+========================================================================
+
+========================================================================
+## PROJECT ONBOARDING (read this first)
+========================================================================
+
+### What the project is
+ISO Mechanical — a marketing website for an HVAC (heating & cooling) company
+based in Millersville, MD. A polished, animation-heavy single-page
+application (SPA) built with React + Vite + Tailwind.
+
+### Stack (package.json)
+- React 18, react-router-dom 6
+- Vite 6 (build tool)
+- Tailwind CSS 3 (styling; theme in tailwind.config.js)
+- GSAP + ScrollTrigger (scroll animations, gsap.context for cleanup)
+- framer-motion (component transitions)
+- lucide-react (icons — see iconRegistry.js for the allowed set)
+- No backend, no DB. Everything is static data in src/data/*.js.
+
+### Folder structure
+  src/
+    App.jsx                  — routes (/, /about, /contact-us, /service-areas,
+                                /services*, /admin/*)
+    main.jsx, index.css      — entry + global CSS + Tailwind
+    pages/                   — one component per route
+      HomePage, AboutPage, ContactUsPage, ServiceAreasPage, AdminPage
+      (+ ServicesPage, ServiceCategoryPage, ServiceDetailPage — being added)
+    components/
+      layout/                — Header, Footer, MobileNavigation, ServiceRequestForm
+      sections/              — home-page sections (Hero, ServicesWheel, etc.)
+      ui/                    — Button, SectionHeading, ServiceWheel,
+                                ServiceCard, ActionTabs, iconRegistry
+    data/                    — ALL content is static JS modules
+      siteConfig.js          — business info, navigation, CTA
+      services.js            — hierarchical service taxonomy (see below)
+      serviceAreas.js        — coverage towns/regions
+      testimonials.js, partners.js, marylandMap.js
+    animations/              — gsap.js, useReveals.js
+    hooks/                   — useScrollToHash, useReducedMotion, ...
+    assets/img/              — hero/section images
+
+### Data-driven convention
+- Content lives in src/data/*.js, NOT hardcoded in components.
+- siteConfig.js is the single source for phone, address, nav, CTAs.
+- services.js is the single source for the service taxonomy.
+- To change copy: edit the data file. To change look: edit the component.
+
+### Service taxonomy (src/data/services.js) — 3 levels
+  serviceCategories[]          → broad service (e.g. Cooling Services)
+    └─ children[]              → sub-service (e.g. Air Conditioning)
+         └─ actions[]          → action (Installation / Replacement / Repair / Tune-up)
+  Node fields: id, label, shortLabel, icon, tone, image, leaf, summary,
+               description, children?, actions?
+  Helpers exported:
+    - serviceCategories (default)
+    - flatServices     → leaf categories + all sub-services flattened
+    - activeServices   → top-level categories (used by the home wheel)
+    - findCategory(slug)
+    - findSubService(categorySlug, serviceSlug)
+  tone: 'cooling' (blue) | 'heating' (orange) | 'systems' (navy/white)
+  Icons must exist in components/ui/iconRegistry.js.
+
+### Routing (App.jsx)
+  /                    HomePage
+  /about               AboutPage
+  /contact-us          ContactUsPage
+  /service-areas       ServiceAreasPage
+  /services            ServicesPage (index)
+  /services/:cat       ServiceCategoryPage
+  /services/:cat/:svc  ServiceDetailPage
+  /admin/*             AdminPage (Header/Footer hidden)
+  *                    → HomePage (catch-all)
+  BrowserRouter is used; all links use react-router <Link> via the Button
+  component. useScrollToHash handles in-page #anchors.
+
+### Styling conventions
+- Container class: `shell` (max-w-shell 82rem, px gutters — defined in CSS).
+- Headings: `font-display` (Archivo); body: `font-sans` (Inter).
+- Brand colors: navy #142C56, iso-orange #F45A0A, iso-blue #0785D6,
+  iso-charcoal #414141, iso-soft-white #F8FAFC, iso-ice #EAF5FC.
+- Tone accent pattern: cooling→iso-blue, heating→iso-orange, systems→navy.
+- Reveal animations: add `fade-up`, `reveal-line`, or `mask-reveal` classes
+  and call useReveals(rootRef, { reduced }). CSS drives the transition.
+- Always respect useReducedMotion() (skip animation, set opacity 1).
+
+### Known current state (as of this work)
+- Build passes (vite build). Single chunk ~616 kB (no code-splitting).
+- Lint has 1 error: unused `activeItem` in AdminPage.jsx.
+- Phone is a placeholder (410) 555-0198; email/hours are null.
+- Testimonials all have placeholder:true; services all verified:false.
+- AdminPage is a disconnected prototype (localStorage only; does not feed
+  the public site). Out of scope for this services-page task.
+- ServiceRequestForm captures in-browser only (no backend) — keep as-is.
+- reviews.txt at repo root is an UNUSED stray file (a React component),
+  not testimonials. Ignore.
+
+### Client preferences (from memory / workflow)
+- High-fidelity UI, no default looks, dense layouts.
+- No manual user intervention for core features.
+- Zero build/lint errors, no horizontal overflow, keyboard-navigable.
+- Maintain changes.txt with checkboxes; document decisions explicitly.
+- Frontend-only unless explicitly told otherwise.
+- Verbatim transcription of client requirements.
+
+### How to run
+  npm.cmd install       (first time)
+  npm.cmd run dev       (local dev server)
+  npm.cmd run build     (production build — must pass)
+  npm.cmd run lint      (eslint — must pass, 0 errors)
+  (PowerShell: use npm.cmd, not npm, to avoid script-execution blocks.)
+
+========================================================================
+## VERBATIM CLIENT REQUIREMENTS (voice transcription)
+
+### voice one .ogg
+"The services are these exact ones — HVAC services — because our work is
+focused on AC, heating, and cooling, not plumbing, electrical, or anything
+else. Under HVAC services, you need to add these services. These five are
+broad categories, and since you see an arrow next to them, that means there
+are sub-services inside them too. I will explain what to add and what not to
+add in each of them."
+
+### voice 2.ogg
+"Among the services I sent below, under HVAC services there is HVAC
+maintenance — you have to add HVAC maintenance. The second service is
+cooling services. Under cooling, we have air conditioning, air handler, and
+zoning system. However, air conditioning includes two separate things — like
+air conditioning installation. Do not add ductless mini-split installation
+after air conditioning installation; just write 'new installation.' Under
+air conditioning services, the first item is air conditioning installation,
+where you will write 'new installation,' followed below by air conditioning,
+AC repair, and AC tune-up. That is where it stops. Now I am sending you the
+heating part next."
+
+### voice 3.ogg
+"This is the services page — sorry, under HVAC, heating services. Under
+heating services, these four are coming up: zoning system, boiler services,
+furnace services, and heat pump services. The ones that have further
+sub-services — like if you go into boiler services, it will show boiler
+installation and a second option — all of those will be added too. It is not
+necessary for you to show them in this exact way; I am just telling you the
+services. How you present or showcase them on the services page is up to
+your creativity. Just add all of these things according to that. Next, I am
+sending you the indoor air quality details."
+
+### voice 4.ogg
+"This is the last service in this part — actually not the last, I will tell
+you one or two more — this is programmable thermostat. Both of these will be
+added inside it: programmable thermostat installation and programmable
+thermostat repair. You have to add these, as they are part of this service.
+These are the total services so far; I will mention one or two more to
+include under its services as well."
+
+### voice 5.ogg
+"Under the top/main HVAC services — like HVAC maintenance, cooling services,
+heating services, indoor air quality, and programmable thermostat — you need
+to add one more service below them: air duct cleaning. You have to add that
+inside this."
+
+### voice 6.ogg
+"Under the broad services we have, one more service will be added:
+commercial HVAC. Commercial HVAC will be included similarly — just like
+cooling services had an arrow with other items inside, commercial HVAC will
+include installation, replacement, and repair services for commercial HVAC."
+
+### voice 7.ogg
+"I am sharing links below to all the websites currently open on my end so
+you can check their service pages and see how they are structured. Most of
+them are quite basic, but I am sending them anyway in case I missed a service
+or you find something new there that helps you. Visit them because I do not
+want to go through all of those websites myself to do the work."
+
+## REFERENCE SITES (provided by client)
+- https://www.johncflood.com/services/
+- https://www.adriansac.com/
+- https://www.flhvacservices.com/
+- https://coolaircalifornia.com/
+- https://txhvacrepair.com/
+- https://www.californiaac.com/
+- https://www.northtxhvac.com/service-areas/
+- https://www.johncflood.com/
+- https://marylandhvacr.com/
+- https://www.modernairmd.com/
+- https://www.coolbreezeplumbingheatac.com/
+
+========================================================================
+## STRUCTURED SERVICE TAXONOMY (derived from requirements)
+========================================================================
+
+HVAC Services
+│
+├── 1. HVAC Maintenance                                      [ ✅ DECIDED: leaf — no sub-services ]
+│
+├── 2. Cooling Services
+│       ├── Air Conditioning
+│       │       ├── Air Conditioning Installation  → label "New Installation"
+│       │       │     (✅ EXCLUDED: "Ductless Mini-Split Installation" — per client)
+│       │       ├── Air Conditioning Replacement    [ ✅ DECIDED: resolves ambiguous "air conditioning" item ]
+│       │       ├── AC Repair
+│       │       └── AC Tune-up
+│       ├── Air Handler                             [ ✅ DECIDED: Installation + Replacement + Repair ]
+│       └── Zoning System (Cooling)                 [ ✅ DECIDED: Installation + Repair ]
+│
+├── 3. Heating Services
+│       ├── Zoning System (Heating)                 [ ✅ DECIDED: Installation + Repair ]
+│       ├── Boiler Services                         [ ✅ DECIDED: Installation + Replacement + Repair ]
+│       ├── Furnace Services                        [ ✅ DECIDED: Installation + Replacement + Repair ]
+│       └── Heat Pump Services                      [ ✅ DECIDED: Installation + Replacement + Repair ]
+│
+├── 4. Indoor Air Quality (IAQ)                     [ ✅ DECIDED: 4 sub-services — see notes ]
+│       ├── Air Purification
+│       ├── Dehumidifier
+│       ├── Humidifier
+│       └── Ventilation
+│
+├── 5. Programmable Thermostat
+│       ├── Programmable Thermostat Installation
+│       └── Programmable Thermostat Repair
+│
+├── 6. Air Duct Cleaning                            [ ✅ DECIDED: leaf — added after the 5 originals (voice 5) ]
+│
+└── 7. Commercial HVAC                              [ added (voice 6) ]
+        ├── Commercial HVAC Installation
+        ├── Commercial HVAC Replacement
+        └── Commercial HVAC Repair
+
+=== DECISIONS MADE (with best-available assumptions) ===
+D1. IAQ sub-services: client promised IAQ details but no IAQ voice was sent.
+    Using the 3 IAQ items visible in the johncflood.com reference screenshots
+    (Air Purification, Dehumidifier, Humidifier) + Ventilation as the 4th.
+    Each follows the Installation + Replacement + Repair pattern.
+D2. "Air Conditioning" ambiguous item (voice 2) = Air Conditioning Replacement
+    (matches the install/replace/repair pattern used everywhere else).
+D3. Air Handler, Zoning System (Cooling & Heating), Boiler, Furnace, Heat Pump
+    all follow Installation + Replacement + Repair. (Boiler's unnamed
+    "second option" = Repair; Replacement added by the universal pattern.)
+D4. Actions (Install/Replace/Repair/Tune-up) render as TABS inside each
+    sub-service detail page, NOT as separate routes. (Client delegated
+    presentation; this avoids ~25 near-empty pages and improves UX/SEO.)
+D5. Frontend-only — no backend, no form submission wiring beyond the
+    existing in-browser capture. ServiceRequestForm reused as-is.
+
+========================================================================
+## NOTES / AMBIGUITIES — ALL RESOLVED (decisions above)
+========================================================================
+
+- [x] IAQ subs — DECIDED (D1): Air Purification, Dehumidifier, Humidifier,
+      Ventilation.
+- [x] "Air Conditioning" item — DECIDED (D2): Air Conditioning Replacement.
+- [x] Air Handler / Zoning System subs — DECIDED (D3): Install + Replace +
+      Repair (Zoning = Install + Repair).
+- [x] Boiler "second option" / Furnace / Heat Pump — DECIDED (D3):
+      Install + Replace + Repair.
+- [x] HVAC Maintenance — DECIDED: leaf.
+- [x] Air Duct Cleaning — DECIDED: leaf.
+- [x] Actions presentation — DECIDED (D4): tabs within sub-service page.
+- [x] Backend — DECIDED (D5): frontend-only, no backend.
+- [x] Presentation/layout — client-delegated creativity.
+
+========================================================================
+## IMPLEMENTATION TASKS
+========================================================================
+
+- [x] Decide on all ambiguous items (D1–D5)
+- [x] Write implementation spec (design-services.txt)
+- [ ] Rewrite src/data/services.js into hierarchical taxonomy
+- [ ] Add icons to iconRegistry.js
+- [ ] Create ServiceCard + ActionTabs components
+- [ ] Create ServicesPage, ServiceCategoryPage, ServiceDetailPage
+- [ ] Wire /services routes in App.jsx
+- [ ] Build ServicesMegaMenu + integrate into Header
+- [ ] Update MobileNavigation with Services accordion
+- [ ] Update siteConfig nav + ServicesWheelSection links
+- [ ] npm run build + lint — 0 errors
+- [ ] Remove this Services section from changes.txt (done)
+
+========================================================================
+
+========================================================================
+## ABOUT PAGE — CLIENT CHANGES (voice message, 2026-12-07)
+========================================================================
+
+### VERBATIM CLIENT REQUIREMENTS (voice transcription)
+"That line written at the end—'tell us the address,' sorry, the last
+paragraph—'tell us the address and the system, and we will confirm'—didn't
+make sense to me at all because we're saying to go to 'Check My Area.' Inside
+'Check My Area,' what happens is the user enters their zip code. Once they
+enter their zip code, it shows their city name there and also tells them
+whether we provide this service or not. Right now it says 'Serving Virginia,
+Maryland, and D.C. Tell us the address and the system, and...' Here it should
+say, 'Tell us the zip code, and we will confirm whether it is in our range or
+not.' Just that line should be in there. That's much better. Now calling it
+'and the system'—making up a 'system' to say there's a background system—we
+need to show them that they're connecting directly with us, that we're
+actually looking at their zip code and then confirming to them ourselves
+whether we provide it or not. So we're excluding 'system' and all that from
+there. This is what should be there. As for 'usually with a straight answer on
+the same request,' I didn't understand this line myself—what does it even mean
+here?"
+
+"Those things written there—'regions served' and 'service categories,'
+etc.—the service categories will also change. Check how many broad service
+categories I sent above, and write them here based on that. Second, the text
+written below is way too light—you can't even read what it says—so make its
+color a bit darker."
+
+### CHANGES REQUESTED (documented — no code changes applied in this commit)
+1. Coverage card paragraph (service-locations section):
+   - CURRENT (in code): "Serving Virginia, Maryland and DC. Tell us the address
+     and the system, and we will confirm whether it is in range — usually with
+     a straight answer on the same request."
+   - REQUESTED: "Serving Virginia, Maryland and DC. Tell us the zip code, and
+     we will confirm whether it is in our range or not."
+   - Remove "and the system" (no fake background system — user connects
+     directly with us).
+   - Remove "usually with a straight answer on the same request"
+     (client didn't understand the line).
+
+2. Darken light text for readability:
+   - Stat labels (Regions Served, Days of Comfort, Service categories,
+     Local base): currently text-iso-charcoal/55 → darken further.
+   - Coverage card paragraph: currently text-white/70 → darken further.
+
+3. Service categories stat:
+   - Should reflect the number of broad service categories from the services
+     taxonomy: HVAC Maintenance, Cooling Services, Heating Services, Indoor
+     Air Quality, Programmable Thermostat, Air Duct Cleaning, Commercial HVAC
+     (7 broad categories).
+   - Currently uses activeServices.length in AboutPage.jsx, which resolves to
+     the count of top-level categories in src/data/services.js.
+
+### FILES MODIFIED (this commit)
+- changes.txt (documentation only)
+
+### CODE FILES TO BE MODIFIED (in a future commit, not this one)
+- src/pages/AboutPage.jsx
+
+### TESTING
+- [ ] npm run build passes
+- [ ] npm run lint passes (0 errors)
+- [ ] Verify paragraph reads "Tell us the zip code, and we will confirm
+      whether it is in our range or not."
+- [ ] Verify stat labels are darker and readable
+- [ ] Verify service categories stat shows 7
+
+========================================================================
