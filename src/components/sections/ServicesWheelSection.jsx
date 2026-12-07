@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { gsap } from '../../animations/gsap';
 import useReveals from '../../animations/useReveals';
 import useReducedMotion from '../../hooks/useReducedMotion';
@@ -101,11 +102,11 @@ export default function ServicesWheelSection() {
             lead="Turn the dial. Each marker opens a service category — select one to read what it involves."
           />
           <p className="fade-up mx-auto mt-2 max-w-[52ch] text-center text-[0.76rem] leading-relaxed text-white/45">
-            Service categories are editable and are being confirmed with the business before launch.
+            HVAC only — cooling, heating, air quality, controls and commercial systems.
           </p>
 
           <div className="fade-up mx-auto mt-5 flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            <span className="inline-flex items-center gap-2 border border-white/12 bg-white/[0.04] px-3 py-1.5 font-display text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-white/75">
+            <span className="inline-flex items-center gap-2 border border-white/10 bg-white/[0.04] px-3 py-1.5 font-display text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-white/75">
               <span className="text-iso-orange">{services.length}</span>
               <span className="text-white/55">Service categories</span>
             </span>
@@ -122,6 +123,19 @@ export default function ServicesWheelSection() {
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-white/70 shadow-[0_0_0_3px_rgba(255,255,255,0.12)]" />
               Systems
             </span>
+          </div>
+
+          <div className="fade-up mt-4 flex justify-center">
+            <Link
+              to="/services"
+              className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-display text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-white/65 transition hover:border-iso-orange/70 hover:text-white"
+            >
+              View all services
+              <ArrowRight
+                className="h-3 w-3 text-iso-orange transition-transform duration-300 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
           </div>
         </div>
 
@@ -161,7 +175,7 @@ export default function ServicesWheelSection() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative overflow-hidden border border-white/12 bg-navy-deep/80 shadow-[0_30px_70px_-45px_rgba(0,0,0,0.9)] backdrop-blur-sm">
+            <div className="relative overflow-hidden border border-white/10 bg-navy-deep/80 shadow-[0_30px_70px_-45px_rgba(0,0,0,0.9)] backdrop-blur-sm">
               <span
                 aria-hidden="true"
                 className={`absolute inset-x-0 top-0 h-[3px] ${
@@ -253,7 +267,7 @@ export default function ServicesWheelSection() {
                       </div>
                     </div>
 
-                    <div className="mt-5 flex justify-center">
+                    <div className="mt-5 flex flex-col items-center gap-3">
                       <Button
                         href="/contact-us"
                         variant="primary"
@@ -261,6 +275,16 @@ export default function ServicesWheelSection() {
                       >
                         Schedule this service
                       </Button>
+                      <Link
+                        to={`/services/${active.id}`}
+                        className="group inline-flex items-center gap-2 font-display text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-white/55 transition hover:text-white"
+                      >
+                        View service details
+                        <ArrowRight
+                          className="h-3 w-3 text-iso-orange transition-transform duration-300 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
                     </div>
                   </div>
                 </motion.div>

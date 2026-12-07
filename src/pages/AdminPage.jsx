@@ -106,7 +106,6 @@ export default function AdminPage() {
   const [notice, setNotice] = useState('');
   const [editing, setEditing] = useState(null);
   const [editor, setEditor] = useState({});
-  const activeItem = navItems.find((item) => item.id === section);
   const list = section === 'services' ? data.services : section === 'reviews' ? data.reviews : data.areas;
   const filtered = useMemo(() => Array.isArray(list) ? list.filter((item) => String(item.label || item.name || item.author || item).toLowerCase().includes(query.toLowerCase())) : [], [list, query]);
   const update = (key, value) => setData((current) => ({ ...current, [key]: value }));

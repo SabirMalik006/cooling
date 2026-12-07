@@ -112,7 +112,7 @@ export default function Footer() {
               {activeServices.slice(0, 8).map((service) => (
                 <li key={service.id}>
                   <Link
-                    to="/#services"
+                    to={service.href}
                     className="link-underline text-[0.9rem] text-white/65 transition hover:text-white"
                   >
                     {service.label}
@@ -121,10 +121,10 @@ export default function Footer() {
               ))}
             </ul>
             <Link
-              to="/#services"
+              to="/services"
               className="mt-4 inline-block font-display text-[0.62rem] font-bold uppercase tracking-[0.16em] text-iso-orange"
             >
-              All {activeServices.length} services
+              All service categories
             </Link>
           </nav>
 
@@ -159,7 +159,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="flex flex-col items-center gap-3 border-t border-white/12 py-7 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+        <div className="flex flex-col items-center gap-3 border-t border-white/10 py-7 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
           <p className="text-[0.75rem] text-white/45">
             © {year} {siteConfig.fullName}. All rights reserved.
           </p>

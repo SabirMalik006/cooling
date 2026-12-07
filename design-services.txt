@@ -1,0 +1,297 @@
+========================================================================
+ISO MECHANICAL — SERVICES PAGE IMPLEMENTATION SPEC
+========================================================================
+Scope: Services page ONLY. No other sections/pages modified except the
+       minimum wiring needed (Header nav, home wheel links, MobileNav).
+Source of truth: client voice notes (see changes.txt).
+Presentation/layout: client-delegated creativity ("up to your creativity").
+========================================================================
+
+## 1. FINAL SERVICE TAXONOMY
+
+Legend: [verbatim] = explicitly stated by client
+        [assumed]  = inferred from the install/replace/repair pattern
+        [PENDING]  = awaiting client input
+
+HVAC Services (top-level, HVAC-only — NO plumbing/electrical)
+│
+├── 1. HVAC Maintenance                                    [verbatim — leaf]
+│
+├── 2. Cooling Services                                    [verbatim]
+│   ├── Air Conditioning                                   [verbatim]
+│   │   ├── Air Conditioning Installation → "New Installation"  [verbatim label]
+│   │   │     ⚠ EXCLUDE: "Ductless Mini-Split Installation"    [verbatim — do not add]
+│   │   ├── Air Conditioning Replacement                       [assumed — the
+│   │   │     ambiguous "air conditioning" item in voice 2]
+│   │   ├── AC Repair                                          [verbatim]
+│   │   └── AC Tune-up                                         [verbatim]
+│   ├── Air Handler                                        [verbatim]
+│   │   ├── Air Handler Installation                       [assumed]
+│   │   ├── Air Handler Replacement                        [assumed]
+│   │   └── Air Handler Repair                             [assumed]
+│   └── Zoning System (Cooling)                            [verbatim]
+│       ├── Zoning System Installation                     [assumed]
+│       └── Zoning System Repair                           [assumed]
+│
+├── 3. Heating Services                                    [verbatim]
+│   ├── Zoning System (Heating)                            [verbatim]
+│   │   ├── Zoning System Installation                     [assumed]
+│   │   └── Zoning System Repair                           [assumed]
+│   ├── Boiler Services                                    [verbatim]
+│   │   ├── Boiler Installation                            [verbatim]
+│   │   ├── Boiler Repair                                  [assumed — "second option"]
+│   │   └── Boiler Replacement                             [assumed]
+│   ├── Furnace Services                                   [verbatim]
+│   │   ├── Furnace Installation                           [assumed]
+│   │   ├── Furnace Repair                                 [assumed]
+│   │   └── Furnace Replacement                            [assumed]
+│   └── Heat Pump Services                                 [verbatim]
+│       ├── Heat Pump Installation                         [assumed]
+│       ├── Heat Pump Repair                               [assumed]
+│       └── Heat Pump Replacement                          [assumed]
+│
+├── 4. Indoor Air Quality (IAQ)                            [verbatim — SUBS PENDING]
+│   ⛔ Client promised IAQ details but did NOT send a voice for it.
+│   Default placeholder subs until client confirms:
+│   ├── Air Purification
+│   ├── Dehumidifier
+│   ├── Humidifier
+│   └── Ventilation
+│
+├── 5. Programmable Thermostat                             [verbatim]
+│   ├── Programmable Thermostat Installation               [verbatim]
+│   └── Programmable Thermostat Repair                     [verbatim]
+│
+├── 6. Air Duct Cleaning                                   [verbatim — leaf,
+│                                                           added after the 5
+│                                                           originals]
+└── 7. Commercial HVAC                                     [verbatim]
+    ├── Commercial HVAC Installation                       [verbatim]
+    ├── Commercial HVAC Replacement                        [verbatim]
+    └── Commercial HVAC Repair                             [verbatim]
+
+========================================================================
+## 2. DATA MODEL (src/data/services.js — full rewrite)
+========================================================================
+
+Replace flat array with a 3-level hierarchical structure:
+
+  serviceCategories[]                  (top-level broad services)
+    └─ children[]                      (sub-services, e.g. Air Conditioning)
+         └─ actions[]                  (install / replace / repair / tune-up)
+
+Node shape:
+  {
+    id: string               (kebab-case, unique, route-safe)
+    label: string            (display name)
+    shortLabel?: string
+    icon: string             (lucide icon name from iconRegistry)
+    tone: 'cooling'|'heating'|'systems'   (wheel accent — keep existing)
+    image?: 'cooling'|'heating'|'systems'|'airflow'
+    leaf?: boolean           (true for HVAC Maintenance, Air Duct Cleaning)
+    summary: string
+    description?: string     (longer body for detail page)
+    children?: SubService[]
+    actions?: Action[]       (on sub-service nodes)
+  }
+
+SubService adds: actions?: Action[]
+Action shape: { id, label, summary }
+
+Helpers to keep backward compat with ServicesWheelSection:
+  export const flatServices = []            // flatten leaf + sub-services
+  export const activeServices = ...         // current import used by wheel
+  → Keep activeServices exported but map to the new structure so the
+    home wheel doesn't break (or refactor wheel to read categories).
+
+========================================================================
+## 3. ROUTING (src/App.jsx)
+========================================================================
+
+Add three routes before the catch-all:
+
+  <Route path="/services" element={<ServicesPage />} />
+  <Route path="/services/:categorySlug" element={<ServiceCategoryPage />} />
+  <Route path="/services/:categorySlug/:serviceSlug" element={<ServiceDetailPage />} />
+
+Decision: Actions (Install/Replace/Repair/Tune-up) are rendered as anchored
+tabs/sections WITHIN the ServiceDetailPage, NOT as separate routes. This
+avoids ~25 tiny pages while keeping good SEO (each sub-service = 1 page).
+
+========================================================================
+## 4. NEW FILES
+========================================================================
+
+A. src/pages/ServicesPage.jsx
+   - Services index/landing page.
+   - Hero (brand navy bg, headline "Heating, Cooling & Air Quality Services",
+     subhead, CTA "Schedule Service").
+   - Grid of 7 category cards (icon, label, summary, count of sub-services,
+     chevron). Hover lift + tone accent border. Staggered fade-up reveal.
+   - Each card links to /services/:categorySlug.
+   - Bottom CTA band: "Not sure what you need? Talk to a technician."
+
+B. src/pages/ServiceCategoryPage.jsx
+   - Breadcrumb: Services / [Category]
+   - Hero: category label, 1-2 line description.
+   - Grid of sub-service cards (Air Conditioning, Air Handler, etc.).
+     For leaf categories (HVAC Maintenance, Air Duct Cleaning) this page
+     shows the single service detail directly.
+   - Each sub-service card links to /services/:category/:service.
+
+C. src/pages/ServiceDetailPage.jsx
+   - Breadcrumb: Services / Category / Sub-service
+   - Hero with icon, label, summary.
+   - Action tabs: Installation | Replacement | Repair (| Tune-up where
+     applicable). Tab content = summary + short bullet list of what's
+     included. Default tab = first action.
+   - "What's included" / "Signs you need this service" / "Why ISO" sections.
+   - Sidebar: ServiceRequestForm (reuse existing) + phone CTA.
+
+D. src/components/layout/ServicesMegaMenu.jsx
+   - Hover/click mega-menu under the "Services" nav item (desktop xl+).
+   - Two-column layout: left = 7 top-level categories with icons;
+     right = sub-services of the hovered category (flyout).
+   - Clicking a top-level category → /services/:category.
+   - Clicking a sub-service → /services/:category/:service.
+   - Matches johncflood.com reference structure but in ISO navy/orange.
+
+E. src/components/services/ServiceCard.jsx
+   - Reusable card used on index + category pages.
+   - Icon, label, summary, sub-service count, chevron, tone accent.
+
+F. src/components/services/ActionTabs.jsx
+   - Tabbed switcher for actions within ServiceDetailPage.
+
+========================================================================
+## 5. FILES TO MODIFY (minimal wiring)
+========================================================================
+
+1. src/data/services.js
+   - Full rewrite to hierarchical taxonomy (see §2).
+
+2. src/data/siteConfig.js
+   - navigation: change Services href from "/#services" to "/services".
+   - Keep secondary CTA "Explore Our Services" → "/services".
+
+3. src/App.jsx
+   - Import 3 new page components.
+   - Add 3 routes (see §3).
+
+4. src/components/layout/Header.jsx
+   - Replace plain <Link> for the Services nav item with ServicesMegaMenu.
+   - For non-Services items keep existing Link.
+
+5. src/components/layout/MobileNavigation.jsx
+   - Add "Services" expandable group showing the 7 categories as
+     collapsible accordion items (with sub-services nested).
+
+6. src/components/sections/ServicesWheelSection.jsx
+   - Map active service card button "Schedule this service" to keep
+     /contact-us (fine).
+   - Optionally add "View All Services" → /services link near heading.
+   - Read from new data shape (flatServices or refactor to categories).
+
+7. src/components/ui/iconRegistry.js
+   - Add icons used by new taxonomy:
+     Thermometer, Building2 (exists), Fan, Wind (exists), Droplets (exists),
+     Gauge (exists), Wrench (exists), Snowflake (exists), Flame (exists),
+     AirVent (exists), Layers (exists), Leaf (exists), RefreshCw (exists).
+   - Verify any missing ones (e.g. Thermometer, Settings2) and add.
+
+========================================================================
+## 6. UI / UX DIRECTION (on-brand, high-fidelity)
+========================================================================
+
+Palette (existing, no new colors):
+  navy #142C56 / navy-deep #0C1C3A / navy-ink #0A1730
+  iso-orange #F45A0A   iso-blue #0785D6   iso-charcoal #414141
+  iso-soft-white #F8FAFC   iso-ice #EAF5FC   iso-pale #FFF1E8
+
+Tone mapping (unchanged semantics):
+  cooling → iso-blue   heating → iso-orange   systems → navy/white
+  (Commercial HVAC → systems; IAQ → systems; Maintenance → systems;
+   Duct Cleaning → systems)
+
+Typography: font-display (Archivo) for headings, font-sans (Inter) body.
+Existing letter-spacing classes (mega, wide2) reused.
+
+Animations (reuse existing primitives):
+  - useReveals() fade-up staggered entrances on index + category grids.
+  - framer-motion AnimatePresence for action tab transitions.
+  - Respect useReducedMotion() everywhere (already wired in wheel).
+  - No new GSAP scroll-triggers unless needed; keep it light.
+
+Layout density: tight, max-w-shell (82rem), shell class container.
+Cards: 1px border, hover lift (translate-y-1), tone-colored top accent
+border on hover, subtle shadow. Consistent 4px/8px rhythm.
+
+Accessibility:
+  - Skip link already present.
+  - Mega-menu: focus management, Escape to close, aria-expanded,
+    aria-haspopup.
+  - Tabs: role="tablist"/tab/tabpanel, arrow-key navigation.
+  - All images have alt text.
+
+========================================================================
+## 7. IMPLEMENTATION ORDER (step-by-step)
+========================================================================
+
+Step 1: Rewrite src/data/services.js (hierarchical taxonomy + helpers).
+        Verify exports (flatServices, activeServices) keep existing
+        consumers working.
+
+Step 2: Add icons to iconRegistry.js.
+
+Step 3: Create ServicesPage.jsx (index). Verify route renders.
+
+Step 4: Create ServiceCard.jsx + ActionTabs.jsx components.
+
+Step 5: Create ServiceCategoryPage.jsx + ServiceDetailPage.jsx.
+
+Step 6: Wire routes in App.jsx.
+
+Step 7: Build ServicesMegaMenu.jsx + integrate into Header.jsx.
+
+Step 8: Update MobileNavigation.jsx with Services accordion.
+
+Step 9: Update siteConfig nav + ServicesWheelSection links.
+
+Step 10: Run npm run build + npm run lint. Fix all errors.
+
+Step 11: Browser smoke test: /services, each category, each sub-service,
+         mega-menu hover/click, mobile nav, reduced-motion.
+
+Step 12: Remove "SERVICES PAGE" section from changes.txt (leave other
+         notes/taxonomy record if useful, or clear the whole file per
+         user instruction "once done remove it from changes.txt").
+
+========================================================================
+## 8. VERIFICATION CHECKLIST
+========================================================================
+
+[ ] npm run build — passes, no errors
+[ ] npm run lint — 0 errors (fix existing unused activeItem in AdminPage)
+[ ] /services loads, 7 category cards render
+[ ] Each category link → /services/:category works
+[ ] Each sub-service link → /services/:category/:service works
+[ ] Action tabs switch content, first tab active by default
+[ ] Breadcrumbs correct on every page
+[ ] Header mega-menu: hover reveals, click navigates, Escape closes
+[ ] Mobile nav: Services group expands, sub-services visible
+[ ] Home wheel still works (no regression)
+[ ] No horizontal overflow at any breakpoint (320px → 1920px)
+[ ] Reduced-motion: no animation, content still visible
+[ ] Keyboard: tab order logical, focus states visible
+
+========================================================================
+## 9. RISKS / ASSUMPTIONS TO CONFIRM
+========================================================================
+
+⚠ IAQ sub-services are PENDING — using 4 placeholders. Replace once client
+  sends the IAQ voice.
+⚠ "Air Conditioning" ambiguous item assumed = "Air Conditioning Replacement".
+⚠ Air Handler / Zoning System sub-services assumed = Install + Replace + Repair.
+⚠ Boiler "second option" assumed = Repair (plus Replacement added by pattern).
+⚠ Actions are tabs within sub-service page, not separate routes.
+  (Client said presentation is my call — this is the chosen approach.)

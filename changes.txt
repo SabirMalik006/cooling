@@ -3,8 +3,8 @@ ISO MECHANICAL — CLIENT CHANGES TRACKER
 Services Page Redesign
 ========================================================================
 Date opened: 2026-12-07
-Status: IN PROGRESS — frontend-only implementation (no backend)
-Code changes: Implementation started per design-services.txt
+Status: IMPLEMENTED — frontend-only (no backend); lint + build passing
+Code changes: Services redesign complete per design-services.txt
 ========================================================================
 
 ========================================================================
@@ -92,8 +92,10 @@ application (SPA) built with React + Vite + Tailwind.
 - Always respect useReducedMotion() (skip animation, set opacity 1).
 
 ### Known current state (as of this work)
-- Build passes (vite build). Single chunk ~616 kB (no code-splitting).
-- Lint has 1 error: unused `activeItem` in AdminPage.jsx.
+- Build passes (vite build). Single chunk ~698 kB (no code-splitting).
+- Lint passes with 0 errors (unused `activeItem` in AdminPage.jsx removed).
+- Services taxonomy is live: 3-level hierarchy, 7 top-level categories,
+  category pages and sub-service detail pages wired.
 - Phone is a placeholder (410) 555-0198; email/hours are null.
 - Testimonials all have placeholder:true; services all verified:false.
 - AdminPage is a disconnected prototype (localStorage only; does not feed
@@ -271,16 +273,50 @@ D5. Frontend-only — no backend, no form submission wiring beyond the
 
 - [x] Decide on all ambiguous items (D1–D5)
 - [x] Write implementation spec (design-services.txt)
-- [ ] Rewrite src/data/services.js into hierarchical taxonomy
-- [ ] Add icons to iconRegistry.js
-- [ ] Create ServiceCard + ActionTabs components
-- [ ] Create ServicesPage, ServiceCategoryPage, ServiceDetailPage
-- [ ] Wire /services routes in App.jsx
-- [ ] Build ServicesMegaMenu + integrate into Header
-- [ ] Update MobileNavigation with Services accordion
-- [ ] Update siteConfig nav + ServicesWheelSection links
-- [ ] npm run build + lint — 0 errors
-- [ ] Remove this Services section from changes.txt (done)
+- [x] Rewrite src/data/services.js into hierarchical taxonomy
+- [x] Add icons to iconRegistry.js
+- [x] Create ServiceCard + ActionTabs components
+- [x] Create ServicesPage, ServiceCategoryPage, ServiceDetailPage
+- [x] Wire /services routes in App.jsx
+- [x] Build ServicesMegaMenu + integrate into Header
+- [x] Update MobileNavigation with Services accordion
+- [x] Update siteConfig nav + ServicesWheelSection links
+- [x] npm run build + lint — 0 errors
+- [x] Retain this Services section in changes.txt (client tracker)
+
+### COMPLETION NOTES
+- Routes:
+  - `/services` — services index (7 categories)
+  - `/services/:categorySlug` — category page; leaf categories render
+    ServiceDetailView directly (HVAC Maintenance, Air Duct Cleaning)
+  - `/services/:categorySlug/:serviceSlug` — sub-service detail with action tabs
+- Actions render as accessible tabs inside sub-service detail pages (not
+  routes). Arrow-key navigation + focus follows selection; reduced motion
+  respected.
+- Detail pages reuse the full-width ServiceRequestForm below content; sidebar
+  holds phone/request CTA + sibling links.
+- Desktop mega-menu (Header) and mobile Services accordion (MobileNavigation)
+  both wired to the live taxonomy. Mobile nav breakpoint aligned to the
+  header hamburger (`xl:hidden`) to remove the 1024–1279px dead zone.
+- Mega-menu Escape closes and returns focus to the trigger without the
+  focus event immediately reopening it (`ignoreFocusOpen` ref).
+- Header auto-closes the mobile sheet on resize; mobile nav + accordions
+  respect `useReducedMotion`.
+- Footer service links and site nav point to real category routes.
+- `services` named export kept as a flat alias of `flatServices` for
+  backward compatibility (AdminPage).
+
+### VERIFICATION (2026-12-07)
+- [x] npm run lint — 0 errors
+- [x] npm run build — passes (~698 kB single chunk)
+- [x] All 13 service routes load with one h1 + correct breadcrumbs
+- [x] No horizontal overflow at 320/390/768/1024/1180/1280/1440/1920 px
+- [x] Action tabs keyboard-operable (ArrowRight changes tab + panel content)
+- [x] Mega-menu opens on hover and keyboard; Escape closes + restores focus
+- [x] Mobile nav + Services accordions work at 390px and 1180px
+- [x] Reduced motion: fade-up / reveal-line elements render visible, no transform
+- [x] `#request-service` anchor jumps to the form; form fits at 320px
+- [x] No console errors during smoke test
 
 ========================================================================
 
@@ -312,43 +348,38 @@ categories I sent above, and write them here based on that. Second, the text
 written below is way too light—you can't even read what it says—so make its
 color a bit darker."
 
-### CHANGES REQUESTED (documented — no code changes applied in this commit)
+### CHANGES REQUESTED (APPLIED 2026-12-07)
 1. Coverage card paragraph (service-locations section):
-   - CURRENT (in code): "Serving Virginia, Maryland and DC. Tell us the address
+   - OLD: "Serving Virginia, Maryland and DC. Tell us the address
      and the system, and we will confirm whether it is in range — usually with
      a straight answer on the same request."
-   - REQUESTED: "Serving Virginia, Maryland and DC. Tell us the zip code, and
+   - APPLIED: "Serving Virginia, Maryland and DC. Tell us the zip code, and
      we will confirm whether it is in our range or not."
-   - Remove "and the system" (no fake background system — user connects
+   - Removed "and the system" (no fake background system — user connects
      directly with us).
-   - Remove "usually with a straight answer on the same request"
+   - Removed "usually with a straight answer on the same request"
      (client didn't understand the line).
 
-2. Darken light text for readability:
-   - Stat labels (Regions Served, Days of Comfort, Service categories,
-     Local base): currently text-iso-charcoal/55 → darken further.
-   - Coverage card paragraph: currently text-white/70 → darken further.
+2. Darkened light text for readability:
+   - Stat labels: text-iso-charcoal/55 → text-iso-charcoal/75.
+   - Coverage card paragraph: text-white/70 → text-white/85.
 
 3. Service categories stat:
-   - Should reflect the number of broad service categories from the services
-     taxonomy: HVAC Maintenance, Cooling Services, Heating Services, Indoor
-     Air Quality, Programmable Thermostat, Air Duct Cleaning, Commercial HVAC
-     (7 broad categories).
-   - Currently uses activeServices.length in AboutPage.jsx, which resolves to
-     the count of top-level categories in src/data/services.js.
+   - Now reads from activeServices.length (7 top-level categories:
+     HVAC Maintenance, Cooling Services, Heating Services, Indoor
+     Air Quality, Programmable Thermostat, Air Duct Cleaning, Commercial HVAC).
+   - Displays 7.
 
 ### FILES MODIFIED (this commit)
-- changes.txt (documentation only)
-
-### CODE FILES TO BE MODIFIED (in a future commit, not this one)
-- src/pages/AboutPage.jsx
+- changes.txt (documentation)
+- src/pages/AboutPage.jsx (copy, label contrast, category stat)
 
 ### TESTING
-- [ ] npm run build passes
-- [ ] npm run lint passes (0 errors)
-- [ ] Verify paragraph reads "Tell us the zip code, and we will confirm
+- [x] npm run build passes
+- [x] npm run lint passes (0 errors)
+- [x] Paragraph reads "Tell us the zip code, and we will confirm
       whether it is in our range or not."
-- [ ] Verify stat labels are darker and readable
-- [ ] Verify service categories stat shows 7
+- [x] Stat labels are darker and readable
+- [x] Service categories stat shows 7
 
 ========================================================================

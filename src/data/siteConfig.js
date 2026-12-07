@@ -28,13 +28,13 @@ export const siteConfig = {
 
   cta: {
     primary: { label: 'Schedule a Service', href: '/contact-us' },
-    secondary: { label: 'Explore Our Services', href: '/#services' },
+    secondary: { label: 'Explore Our Services', href: '/services' },
   },
 
   navigation: [
     { label: 'Home', href: '/' },
     { label: 'About Us', href: '/about' },
-    { label: 'Services', href: '/#services' },
+    { label: 'Services', href: '/services' },
     { label: 'Service Areas', href: '/service-areas' },
   ],
 

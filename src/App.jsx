@@ -8,6 +8,9 @@ import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ContactUsPage from './pages/ContactUsPage';
 import ServiceAreasPage from './pages/ServiceAreasPage';
+import ServicesPage from './pages/ServicesPage';
+import ServiceCategoryPage from './pages/ServiceCategoryPage';
+import ServiceDetailPage from './pages/ServiceDetailPage';
 import AdminPage from './pages/AdminPage';
 
 function RoutesWithScroll() {
@@ -31,6 +34,9 @@ function RoutesWithScroll() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact-us" element={<ContactUsPage />} />
           <Route path="/service-areas" element={<ServiceAreasPage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services/:categorySlug" element={<ServiceCategoryPage />} />
+          <Route path="/services/:categorySlug/:serviceSlug" element={<ServiceDetailPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>

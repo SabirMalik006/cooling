@@ -74,7 +74,7 @@ function StatCounter({ value, suffix = '', label }) {
 
   return (
     <div ref={ref} className="group relative flex flex-col px-4 first:pl-0 last:pr-0">
-      <dt className="order-2 mt-2.5 text-[0.6rem] uppercase leading-snug tracking-[0.15em] text-iso-charcoal/55">
+      <dt className="order-2 mt-2.5 text-[0.6rem] uppercase leading-snug tracking-[0.15em] text-iso-charcoal/75">
         {label}
       </dt>
       <dd className="order-1 font-display text-[clamp(1.9rem,3.6vw,2.7rem)] font-extrabold leading-none tracking-tight text-navy tabular-nums">
@@ -504,12 +504,11 @@ export default function AboutPage() {
                 </ol>
 
                 <div className="mt-auto border-t border-white/10 bg-gradient-to-br from-iso-orange/[0.16] via-transparent to-iso-blue/[0.12] px-5 py-3.5 sm:px-6">
-                  <p className="text-[0.8rem] leading-relaxed text-white/70">
+                  <p className="text-[0.8rem] leading-relaxed text-white/85">
                     <span className="font-display font-bold text-white">
                       Serving Virginia, Maryland and DC.
                     </span>{' '}
-                    Tell us the address and the system, and we will confirm whether it is in range —
-                    usually with a straight answer on the same request.
+                    Tell us the zip code, and we will confirm whether it is in our range or not.
                   </p>
                   <Button
                     href="/contact-us"

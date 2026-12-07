@@ -5,6 +5,7 @@ import { siteConfig } from '../../data/siteConfig';
 import logo from '../../assets/iso-mechanical-logo.jpg';
 import Button from '../ui/Button';
 import MobileNavigation from './MobileNavigation';
+import ServicesMegaMenu from './ServicesMegaMenu';
 
 function useHomeSectionSpy(enabled) {
   const [active, setActive] = useState('');
@@ -45,6 +46,8 @@ export default function Header() {
   const isHome = pathname === '/';
   const spyActive = useHomeSectionSpy(isHome);
   const activeHref = hash ? `/${hash}` : isHome ? (spyActive ? `/#${spyActive}` : '/') : pathname;
+  const isItemActive = (item) =>
+    item.href === '/services' ? pathname.startsWith('/services') : activeHref === item.href;
 
   useEffect(() => {
     const onScroll = () => {
@@ -73,6 +76,17 @@ export default function Header() {
     };
   }, [open]);
 
+  // The desktop nav takes over at xl; close the mobile sheet if the viewport grows past it.
+  useEffect(() => {
+    if (!open) return undefined;
+    const desktop = window.matchMedia('(min-width: 1280px)');
+    const onChange = (event) => {
+      if (event.matches) setOpen(false);
+    };
+    desktop.addEventListener('change', onChange);
+    return () => desktop.removeEventListener('change', onChange);
+  }, [open]);
+
   const overHero = !scrolled;
 
   return (
@@ -81,7 +95,7 @@ export default function Header() {
         className={`fixed inset-x-0 top-0 z-[60] border-b transition-[background-color,box-shadow,border-color] duration-500 ${
           scrolled
             ? 'border-navy/10 bg-white/95 shadow-[0_10px_30px_-22px_rgba(20,44,86,0.65)] backdrop-blur-md'
-            : 'border-white/12 bg-navy-ink/85 backdrop-blur-md'
+            : 'border-white/10 bg-navy-ink/85 backdrop-blur-md'
         }`}
       >
         <div className="shell flex h-[var(--header-h)] items-center justify-between gap-6">
@@ -125,7 +139,20 @@ export default function Header() {
 
           <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex">
             {siteConfig.navigation.map((item) => {
-              const isActive = activeHref === item.href;
+              const isActive = isItemActive(item);
+
+              if (item.href === '/services') {
+                return (
+                  <ServicesMegaMenu
+                    key={item.href}
+                    href={item.href}
+                    label={item.label}
+                    isActive={isActive}
+                    overHero={overHero}
+                  />
+                );
+              }
+
               return (
                 <Link
                   key={item.href}
