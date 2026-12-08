@@ -40,7 +40,10 @@ export const siteConfig = {
 
   social: [],
 
-  legal: [],
+  legal: [
+    { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+    { label: 'Privacy Policy', href: '/privacy-policy' },
+  ],
 };
 
 export default siteConfig;

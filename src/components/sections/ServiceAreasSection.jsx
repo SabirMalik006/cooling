@@ -4,19 +4,23 @@ import { gsap, EASE } from '../../animations/gsap';
 import useReveals from '../../animations/useReveals';
 import useReducedMotion from '../../hooks/useReducedMotion';
 import { siteConfig } from '../../data/siteConfig';
-import { hq, communities, coverageNote } from '../../data/serviceAreas';
+import { hq, coverageLead, coverageNote, coverageRegions } from '../../data/serviceAreas';
 import { mapMeta, mapPaths } from '../../data/marylandMap';
 import SectionHeading from '../ui/SectionHeading';
 import Button from '../ui/Button';
 
 const CONTEXT_STATES = [
   'pennsylvania',
-  'virginia',
   'westVirginia',
   'delaware',
   'newJersey',
   'ohio',
-  'districtOfColumbia',
+];
+
+const SERVICE_REGIONS = [
+  { key: 'maryland', label: 'Maryland', color: '#F45A0A', fillOpacity: 0.18 },
+  { key: 'districtOfColumbia', label: 'Washington, DC', color: '#142C56', fillOpacity: 0.55 },
+  { key: 'virginia', label: 'Virginia', color: '#0785D6', fillOpacity: 0.18 },
 ];
 
 const CONTEXT_LABELS = [
@@ -37,23 +41,23 @@ export default function ServiceAreasSection() {
     if (reduced) return undefined;
 
     const ctx = gsap.context(() => {
-      const maryland = mapRef.current?.querySelector('[data-state="maryland"]');
-      if (maryland) {
-        const length = maryland.getTotalLength();
-        gsap.set(maryland, { strokeDasharray: length, strokeDashoffset: length, fill: 'transparent' });
-        gsap.to(maryland, {
+      mapRef.current?.querySelectorAll('[data-service-region]').forEach((region) => {
+        const length = region.getTotalLength();
+        gsap.set(region, { strokeDasharray: length, strokeDashoffset: length, fill: 'transparent' });
+        gsap.to(region, {
           strokeDashoffset: 0,
           duration: 2.2,
           ease: EASE,
           scrollTrigger: { trigger: mapRef.current, start: 'top 75%', once: true },
         });
-        gsap.to(maryland, {
-          fill: 'rgba(255,255,255,1)',
+        gsap.to(region, {
+          fill: region.dataset.regionColor,
+          fillOpacity: Number(region.dataset.fillOpacity),
           duration: 1,
           delay: 1.2,
           scrollTrigger: { trigger: mapRef.current, start: 'top 75%', once: true },
         });
-      }
+      });
 
       gsap.from('[data-context]', {
         opacity: 0,
@@ -103,91 +107,75 @@ export default function ServiceAreasSection() {
           align="center"
           id="areas-heading"
           className="mx-auto max-w-3xl"
-          eyebrow="States & Service Areas"
+          eyebrow="Service Areas"
+          eyebrowClassName="rounded-full border border-navy/10 bg-white px-4 py-2 shadow-sm"
+          showMarker={false}
+          eyebrowTextClassName="text-[0.82rem] font-bold tracking-[0.16em] text-navy"
           lines={['Rooted in Millersville,', 'Ready for Maryland.']}
           lead={coverageNote}
         />
 
-        <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-center lg:gap-8 xl:gap-10">
-          <div className="flex flex-col lg:col-span-5">
-            <address className="fade-up not-italic">
-              <div className="flex items-start gap-3.5 border border-navy/10 bg-white p-4 shadow-[0_20px_40px_-34px_rgba(20,44,86,0.45)] sm:p-5">
-                <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-iso-orange/25 bg-iso-soft-white text-iso-orange">
-                  <MapPin className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <p className="font-display text-[0.58rem] font-semibold uppercase tracking-wide2 text-navy/50">
-                    {hq.label}
-                  </p>
-                  <p className="mt-1.5 font-display text-[1.05rem] font-bold leading-snug text-navy sm:text-[1.1rem]">
+        <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-stretch lg:gap-8 xl:gap-10">
+          <div className="lg:col-span-5">
+            <div className="fade-up relative flex h-full flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-[0_26px_60px_-44px_rgba(20,44,86,0.5)]">
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-iso-orange via-iso-orange/40 to-iso-blue"
+              />
+              <div className="flex h-full flex-col p-5 sm:p-7">
+                <div className="flex items-center gap-4">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-iso-orange/20 bg-iso-soft-white text-iso-orange">
+                    <MapPin className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="font-display text-[0.62rem] font-semibold uppercase tracking-wide2 text-iso-orange">
+                      Local service base
+                    </p>
+                    <h3 className="mt-1 font-display text-[1.25rem] font-bold leading-tight text-navy">
+                      {hq.city}, {hq.stateAbbr}
+                    </h3>
+                  </div>
+                </div>
+
+                <address className="mt-6 rounded-xl border border-navy/8 bg-iso-soft-white px-4 py-4 not-italic">
+                  <p className="font-display text-[0.96rem] font-semibold leading-snug text-navy">
                     {siteConfig.address.line1}
-                    <br />
+                  </p>
+                  <p className="mt-1 text-[0.86rem] text-iso-charcoal/75">
                     {siteConfig.address.line2}
                   </p>
-                  <p className="mt-1 text-[0.84rem] text-iso-charcoal/70">{siteConfig.address.country}</p>
+                  <p className="mt-1 text-[0.76rem] text-iso-charcoal/50">
+                    {siteConfig.address.country}
+                  </p>
+                </address>
+
+                <div className="mt-6 flex flex-1 items-stretch gap-4 border-y border-navy/10 py-5">
+                  <span
+                    aria-hidden="true"
+                    className="w-[3px] shrink-0 self-stretch rounded-full bg-gradient-to-b from-iso-orange via-iso-orange/40 to-iso-blue"
+                  />
+                  <p className="flex items-center font-display text-[1.08rem] font-semibold leading-[1.6] text-navy/85 sm:text-[1.2rem]">
+                    {coverageLead}
+                  </p>
+                </div>
+
+                <div className="mt-auto pt-6">
+                  <Button href="/contact-us" variant="primary">
+                    Schedule your service
+                  </Button>
                 </div>
               </div>
-            </address>
-
-            <div className="fade-up mt-5">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <span className="h-px w-6 bg-iso-orange" aria-hidden="true" />
-                  <h3 className="font-display text-[0.62rem] font-semibold uppercase tracking-wide2 text-navy/60">
-                    Communities near our base
-                  </h3>
-                </div>
-                <span className="text-[0.6rem] uppercase tracking-[0.14em] text-iso-charcoal/45">
-                  {communities.length} listed
-                </span>
-              </div>
-
-              <ul className="mt-3 flex flex-wrap gap-1.5 sm:gap-2">
-                {communities.map((community) => (
-                  <li key={community.name}>
-                    <span
-                      className={`inline-flex items-center gap-1.5 border px-2.5 py-1.5 text-[0.74rem] transition sm:px-3 sm:text-[0.76rem] ${
-                        community.status === 'hq'
-                          ? 'border-iso-orange bg-iso-orange text-white shadow-[0_10px_24px_-18px_rgba(244,90,10,0.9)]'
-                          : 'border-navy/12 bg-white/90 text-iso-charcoal/80 hover:border-navy/25'
-                      }`}
-                    >
-                      {community.name}
-                      {community.status === 'hq' && (
-                        <span className="rounded-sm bg-white/20 px-1.5 py-0.5 font-display text-[0.5rem] font-semibold uppercase tracking-[0.14em]">
-                          HQ
-                        </span>
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              <p className="mt-3 flex items-start gap-2 text-[0.74rem] leading-relaxed text-iso-charcoal/60">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full border border-navy/35" aria-hidden="true" />
-                Unmarked communities are listed for confirmation — coverage is confirmed request by
-                request.
-              </p>
-            </div>
-
-            <div className="fade-up mt-5 flex flex-wrap items-center gap-3">
-              <Button href="/contact-us" variant="primary">
-                Schedule your service
-              </Button>
-              <span className="text-[0.66rem] uppercase tracking-[0.14em] text-navy/45">
-                ZIP confirmed per request
-              </span>
             </div>
           </div>
 
           <div className="lg:col-span-7">
             <div
               ref={mapRef}
-              className="fade-up relative overflow-hidden border border-navy/10 bg-white p-2.5 shadow-[0_26px_60px_-44px_rgba(20,44,86,0.7)] sm:p-4"
+              className="fade-up relative overflow-hidden rounded-2xl border border-navy/10 bg-white p-2.5 shadow-[0_26px_60px_-44px_rgba(20,44,86,0.7)] sm:p-4"
             >
               <div className="mb-2 flex items-center justify-between gap-3 border-b border-navy/10 pb-2.5">
                 <span className="font-display text-[0.58rem] font-semibold uppercase tracking-wide2 text-navy/55">
-                  {siteConfig.address.state} · {siteConfig.address.stateAbbr}
+                  {coverageRegions.map((region) => region.label).join(' · ')}
                 </span>
                 <span className="flex items-center gap-1.5 rounded-full border border-navy/10 bg-iso-soft-white px-2.5 py-1 text-[0.58rem] uppercase tracking-[0.14em] text-iso-charcoal/60">
                   <Navigation className="h-3 w-3 text-iso-blue" aria-hidden="true" />
@@ -195,11 +183,11 @@ export default function ServiceAreasSection() {
                 </span>
               </div>
 
-              <div className="rounded-sm bg-iso-soft-white/40 p-1 sm:p-2">
+              <div className="rounded-xl bg-iso-soft-white/40 p-1 sm:p-2">
                 <svg
                   viewBox={`0 0 ${mapMeta.viewWidth} ${mapMeta.viewHeight}`}
                   role="img"
-                  aria-label={`Map of Maryland with the ISO Mechanical headquarters marked in ${hq.city}`}
+                  aria-label={`Map highlighting Maryland, Washington, DC, and Virginia service regions near ${hq.city}`}
                   className="mx-auto h-auto w-full max-h-[22rem] sm:max-h-[26rem] lg:max-h-[24rem] xl:max-h-[27rem]"
                   preserveAspectRatio="xMidYMid meet"
                 >
@@ -230,14 +218,21 @@ export default function ServiceAreasSection() {
                     ) : null,
                   )}
 
-                  <path
-                    data-state="maryland"
-                    d={mapPaths.maryland}
-                    fill="#FFFFFF"
-                    stroke="#142C56"
-                    strokeWidth="2"
-                    strokeLinejoin="round"
-                  />
+                  {SERVICE_REGIONS.map((region) => (
+                    <path
+                      key={region.key}
+                      data-service-region
+                      data-region-color={region.color}
+                      data-fill-opacity={region.fillOpacity}
+                      d={mapPaths[region.key]}
+                      fill={region.color}
+                      fillOpacity={region.fillOpacity}
+                      stroke={region.color}
+                      strokeOpacity="0.9"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                    />
+                  ))}
 
                   {CONTEXT_LABELS.map((label) => (
                     <text
@@ -304,31 +299,21 @@ export default function ServiceAreasSection() {
                     >
                       {points.millersville.label}
                     </text>
-                    <text
-                      x={marker.x + 52}
-                      y={marker.y + 13}
-                      fill="#142C56"
-                      fillOpacity="0.55"
-                      fontSize="12"
-                      fontWeight="600"
-                      letterSpacing="1.6"
-                    >
-                      HEADQUARTERS
-                    </text>
                   </g>
                 </svg>
               </div>
 
               <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-navy/10 pt-2.5 text-[0.62rem] uppercase tracking-[0.14em] text-iso-charcoal/55">
-                <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-iso-orange" aria-hidden="true" />
-                  Headquarters
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-navy/45" aria-hidden="true" />
-                  Nearby reference cities
-                </span>
-                <span className="hidden sm:inline text-iso-charcoal/40">Boundary data: us-atlas</span>
+                {SERVICE_REGIONS.map((region) => (
+                  <span className="flex items-center gap-1.5" key={region.key}>
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: region.color }}
+                      aria-hidden="true"
+                    />
+                    {region.label}
+                  </span>
+                ))}
               </div>
             </div>
           </div>

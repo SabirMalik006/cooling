@@ -133,19 +133,19 @@ export default function ServicesMegaMenu({
           onMouseEnter={clearTimer}
         >
           <div
-            className="mx-auto w-full max-w-shell overflow-hidden border border-navy/10 bg-white text-navy shadow-[0_40px_90px_-45px_rgba(8,23,47,0.55)]"
+            className="mx-auto w-full max-w-shell overflow-hidden rounded-2xl border border-white bg-gradient-to-br from-white via-white to-[#f5f8fc] text-navy shadow-[0_38px_90px_-42px_rgba(8,23,47,0.58)] ring-1 ring-navy/[0.06]"
             onKeyDown={(event) => {
               if (event.key === 'Escape') closeAndFocusTrigger();
             }}
           >
             <div className="grid lg:grid-cols-[minmax(0,21rem)_1fr]">
               {/* category rail */}
-              <div className="border-b border-navy/10 bg-iso-soft-white/70 p-3 lg:border-b-0 lg:border-r">
+              <div className="border-b border-navy/10 bg-gradient-to-br from-[#f3f8fd] via-[#f8fafc] to-[#eef5fb] p-3 lg:border-b-0 lg:border-r">
                 <div className="flex items-center justify-between gap-3 px-2 pb-2 pt-1">
-                  <p className="font-display text-[0.54rem] font-semibold uppercase tracking-[0.2em] text-navy/45">
+                  <p className="font-display text-[0.54rem] font-bold uppercase tracking-[0.2em] text-iso-blue">
                     Service categories
                   </p>
-                  <span className="rounded-full border border-navy/10 bg-white px-2 py-0.5 font-display text-[0.5rem] font-semibold uppercase tracking-[0.12em] text-iso-charcoal/50">
+                  <span className="rounded-full border border-iso-orange/20 bg-iso-pale-orange px-2 py-0.5 font-display text-[0.5rem] font-bold uppercase tracking-[0.12em] text-iso-orange shadow-sm">
                     {serviceCategories.length}
                   </span>
                 </div>
@@ -164,24 +164,24 @@ export default function ServicesMegaMenu({
                           onMouseEnter={() => setActiveId(item.id)}
                           onFocus={() => setActiveId(item.id)}
                           onClick={() => setOpen(false)}
-                          className={`flex items-center gap-3 border-l-2 px-3 py-2.5 transition duration-150 ${
+                          className={`flex items-center gap-3 rounded-lg border-l-2 px-3 py-2.5 transition duration-200 ${
                             selected
-                              ? `${styles.border} ${styles.softBg}`
-                              : 'border-transparent hover:bg-white'
+                              ? `${styles.border} ${styles.softBg} shadow-[0_5px_16px_-12px_rgba(20,44,86,0.5)]`
+                              : 'border-transparent hover:bg-white hover:shadow-sm'
                           }`}
                         >
                           <span
                             className={`grid h-8 w-8 shrink-0 place-items-center border ${
                               selected
-                                ? `${styles.softBorder} bg-white ${styles.text}`
-                                : 'border-navy/10 bg-white/70 text-navy/55'
+                                ? `${styles.border} ${styles.bg} text-white shadow-sm`
+                                : 'border-navy/10 bg-white text-navy/50 shadow-[0_2px_5px_-4px_rgba(20,44,86,0.3)]'
                             }`}
                           >
                             <Icon className="h-3.5 w-3.5" strokeWidth={1.9} aria-hidden="true" />
                           </span>
                           <span className="min-w-0 flex-1">
                             <span
-                              className={`block font-display text-[0.8rem] font-semibold leading-tight ${
+                              className={`block font-display text-[0.8rem] font-bold leading-tight transition-colors ${
                                 selected ? 'text-navy' : 'text-navy/70'
                               }`}
                             >
@@ -207,19 +207,19 @@ export default function ServicesMegaMenu({
               </div>
 
               {/* detail panel */}
-              <div className="min-h-[18rem] p-5 sm:p-6">
+              <div className="flex min-h-[18rem] flex-col bg-gradient-to-br from-white via-white to-[#f7faff] p-5 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-4 border-b border-navy/10 pb-4">
                   <div className="flex items-start gap-3">
                     <span
-                      className={`grid h-10 w-10 shrink-0 place-items-center border ${activeStyles.softBorder} ${activeStyles.softBg} ${activeStyles.text}`}
+                      className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border ${activeStyles.softBorder} ${activeStyles.softBg} ${activeStyles.text} shadow-sm`}
                     >
                       <ActiveIcon className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="font-display text-[0.52rem] font-semibold uppercase tracking-[0.18em] text-navy/40">
+                      <p className={`font-display text-[0.52rem] font-bold uppercase tracking-[0.18em] ${activeStyles.text}`}>
                         {TONE_LABELS[active.tone]}
                       </p>
-                      <h3 className="mt-0.5 font-display text-[1.15rem] font-bold leading-tight text-navy">
+                      <h3 className="mt-0.5 font-display text-[1.15rem] font-extrabold leading-tight tracking-tight text-navy">
                         {active.label}
                       </h3>
                     </div>
@@ -228,7 +228,7 @@ export default function ServicesMegaMenu({
                   <Link
                     to={active.href}
                     onClick={() => setOpen(false)}
-                    className={`inline-flex items-center gap-1.5 font-display text-[0.56rem] font-semibold uppercase tracking-[0.14em] ${activeStyles.text} transition hover:opacity-70`}
+                    className={`inline-flex items-center gap-1.5 rounded-full border ${activeStyles.softBorder} ${activeStyles.softBg} px-3 py-1.5 font-display text-[0.56rem] font-bold uppercase tracking-[0.12em] ${activeStyles.text} transition hover:brightness-[0.97]`}
                   >
                     View category
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -240,7 +240,7 @@ export default function ServicesMegaMenu({
                 </p>
 
                 {active.leaf ? (
-                  <div className="mt-4 border border-navy/10 bg-iso-soft-white p-4">
+                  <div className={`mt-4 rounded-xl border ${activeStyles.softBorder} bg-gradient-to-br from-white to-iso-soft-white p-4 shadow-sm`}>
                     <p className="text-[0.78rem] leading-[1.65] text-iso-charcoal/65">
                       {active.description}
                     </p>
@@ -248,7 +248,7 @@ export default function ServicesMegaMenu({
                       {active.includes?.slice(0, 3).map((item) => (
                         <span
                           key={item}
-                          className="border border-navy/10 bg-white px-2.5 py-1 text-[0.64rem] leading-snug text-iso-charcoal/60"
+                          className={`rounded-full border ${activeStyles.softBorder} ${activeStyles.softBg} px-2.5 py-1 text-[0.64rem] leading-snug text-iso-charcoal/70`}
                         >
                           {item}
                         </span>
@@ -256,7 +256,7 @@ export default function ServicesMegaMenu({
                     </div>
                   </div>
                 ) : (
-                  <ul className="mt-4 grid gap-1 sm:grid-cols-2">
+                  <ul className="mt-4 grid flex-1 auto-rows-fr gap-2 sm:grid-cols-2">
                     {(active.children || []).map((child) => {
                       const ChildIcon = getIcon(child.icon);
                       const options = child.actions?.length || 0;
@@ -266,16 +266,16 @@ export default function ServicesMegaMenu({
                           <Link
                             to={`/services/${active.id}/${child.id}`}
                             onClick={() => setOpen(false)}
-                            className="group flex items-start gap-3 border border-transparent p-2.5 transition duration-150 hover:border-navy/10 hover:bg-iso-soft-white"
+                            className={`group flex h-full items-center gap-4 rounded-xl border ${activeStyles.softBorder} ${activeStyles.softBg} p-4 shadow-[0_8px_24px_-20px_rgba(20,44,86,0.35)] transition duration-200 ${activeStyles.hoverBorder} hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_14px_28px_-20px_rgba(20,44,86,0.42)]`}
                           >
-                            <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center border border-navy/10 bg-white text-navy/55 transition group-hover:text-navy">
-                              <ChildIcon className="h-3 w-3" strokeWidth={1.9} aria-hidden="true" />
+                            <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border ${activeStyles.softBorder} bg-white ${activeStyles.text} shadow-sm transition ${activeStyles.hoverText}`}>
+                              <ChildIcon className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
                             </span>
                             <span className="min-w-0 flex-1">
-                              <span className="block font-display text-[0.76rem] font-semibold leading-tight text-navy/75 transition group-hover:text-navy">
+                              <span className={`block font-display text-[0.88rem] font-bold leading-tight text-navy transition ${activeStyles.hoverText}`}>
                                 {child.label}
                               </span>
-                              <span className="mt-0.5 block truncate text-[0.66rem] leading-snug text-iso-charcoal/50">
+                              <span className="mt-1 block text-[0.7rem] leading-snug text-iso-charcoal/60">
                                 {options ? `${options} options` : 'Service detail'}
                               </span>
                             </span>
@@ -289,16 +289,16 @@ export default function ServicesMegaMenu({
             </div>
 
             {/* footer strip */}
-            <div className="flex flex-col gap-3 border-t border-navy/10 bg-iso-soft-white px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-[0.76rem] leading-relaxed text-iso-charcoal/60">
-                <span className="font-semibold text-navy">Not sure what you need?</span>{' '}
+            <div className="flex flex-col gap-3 border-t border-white/10 bg-gradient-to-r from-navy-ink via-navy to-[#1a3a6e] px-5 py-3 text-white sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-[0.76rem] leading-relaxed text-white/70">
+                <span className="font-semibold text-white">Not sure what you need?</span>{' '}
                 Describe the symptom and we&apos;ll route the request.
               </p>
               <div className="flex shrink-0 items-center gap-2.5">
                 {siteConfig.phone && (
                   <a
                     href={`tel:${siteConfig.phone.replace(/[^+\d]/g, '')}`}
-                    className="inline-flex items-center gap-1.5 font-display text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-navy/65 transition hover:text-navy"
+                    className="inline-flex items-center gap-1.5 font-display text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-white/75 transition hover:text-white"
                   >
                     <Phone className="h-3.5 w-3.5 text-iso-orange" strokeWidth={2} aria-hidden="true" />
                     {siteConfig.phone}

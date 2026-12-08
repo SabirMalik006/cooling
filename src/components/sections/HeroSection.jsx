@@ -1,17 +1,25 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { gsap, EASE } from '../../animations/gsap';
 import useReducedMotion from '../../hooks/useReducedMotion';
 import { siteConfig } from '../../data/siteConfig';
 import heroImage from '../../assets/img/hero-home.jpg';
+import heatPumpImage from '../../assets/img/heat-pump.jpg';
+import technicianImage from '../../assets/img/why-technician.jpg';
 import Button from '../ui/Button';
 import AirflowCanvas from './AirflowCanvas';
 
 const HEADLINE = ['Comfort,', 'Engineered for', 'Every Season.'];
+const HERO_SLIDES = [
+  { src: heroImage, alt: 'Modern home exterior at dusk with warm interior light' },
+  { src: heatPumpImage, alt: 'Outdoor heat pump installed beside a home' },
+  { src: technicianImage, alt: 'HVAC technician inspecting an air conditioning system' },
+];
 
 export default function HeroSection() {
   const rootRef = useRef(null);
   const reduced = useReducedMotion();
+  const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
     if (reduced) return undefined;
@@ -49,6 +57,16 @@ export default function HeroSection() {
     }, rootRef);
 
     return () => ctx.revert();
+  }, [reduced]);
+
+  useEffect(() => {
+    if (reduced) return undefined;
+
+    const intervalId = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % HERO_SLIDES.length);
+    }, 4500);
+
+    return () => window.clearInterval(intervalId);
   }, [reduced]);
 
   return (
@@ -91,15 +109,14 @@ export default function HeroSection() {
         <div className="lg:col-span-7 xl:col-span-6">
           <div
             data-hero="eyebrow"
-            className="eyebrow mb-8 inline-flex border border-white/15 px-4 py-2 text-white/70"
+            className="eyebrow mb-8 inline-flex items-center border border-white/20 bg-white/10 px-4 py-2 text-[0.88rem] font-extrabold tracking-[0.14em] text-white/90 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.6)] backdrop-blur-sm"
           >
-            <span aria-hidden="true" className="h-px w-7 bg-iso-orange" />
             {siteConfig.fullName}
           </div>
 
           <h1
             id="hero-heading"
-            className="text-[clamp(2rem,6vw,4.8rem)] font-extrabold leading-[0.92] tracking-mega text-white text-left"
+            className="text-[clamp(2rem,6vw,4.8rem)] font-extrabold leading-[1.04] tracking-mega text-white text-left"
           >
             {HEADLINE.map((line) => (
               <span data-hero="line" className="hero-line" key={line}>
@@ -143,21 +160,28 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="relative lg:col-span-5 xl:col-span-6">
+        <div className="relative flex flex-col items-center lg:col-span-5 xl:col-span-6">
           <figure
             data-hero="image"
-            className="relative overflow-hidden will-change-[clip-path]"
+            className="relative aspect-[4/5] w-full max-w-[28rem] overflow-hidden rounded-xl border border-white/15 shadow-[0_30px_75px_-42px_rgba(0,0,0,0.8)] will-change-[clip-path]"
             style={{ clipPath: 'inset(0% 0% 0% 0%)' }}
           >
-            <img
-              src={heroImage}
-              alt="Modern home exterior at dusk with warm interior light"
-              width={1200}
-              height={1600}
-              fetchPriority="high"
-              decoding="async"
-              className="h-[42vh] w-full object-cover object-center sm:h-[50vh] lg:h-[58vh]"
-            />
+            {HERO_SLIDES.map((slide, index) => (
+              <img
+                key={slide.src}
+                src={slide.src}
+                alt={activeSlide === index ? slide.alt : ''}
+                aria-hidden={activeSlide !== index}
+                width={1200}
+                height={1600}
+                fetchPriority={index === 0 ? 'high' : 'auto'}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 motion-reduce:transition-none ${
+                  activeSlide === index ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            ))}
             <div
               aria-hidden="true"
               className="absolute inset-0"
@@ -167,18 +191,37 @@ export default function HeroSection() {
               }}
             />
             <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-iso-orange via-white/30 to-iso-blue" />
+            <div
+              data-hero="badge"
+              className="absolute bottom-4 left-4 max-w-[15rem] border border-white/15 bg-navy-ink/85 px-5 py-4 backdrop-blur-sm sm:bottom-5 sm:left-5"
+            >
+              <p className="font-display text-[0.62rem] uppercase tracking-wide2 text-iso-blue">
+                Precision Engineering
+              </p>
+              <p className="mt-2 text-[0.84rem] leading-snug text-white/75">
+                Year-round comfort, planned around your space.
+              </p>
+            </div>
           </figure>
 
-          <div
-            data-hero="badge"
-            className="absolute -bottom-6 left-4 hidden max-w-[15rem] border border-white/15 bg-navy-ink/85 px-5 py-4 backdrop-blur-sm sm:block lg:-left-8"
-          >
-            <p className="font-display text-[0.62rem] uppercase tracking-wide2 text-iso-blue">
-              Precision Engineering
-            </p>
-            <p className="mt-2 text-[0.84rem] leading-snug text-white/75">
-              Year-round comfort, planned around your space.
-            </p>
+          <div className="mt-3 flex items-center justify-center gap-1.5" role="group" aria-label="Choose hero image">
+            {HERO_SLIDES.map((slide, index) => (
+              <button
+                key={slide.src}
+                type="button"
+                aria-label={`Show image ${index + 1}: ${slide.alt}`}
+                aria-pressed={activeSlide === index}
+                onClick={() => setActiveSlide(index)}
+                className="grid h-8 w-8 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-2 w-2 rounded-full transition-colors duration-300 ${
+                    activeSlide === index ? 'bg-iso-orange' : 'bg-white/45 hover:bg-white/80'
+                  }`}
+                />
+              </button>
+            ))}
           </div>
         </div>
       </div>

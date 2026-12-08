@@ -90,6 +90,8 @@ export default function WhyChooseUsSection() {
             as="h2"
             align="center"
             eyebrow="Why Choose Us"
+            showMarker={false}
+            eyebrowTextClassName="text-[0.82rem] font-bold tracking-[0.16em] text-navy"
             lines={['Your Comfort Deserves', 'a Better Standard.']}
             lead="Every space is different. The right heating and cooling solution should reflect the way you live, work, and experience comfort."
           />
@@ -175,16 +177,6 @@ export default function WhyChooseUsSection() {
               ))}
             </ul>
 
-            <div className="rule mb-5" aria-hidden="true" />
-            <div className="fade-up flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
-              <span className="text-[0.68rem] uppercase tracking-[0.18em] text-navy/55">
-                Heating planned with cooling in mind
-              </span>
-              <span className="hidden h-px min-w-[3rem] flex-1 bg-navy/15 sm:block" aria-hidden="true" />
-              <span className="text-[0.68rem] uppercase tracking-[0.18em] text-iso-orange">
-                Schedule a Service
-              </span>
-            </div>
           </div>
         </div>
       </div>

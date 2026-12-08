@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { Facebook, Instagram, Linkedin } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import { activeServices } from '../../data/services';
 import { communities, hq } from '../../data/serviceAreas';
@@ -8,6 +9,26 @@ import useReducedMotion from '../../hooks/useReducedMotion';
 import logo from '../../assets/iso-mechanical-logo.jpg';
 
 const year = new Date().getFullYear();
+const socialPlatforms = [
+  { label: 'Facebook', Icon: Facebook, color: '#1877F2' },
+  { label: 'Instagram', Icon: Instagram, gradient: 'linear-gradient(135deg, #833AB4 0%, #E1306C 52%, #FCAF45 100%)' },
+  { label: 'X', Icon: XLogo, color: '#fff' },
+  { label: 'LinkedIn', Icon: Linkedin, color: '#0A66C2' },
+];
+
+function XLogo({ className, style }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      style={style}
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M18.901 1.153h3.68L14.54 10.4l9.5 12.6h-7.44l-5.83-7.63-6.67 7.63H.42l8.59-9.83L.12 1.153h7.63l5.27 6.97 5.88-6.97ZM17.61 20.9h2.04L6.64 3.14H4.45L17.61 20.9Z" />
+    </svg>
+  );
+}
 
 function ColumnHeading({ children }) {
   return (
@@ -80,13 +101,36 @@ export default function Footer() {
               precision and delivered with care.
             </p>
 
-            <div className="mt-6 flex flex-wrap justify-center gap-3 sm:justify-start">
-              <span className="border border-iso-orange/50 px-3 py-1.5 text-[0.58rem] uppercase tracking-[0.16em] text-iso-orange">
-                Heating
-              </span>
-              <span className="border border-iso-blue/50 px-3 py-1.5 text-[0.58rem] uppercase tracking-[0.16em] text-iso-blue">
-                Cooling
-              </span>
+            <div className="mt-8">
+              <ul aria-label="Social platforms" className="flex justify-center gap-3 sm:justify-start">
+                {socialPlatforms.map(({ label, Icon, color, gradient }) => (
+                  <li key={label}>
+                    <span
+                      role="img"
+                      aria-label={label}
+                      className="grid h-12 w-12 place-items-center rounded-full border border-white/15 bg-white/[0.04] transition duration-300 hover:-translate-y-0.5 hover:scale-105 hover:border-white/40 sm:h-14 sm:w-14"
+                      style={{
+                        borderColor: gradient ? '#E1306C' : color,
+                        background: gradient || 'rgba(255,255,255,0.04)',
+                      }}
+                    >
+                      <Icon
+                        className="h-5 w-5 sm:h-6 sm:w-6"
+                        style={{ color: gradient ? '#fff' : color }}
+                        strokeWidth={2.1}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mx-auto mt-5 max-w-[36ch] text-[0.88rem] leading-relaxed text-white/65 sm:mx-0">
+                We provide HVAC service 24/7. Whenever you need us,{' '}
+                <Link to="/contact-us" className="font-semibold text-white underline decoration-iso-orange/70 underline-offset-4 transition-colors hover:text-iso-orange">
+                  contact our team
+                </Link>
+                .
+              </p>
             </div>
           </div>
 
@@ -94,6 +138,16 @@ export default function Footer() {
             <ColumnHeading>Explore</ColumnHeading>
             <ul className="flex flex-col items-center gap-3 sm:items-start">
               {siteConfig.navigation.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    to={item.href}
+                    className="link-underline text-[0.9rem] text-white/65 transition hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+              {siteConfig.legal.map((item) => (
                 <li key={item.href}>
                   <Link
                     to={item.href}

@@ -383,3 +383,82 @@ color a bit darker."
 - [x] Service categories stat shows 7
 
 ========================================================================
+
+========================================================================
+## ABOUT PAGE — STATS SECTION REDESIGN (2026-12-08)
+========================================================================
+
+### VERBATIM CLIENT REQUIREMENTS
+"Is section ka design achha sa bnao aur sahi kar ke likho, aur sahi jo
+services hain hamare utne hi count me likho, clear. And text ka size
+kafi chota hai wo b bada kro."
+(Stats shown: 3 / Days of Comfort / 365 / Service categories / 7 /
+Local base / 1)
+
+### CHANGES APPLIED
+1. Design: stats are now individual white cards (border, shadow,
+   orange→blue top accent bar, hover lift + glow) instead of a plain
+   divided row. Grid: 2 cols mobile, 4 cols lg with gap.
+2. Count: "Service categories 7" → "Services" reading from
+   totalServiceCount (flatServices = 18: 16 sub-services + 2 leaf
+   categories). Value is data-driven, updates automatically with the
+   taxonomy in src/data/services.js.
+3. Text size: stat labels 0.6rem → 0.82rem (darker: charcoal/85);
+   stat values clamp(1.9rem…2.7rem) → clamp(2.3rem…3.3rem).
+
+### FILES MODIFIED
+- src/pages/AboutPage.jsx (StatCounter card design, COMPANY_STATS
+  count source, label/value sizes, dl grid)
+
+### TESTING
+- [x] npm run lint — 0 errors
+- [x] npm run build — passes
+
+========================================================================
+
+## SERVICE AREAS — COVERAGE RADAR POINTERS (2026-12-08)
+
+### CLIENT REQUEST
+"Coverage radar / Live check card — jojo hamari locations hain unki
+pointer bnao aur unko point kro location-wise, design yahi sahi hai.
+Annapolis aur Arlington ye words b remove krdo."
+
+### APPLIED (src/pages/ServiceAreasPage.jsx, hero radar card)
+- Removed the floating "Annapolis" / "Arlington" word chips.
+- Pins now show the 3 coverage REGIONS (client: "Maryland, Washington,
+  DC, Virginia names show hon aur circle ke sath points per kro"):
+  Maryland (top of outer ring), Washington, DC (left of outer ring),
+  Virginia (bottom of outer ring) — each dot sits exactly ON the
+  r=112 circle (viewBox 240 coords → 3.3% / 50% / 96.7%).
+- SVG + pins wrapped in one relative box (h-44/sm:h-48) so pin
+  percentages map 1:1 to the viewBox — dots land precisely on the ring
+  at every size.
+- Labels offset outward from each dot (top→below, left→right,
+  bottom→above) so they never sit on the ring or overflow the card.
+- Added 3 tiny decorative blips on inner rings (texture only).
+- HQ center dot + "Millersville · HQ" chip kept; card design unchanged.
+
+### TESTING
+- [x] npm run lint — 0 errors
+- [x] npm run build — passes
+
+========================================================================
+
+## SERVICE AREAS HERO — HEADING SPACING (2026-12-08)
+
+### CLIENT REQUEST
+"Find your town, confirm your coverage — gaps add kro, words me bahut
+kam hai." (word spacing too tight)
+
+### APPLIED (src/pages/ServiceAreasPage.jsx, h1)
+- Added [word-spacing:0.14em] so words breathe.
+- Line gap between the two heading lines: mt-1 → mt-3.
+- leading-[1.05] → leading-[1.15] (line height roomier).
+- Capitalization: "Find your town," → "Find your Town," and
+  "confirm your coverage." → "Confirm your Coverage."
+
+### TESTING
+- [x] npm run lint — 0 errors
+- [x] npm run build — passes
+
+========================================================================

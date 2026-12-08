@@ -3,6 +3,24 @@
 @tailwind utilities;
 
 :root {
+  --background: 210 40% 98%;
+  --foreground: 220 43% 16%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 43% 16%;
+  --border: 214 25% 87%;
+  --muted: 210 33% 94%;
+  --muted-foreground: 215 14% 45%;
+  --primary: 213 62% 29%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 213 62% 29%;
+  --chart-1: 19 90% 50%;
+  --chart-2: 202 93% 43%;
+  --chart-3: 218 60% 38%;
+  --chart-4: 42 88% 54%;
+  --chart-5: 152 48% 43%;
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
   --iso-navy: #142c56;
   --iso-navy-deep: #0c1c3a;
   --iso-navy-ink: #0a1730;
@@ -56,6 +74,12 @@
 }
 
 @layer components {
+  .town-search-input::-webkit-search-cancel-button {
+    display: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
   .skip-link {
     @apply fixed left-4 top-4 z-[100] -translate-y-24 bg-iso-orange px-5 py-3 font-display
       text-[0.72rem] font-bold uppercase tracking-[0.16em] text-white transition-transform
@@ -170,6 +194,325 @@
   display: flex;
   width: max-content;
   animation: marquee-scroll var(--marquee-duration) linear infinite;
+}
+
+.town-reel-row {
+  padding: 1rem 1.15rem;
+}
+
+.town-reel-row--second { border-top: 1px solid rgba(20, 44, 86, 0.08); }
+
+.town-reel {
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.town-reel__track {
+  display: flex;
+  width: max-content;
+  animation: town-reel-scroll var(--marquee-duration, 60s) linear infinite;
+  will-change: transform;
+}
+
+.town-reel--reverse .town-reel__track { animation-direction: reverse; }
+.town-reel:hover .town-reel__track { animation-play-state: paused; }
+
+.town-reel__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.town-reel__name {
+  flex: none;
+  padding: 0.52rem 0.8rem;
+  border: 1px solid rgba(20, 44, 86, 0.09);
+  border-radius: 999px;
+  background: #f7f8fb;
+  color: #233651;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.town-reel__name:hover {
+  border-color: rgba(244, 90, 10, 0.32);
+  background: #fff5ee;
+  color: #d94f0b;
+}
+
+.town-reel--static {
+  overflow-x: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 44, 86, 0.22) transparent;
+}
+
+.town-reel--static .town-reel__track { animation: none; }
+.town-reel--static .town-reel__group[aria-hidden='true'] { display: none; }
+.town-reel--static .town-reel__group[aria-hidden='true'] { display: none; }
+
+@keyframes town-reel-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 640px) {
+  .town-reel-row { padding: 0.8rem 0.6rem; }
+}
+
+.partner-logos-section {
+  overflow: hidden;
+  padding: 3rem 0 2.6rem;
+  background: #f7f7f5;
+}
+
+.partner-logos-section__heading {
+  margin: 0 auto 1.1rem;
+  max-width: 42rem;
+  text-align: center;
+}
+
+.partner-logos-section__eyebrow {
+  color: #e56d35;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.partner-logos-section__heading h2 {
+  margin: 0.45rem 0 0;
+  color: #172b49;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.65rem, 3vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.partner-logos-section__heading p {
+  margin: 0.55rem 0 0;
+  color: #697487;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.partner-logos-section__rows {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.partner-marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 0.3rem 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.partner-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: partner-logos-scroll 46s linear infinite;
+  will-change: transform;
+}
+
+.partner-marquee--reverse .partner-marquee__track {
+  animation-direction: reverse;
+  animation-duration: 54s;
+}
+
+.partner-marquee:hover .partner-marquee__track {
+  animation-play-state: paused;
+}
+
+.partner-marquee__group {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  gap: 0.8rem;
+  padding-right: 0.8rem;
+}
+
+.partner-logo {
+  box-sizing: border-box;
+  display: flex;
+  width: clamp(10.25rem, 16vw, 12.5rem);
+  height: 6rem;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgba(24, 43, 72, 0.1);
+  border-radius: 0.35rem;
+  background: rgba(255, 255, 255, 0.94);
+  color: #172b49;
+  box-shadow: 0 5px 16px rgba(22, 42, 70, 0.045);
+}
+
+.partner-logo__copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.partner-logo__copy strong {
+  max-width: 100%;
+  color: #202a38;
+  font-size: clamp(0.76rem, 1vw, 0.88rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.partner-logo__copy small {
+  color: #687383;
+  font-size: 0.43rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  line-height: 1.35;
+}
+
+.partner-logo__bbb-mark,
+.partner-logo__elite-mark,
+.partner-logo__nate-mark,
+.partner-logo__angi-mark,
+.partner-logo__mitsubishi-mark,
+.partner-logo__bryant-mark,
+.partner-logo__goodman-mark,
+.partner-logo__rheem-mark,
+.partner-logo__carrier-mark,
+.partner-logo__trane-mark,
+.partner-logo__weil-mark,
+.partner-logo__aosmith-mark,
+.partner-logo__york-mark,
+.partner-logo__daikin-mark {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.partner-logo__bbb-mark {
+  width: 2.5rem;
+  height: 2.2rem;
+  border-radius: 0.15rem;
+  background: #08789b;
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.partner-logo__elite-mark {
+  width: 3.15rem;
+  height: 3.2rem;
+  clip-path: polygon(50% 0, 100% 11%, 91% 76%, 50% 100%, 9% 76%, 0 11%);
+  background: linear-gradient(#243447 0 40%, #ee8b35 40% 72%, #f5f1e9 72%);
+  color: #fff;
+  font-size: 0.48rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.partner-logo__elite-mark b { color: #fff; font-size: 0.53rem; }
+.partner-logo__nate-mark { width: 3.25rem; height: 3.25rem; border: 0.35rem solid #d6aa38; border-radius: 50%; background: #34317b; color: #fff; font-size: 0.85rem; font-weight: 900; }
+.partner-logo__angi-mark { width: 2.65rem; height: 2.65rem; border: 2px solid #d7464e; color: #d7464e; font-size: 2rem; font-weight: 900; line-height: 1; }
+.partner-logo__angi-mark b { font-size: 0.72rem; }
+.partner-logo__mitsubishi-mark { width: 2.55rem; height: 2.25rem; position: relative; }
+.partner-logo__mitsubishi-mark i { position: absolute; display: block; width: 0.62rem; height: 1.45rem; background: #e11e2d; }
+.partner-logo__mitsubishi-mark i:nth-child(1) { top: 0; left: calc(50% - 0.31rem); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.partner-logo__mitsubishi-mark i:nth-child(2) { left: 0.28rem; bottom: 0; transform: rotate(60deg); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.partner-logo__mitsubishi-mark i:nth-child(3) { right: 0.28rem; bottom: 0; transform: rotate(-60deg); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.partner-logo__bryant-mark { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 50%; background: #c93842; color: #fff; font-family: Georgia, serif; font-size: 1.35rem; font-weight: 800; font-style: italic; }
+.partner-logo__goodman-mark { width: 2.55rem; height: 2rem; border: 0.18rem solid #c93542; border-radius: 0.35rem; background: #fff; color: #c93542; font-size: 1.15rem; font-weight: 900; }
+.partner-logo__rheem-mark { width: 2.5rem; height: 2.5rem; border: 0.2rem solid #d9484b; border-radius: 50%; color: #d9484b; font-family: Georgia, serif; font-size: 1.7rem; font-weight: 700; }
+.partner-logo__carrier-mark { width: 2.5rem; height: 2.5rem; border: 2px solid #3574b8; border-radius: 50%; color: #3574b8; font-family: Georgia, serif; font-size: 1.5rem; font-style: italic; font-weight: 700; }
+.partner-logo__trane-mark { color: #d74343; font-size: 1.8rem; font-weight: 900; font-style: italic; letter-spacing: -0.1em; transform: rotate(90deg); }
+.partner-logo__weil-mark { width: 2.3rem; height: 2.1rem; border: 2px solid #326694; color: #326694; font-size: 1.1rem; font-weight: 900; }
+.partner-logo__aosmith-mark { width: 2.15rem; height: 2.15rem; border-radius: 50%; background: #278064; color: white; font-size: 0.83rem; font-weight: 900; }
+.partner-logo__york-mark { width: 2.4rem; height: 2.4rem; clip-path: polygon(50% 0, 100% 20%, 90% 82%, 50% 100%, 10% 82%, 0 20%); background: #315f95; color: #fff; font-size: 1.2rem; font-weight: 900; }
+.partner-logo__daikin-mark { color: #1383bd; font-size: 2.55rem; font-weight: 900; font-style: italic; transform: skew(-14deg); }
+
+@keyframes partner-logos-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 640px) {
+  .partner-logos-section { padding: 2.5rem 0 2.2rem; }
+  .partner-logos-section__heading { padding: 0 1.1rem; }
+  .partner-logo { width: 9.5rem; height: 5.6rem; padding: 0.4rem; }
+  .partner-marquee__group { gap: 0.6rem; padding-right: 0.6rem; }
+}
+
+.testimonials-slider-grid {
+  height: min(38rem, 72vh);
+  min-height: 28rem;
+}
+
+.infinite-slider {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.infinite-slider__track {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  animation: testimonial-scroll-up var(--infinite-duration, 30s) linear infinite;
+  will-change: transform;
+}
+
+.infinite-slider__group {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.infinite-slider:hover .infinite-slider__track {
+  animation-duration: var(--infinite-hover-duration, 60s);
+}
+
+.infinite-slider--horizontal .infinite-slider__track {
+  flex-direction: row;
+  width: max-content;
+  height: 100%;
+  animation-name: testimonial-scroll-left;
+}
+
+.infinite-slider--horizontal .infinite-slider__group {
+  flex-direction: row;
+  height: 100%;
+  padding-right: 1.25rem;
+  padding-bottom: 0;
+}
+
+@keyframes testimonial-scroll-up {
+  to { transform: translateY(-50%); }
+}
+
+@keyframes testimonial-scroll-left {
+  to { transform: translateX(-50%); }
 }
 
 .marquee:hover .marquee__track {
@@ -317,6 +660,18 @@
 
   .marquee__track {
     animation: none;
+  }
+
+  .infinite-slider__track {
+    animation: none;
+  }
+
+  .partner-marquee__track {
+    animation: none;
+  }
+
+  .infinite-slider__group[aria-hidden='true'] {
+    display: none;
   }
 
   .reveal-line > span,

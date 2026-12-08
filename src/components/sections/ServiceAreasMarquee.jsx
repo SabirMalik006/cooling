@@ -1,54 +1,106 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, MapPin, Search } from 'lucide-react';
+import { MapPin, Search } from 'lucide-react';
 
 import useReveals from '../../animations/useReveals';
 import useReducedMotion from '../../hooks/useReducedMotion';
-import { coverageRegions, serviceAreasSorted } from '../../data/serviceAreas';
+import { coverageRegions } from '../../data/serviceAreas';
+import townDirectoryData from '../../data/townDirectoryData.json';
 import Button from '../ui/Button';
 
-export const ROW_ONE = serviceAreasSorted.filter((_, index) => index % 2 === 0);
-export const ROW_TWO = serviceAreasSorted.filter((_, index) => index % 2 === 1);
+const REGION_CODES = new Set(['MD', 'DC', 'VA']);
+const realRegionNames = [...new Set(
+  townDirectoryData.filter(({ state }) => REGION_CODES.has(state)).map(({ name }) => name),
+)].sort((a, b) => a.localeCompare(b));
 
-const PREVIEW_TOWNS = [
-  'Millersville',
-  'Annapolis',
-  'Baltimore',
-  'Rockville',
-  'Arlington',
-  'Alexandria',
-];
+export const ROW_ONE = realRegionNames.filter((_, index) => index % 2 === 0);
+export const ROW_TWO = realRegionNames.filter((_, index) => index % 2 === 1);
 
-export function AreaTicker({ areas, duration, reverse = false }) {
+export function AreaTicker({ areas, duration, reverse = false, label = 'Town and community names' }) {
   const reduced = useReducedMotion();
 
   return (
     <div
-      className={`marquee ${reverse ? 'marquee--reverse' : ''} ${reduced ? 'marquee-static' : ''}`}
+      className={`town-reel ${reverse ? 'town-reel--reverse' : ''} ${reduced ? 'town-reel--static' : ''}`}
       style={{ '--marquee-duration': duration }}
+      role="group"
+      aria-label={label}
     >
-      <div className="marquee__track items-center">
+      <div className="town-reel__track">
         {[0, 1].map((copy) => (
           <div
             key={copy}
-            className={`flex shrink-0 items-center ${reduced ? 'flex-wrap' : ''}`}
+            className="town-reel__group"
             aria-hidden={copy === 1}
           >
             {areas.map((area) => (
-              <span key={`${copy}-${area}`} className="flex shrink-0 items-center">
-                <span className="whitespace-nowrap px-3 font-display text-[1.08rem] font-semibold tracking-[-0.01em] text-navy transition-colors duration-300 hover:text-iso-orange sm:px-4 sm:text-[1.38rem]">
-                  {area}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-iso-orange/70"
-                />
-              </span>
+              <span key={`${copy}-${area}`} className="town-reel__name">{area}</span>
             ))}
           </div>
         ))}
       </div>
     </div>
+  );
+}
+
+export function RegionTownsMarquee() {
+  const rootRef = useRef(null);
+  const reduced = useReducedMotion();
+
+  useReveals(rootRef, { reduced, start: 'top 92%' });
+
+  return (
+    <section
+      ref={rootRef}
+      aria-labelledby="towns-marquee-heading"
+      className="relative overflow-hidden bg-iso-soft-white py-14 sm:py-16 lg:py-20"
+    >
+      <div className="shell relative">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="eyebrow fade-up justify-center text-iso-orange">
+            <span aria-hidden="true" className="h-px w-8 bg-iso-orange" />
+            <span className="text-navy/60">Across the region</span>
+            <span aria-hidden="true" className="h-px w-8 bg-iso-orange" />
+          </div>
+          <h2
+            id="towns-marquee-heading"
+            className="mt-4 font-display text-[clamp(1.6rem,4vw,2.8rem)] font-extrabold leading-[1.1] tracking-tight text-navy"
+          >
+            Towns and communities <span className="text-iso-orange">we take requests for.</span>
+          </h2>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            {[
+              { label: 'Maryland', code: 'MD' },
+              { label: 'Virginia', code: 'VA' },
+            ].map((region) => (
+              <span
+                key={region.code}
+                className="inline-flex items-center gap-2 rounded-full border border-navy/10 bg-white px-3.5 py-2 text-[0.74rem] font-semibold text-navy shadow-sm"
+              >
+                <MapPin className="h-3.5 w-3.5 text-iso-orange" aria-hidden="true" />
+                {region.label}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-[0_24px_64px_-48px_rgba(20,44,86,0.5)] sm:mt-10">
+          <div className="town-reel-row">
+            <AreaTicker areas={ROW_ONE} duration="430s" label="Communities marquee row one" />
+          </div>
+          <div className="town-reel-row town-reel-row--second">
+            <AreaTicker areas={ROW_TWO} duration="510s" reverse label="Communities marquee row two" />
+          </div>
+        </div>
+
+        <p className="fade-up mt-5 text-center text-[0.8rem] leading-relaxed text-iso-charcoal/65 sm:text-sm">
+          Don&apos;t see your town?{' '}
+          <a className="font-semibold text-navy underline decoration-iso-orange/50 underline-offset-4 transition hover:text-iso-orange" href="/service-areas#town-finder">
+            Search the town finder
+          </a>{' '}
+          or send your ZIP with the request.
+        </p>
+      </div>
+    </section>
   );
 }
 
@@ -98,8 +150,8 @@ export default function ServiceAreasMarquee() {
             </h2>
 
             <p className="fade-up mt-4 max-w-[52ch] text-[0.92rem] leading-[1.75] text-white/65">
-              Heating and cooling requests go out from our Millersville base to homes and light
-              commercial spaces across all three — coverage confirmed before anything is booked.
+              Don&apos;t see your town? Send your ZIP with the request and we&apos;ll confirm
+              coverage before anything is scheduled.
             </p>
 
             <ul className="fade-up mt-6 flex flex-wrap gap-2.5">
@@ -107,33 +159,12 @@ export default function ServiceAreasMarquee() {
                 <li key={region.label}>
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/[0.07] px-3.5 py-2 text-[0.74rem] font-medium text-white/85 backdrop-blur-sm transition duration-300 hover:border-iso-orange/55 hover:bg-iso-orange/15 hover:text-white">
                     <MapPin className="h-3.5 w-3.5 text-iso-orange" strokeWidth={2} aria-hidden="true" />
-                    {region.label}
+                    {region.label === 'Washington, DC' ? 'Washington DC' : region.label}
                   </span>
                 </li>
               ))}
             </ul>
 
-            <div className="fade-up mt-4 flex flex-wrap items-center gap-2">
-              {PREVIEW_TOWNS.map((town) => (
-                <span
-                  key={town}
-                  className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-[0.72rem] text-white/55 transition duration-300 hover:border-white/25 hover:text-white/85"
-                >
-                  {town}
-                </span>
-              ))}
-              <Link
-                to="/service-areas"
-                className="group inline-flex items-center gap-1.5 rounded-md border border-iso-orange/40 bg-iso-orange/10 px-2.5 py-1.5 text-[0.72rem] font-semibold text-iso-orange transition duration-300 hover:bg-iso-orange hover:text-white"
-              >
-                All towns
-                <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
-                  strokeWidth={2.2}
-                  aria-hidden="true"
-                />
-              </Link>
-            </div>
           </div>
 
           <div className="lg:col-span-5">

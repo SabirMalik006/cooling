@@ -9,6 +9,9 @@ export default function SectionHeading({
   tone = 'dark',
   number,
   align = 'center',
+  showMarker = true,
+  eyebrowTextClassName,
+  eyebrowClassName = '',
   id,
   className = '',
   leadClassName = '',
@@ -26,7 +29,7 @@ export default function SectionHeading({
     >
       {(eyebrow || number) && (
         <div
-          className={`eyebrow ${isLight ? 'text-iso-blue' : 'text-iso-orange'} fade-up`}
+          className={`eyebrow ${isLight ? 'text-iso-blue' : 'text-iso-orange'} fade-up ${eyebrowClassName}`}
         >
           {number && (
             <span
@@ -37,11 +40,15 @@ export default function SectionHeading({
               {number}
             </span>
           )}
-          <span
-            aria-hidden="true"
-            className={`h-px w-8 ${isLight ? 'bg-iso-blue' : 'bg-iso-orange'}`}
-          />
-          <span className={isLight ? 'text-white/70' : 'text-navy/70'}>{eyebrow}</span>
+          {showMarker && (
+            <span
+              aria-hidden="true"
+              className={`h-px w-8 ${isLight ? 'bg-iso-blue' : 'bg-iso-orange'}`}
+            />
+          )}
+          <span className={eyebrowTextClassName || (isLight ? 'text-white/70' : 'text-navy/70')}>
+            {eyebrow}
+          </span>
         </div>
       )}
 

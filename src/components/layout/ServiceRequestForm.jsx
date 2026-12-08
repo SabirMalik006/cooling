@@ -2,12 +2,26 @@ import { useState } from 'react';
 import { Send, Clock, Wrench, MapPin, Phone, CheckCircle2, AlertCircle } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import { coverageRegions } from '../../data/serviceAreas';
-import { activeServices } from '../../data/services';
+import { activeServices, flatServices } from '../../data/services';
 
-const SERVICE_OPTIONS = activeServices.map((service) => ({
-  value: service.id,
-  label: service.label,
-}));
+const SERVICE_GROUPS = [
+  {
+    label: 'Service categories',
+    options: activeServices.map((service) => ({
+      value: service.id,
+      label: service.label,
+    })),
+  },
+  {
+    label: 'Specific services',
+    options: flatServices
+      .filter((service) => service.categoryId !== service.id)
+      .map((service) => ({
+        value: service.href,
+        label: `${service.categoryLabel} — ${service.label}`,
+      })),
+  },
+];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const NAME_RE = /^[A-Za-z][A-Za-z .'-]*$/;
@@ -370,10 +384,14 @@ export default function ServiceRequestForm() {
                     className={`${INPUT_BASE} appearance-none pr-10 ${errors.service ? INPUT_BAD : INPUT_OK}`}
                   >
                     <option value="">Select a service</option>
-                    {SERVICE_OPTIONS.map((option) => (
-                      <option key={option.value} value={option.value}>
-                        {option.label}
-                      </option>
+                    {SERVICE_GROUPS.map((group) => (
+                      <optgroup key={group.label} label={group.label}>
+                        {group.options.map((option) => (
+                          <option key={option.value} value={option.value}>
+                            {option.label}
+                          </option>
+                        ))}
+                      </optgroup>
                     ))}
                     <option value="other">Something else / Not sure</option>
                   </select>

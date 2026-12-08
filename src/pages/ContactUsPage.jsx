@@ -86,11 +86,12 @@ export default function ContactUsPage() {
 
               <h1
                 id="contact-heading"
-                className="max-w-[15ch] text-[clamp(2.15rem,5.2vw,3.75rem)] font-extrabold leading-[1.04] tracking-mega text-white drop-shadow-[0_6px_24px_rgba(8,23,47,0.55)]"
+                className="max-w-[15ch] text-[clamp(2.15rem,5.2vw,3.75rem)] font-extrabold leading-[1.04] tracking-mega [word-spacing:0.12em] text-white drop-shadow-[0_6px_24px_rgba(8,23,47,0.55)]"
               >
                 <span className="reveal-line block">
                   <span className="text-white">Book service,</span>
                 </span>
+                {' '}
                 <span className="reveal-line mt-1 block">
                   <span className="text-iso-orange drop-shadow-[0_2px_12px_rgba(244,90,10,0.35)]">
                     on your time.

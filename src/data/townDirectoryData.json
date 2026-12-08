@@ -1,0 +1,2813 @@
+[
+  {
+    "name": "Millersville",
+    "state": "MD",
+    "zips": [
+      "21108"
+    ]
+  },
+  {
+    "name": "Severn",
+    "state": "MD",
+    "zips": [
+      "21144"
+    ]
+  },
+  {
+    "name": "Glen Burnie",
+    "state": "MD",
+    "zips": [
+      "21060",
+      "21061"
+    ]
+  },
+  {
+    "name": "Severna Park",
+    "state": "MD",
+    "zips": [
+      "21146"
+    ]
+  },
+  {
+    "name": "Baltimore",
+    "state": "MD",
+    "zips": [
+      "21201",
+      "21202",
+      "21205",
+      "21206",
+      "21209",
+      "21210",
+      "21211",
+      "21212",
+      "21213",
+      "21214",
+      "21215",
+      "21216",
+      "21217",
+      "21218",
+      "21222",
+      "21223",
+      "21224",
+      "21229",
+      "21230",
+      "21231",
+      "21239",
+      "21240",
+      "21250",
+      "21251",
+      "21252"
+    ]
+  },
+  {
+    "name": "Harmans",
+    "state": "MD",
+    "zips": [
+      "21077"
+    ]
+  },
+  {
+    "name": "Crownsville",
+    "state": "MD",
+    "zips": [
+      "21032"
+    ]
+  },
+  {
+    "name": "Pasadena",
+    "state": "MD",
+    "zips": [
+      "21122"
+    ]
+  },
+  {
+    "name": "Odenton",
+    "state": "MD",
+    "zips": [
+      "21113"
+    ]
+  },
+  {
+    "name": "Gambrills",
+    "state": "MD",
+    "zips": [
+      "21054"
+    ]
+  },
+  {
+    "name": "Hanover",
+    "state": "MD",
+    "zips": [
+      "21076"
+    ]
+  },
+  {
+    "name": "Linthicum Heights",
+    "state": "MD",
+    "zips": [
+      "21090"
+    ]
+  },
+  {
+    "name": "Curtis Bay",
+    "state": "MD",
+    "zips": [
+      "21226"
+    ]
+  },
+  {
+    "name": "Annapolis",
+    "state": "MD",
+    "zips": [
+      "21401",
+      "21402",
+      "21403",
+      "21405",
+      "21409"
+    ]
+  },
+  {
+    "name": "Crofton",
+    "state": "MD",
+    "zips": [
+      "21114"
+    ]
+  },
+  {
+    "name": "Fort George G Meade",
+    "state": "MD",
+    "zips": [
+      "20755"
+    ]
+  },
+  {
+    "name": "Brooklyn",
+    "state": "MD",
+    "zips": [
+      "21225"
+    ]
+  },
+  {
+    "name": "Annapolis Junction",
+    "state": "MD",
+    "zips": [
+      "20701"
+    ]
+  },
+  {
+    "name": "Elkridge",
+    "state": "MD",
+    "zips": [
+      "21075"
+    ]
+  },
+  {
+    "name": "Arnold",
+    "state": "MD",
+    "zips": [
+      "21012"
+    ]
+  },
+  {
+    "name": "Jessup",
+    "state": "MD",
+    "zips": [
+      "20794"
+    ]
+  },
+  {
+    "name": "Halethorpe",
+    "state": "MD",
+    "zips": [
+      "21227"
+    ]
+  },
+  {
+    "name": "Laurel",
+    "state": "MD",
+    "zips": [
+      "20707",
+      "20708",
+      "20723",
+      "20724"
+    ]
+  },
+  {
+    "name": "Savage",
+    "state": "MD",
+    "zips": [
+      "20763"
+    ]
+  },
+  {
+    "name": "Bowie",
+    "state": "MD",
+    "zips": [
+      "20715",
+      "20716",
+      "20720",
+      "20721"
+    ]
+  },
+  {
+    "name": "Gibson Island",
+    "state": "MD",
+    "zips": [
+      "21056"
+    ]
+  },
+  {
+    "name": "Riva",
+    "state": "MD",
+    "zips": [
+      "21140"
+    ]
+  },
+  {
+    "name": "Southern Md Facility",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Fort Howard",
+    "state": "MD",
+    "zips": [
+      "21052"
+    ]
+  },
+  {
+    "name": "Columbia",
+    "state": "MD",
+    "zips": [
+      "21044",
+      "21045",
+      "21046"
+    ]
+  },
+  {
+    "name": "Pikesville",
+    "state": "MD",
+    "zips": [
+      "21208"
+    ]
+  },
+  {
+    "name": "Dundalk",
+    "state": "MD",
+    "zips": [
+      "21222",
+      "21224"
+    ]
+  },
+  {
+    "name": "Catonsville",
+    "state": "MD",
+    "zips": [
+      "21228"
+    ]
+  },
+  {
+    "name": "Davidsonville",
+    "state": "MD",
+    "zips": [
+      "21035"
+    ]
+  },
+  {
+    "name": "Ellicott City",
+    "state": "MD",
+    "zips": [
+      "21042",
+      "21043"
+    ]
+  },
+  {
+    "name": "Glenn Dale",
+    "state": "MD",
+    "zips": [
+      "20769"
+    ]
+  },
+  {
+    "name": "Sparrows Point",
+    "state": "MD",
+    "zips": [
+      "21219"
+    ]
+  },
+  {
+    "name": "Edgewater",
+    "state": "MD",
+    "zips": [
+      "21037"
+    ]
+  },
+  {
+    "name": "Simpsonville",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Greenbelt",
+    "state": "MD",
+    "zips": [
+      "20770"
+    ]
+  },
+  {
+    "name": "Beltsville",
+    "state": "MD",
+    "zips": [
+      "20705"
+    ]
+  },
+  {
+    "name": "Gwynn Oak",
+    "state": "MD",
+    "zips": [
+      "21207"
+    ]
+  },
+  {
+    "name": "Burtonsville",
+    "state": "MD",
+    "zips": [
+      "20866"
+    ]
+  },
+  {
+    "name": "Capitol Heights",
+    "state": "MD",
+    "zips": [
+      "20743"
+    ]
+  },
+  {
+    "name": "Lanham",
+    "state": "MD",
+    "zips": [
+      "20706"
+    ]
+  },
+  {
+    "name": "Essex",
+    "state": "MD",
+    "zips": [
+      "21221"
+    ]
+  },
+  {
+    "name": "Fulton",
+    "state": "MD",
+    "zips": [
+      "20759"
+    ]
+  },
+  {
+    "name": "Mayo",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Harwood",
+    "state": "MD",
+    "zips": [
+      "20776"
+    ]
+  },
+  {
+    "name": "Upper Marlboro",
+    "state": "MD",
+    "zips": [
+      "20772",
+      "20774"
+    ]
+  },
+  {
+    "name": "Rosedale",
+    "state": "MD",
+    "zips": [
+      "21237"
+    ]
+  },
+  {
+    "name": "Windsor Mill",
+    "state": "MD",
+    "zips": [
+      "21244"
+    ]
+  },
+  {
+    "name": "College Park",
+    "state": "MD",
+    "zips": [
+      "20740",
+      "20742"
+    ]
+  },
+  {
+    "name": "Spencerville",
+    "state": "MD",
+    "zips": [
+      "20868"
+    ]
+  },
+  {
+    "name": "Clarksville",
+    "state": "MD",
+    "zips": [
+      "21029"
+    ]
+  },
+  {
+    "name": "Riverdale",
+    "state": "MD",
+    "zips": [
+      "20737"
+    ]
+  },
+  {
+    "name": "Hyattsville",
+    "state": "MD",
+    "zips": [
+      "20781",
+      "20782",
+      "20783",
+      "20784",
+      "20785"
+    ]
+  },
+  {
+    "name": "Highland",
+    "state": "MD",
+    "zips": [
+      "20777"
+    ]
+  },
+  {
+    "name": "West River",
+    "state": "MD",
+    "zips": [
+      "20778"
+    ]
+  },
+  {
+    "name": "Silver Spring",
+    "state": "MD",
+    "zips": [
+      "20901",
+      "20902",
+      "20903",
+      "20904",
+      "20905",
+      "20906",
+      "20910"
+    ]
+  },
+  {
+    "name": "Galesville",
+    "state": "MD",
+    "zips": [
+      "20765"
+    ]
+  },
+  {
+    "name": "Towson",
+    "state": "MD",
+    "zips": [
+      "21204",
+      "21286"
+    ]
+  },
+  {
+    "name": "Ashton",
+    "state": "MD",
+    "zips": [
+      "20861"
+    ]
+  },
+  {
+    "name": "Middle River",
+    "state": "MD",
+    "zips": [
+      "21220"
+    ]
+  },
+  {
+    "name": "Woodstock",
+    "state": "MD",
+    "zips": [
+      "21163"
+    ]
+  },
+  {
+    "name": "Bladensburg",
+    "state": "MD",
+    "zips": [
+      "20710"
+    ]
+  },
+  {
+    "name": "Parkville",
+    "state": "MD",
+    "zips": [
+      "21234"
+    ]
+  },
+  {
+    "name": "Stevensville",
+    "state": "MD",
+    "zips": [
+      "21666"
+    ]
+  },
+  {
+    "name": "Riderwood",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Nottingham",
+    "state": "MD",
+    "zips": [
+      "21236"
+    ]
+  },
+  {
+    "name": "Shady Side",
+    "state": "MD",
+    "zips": [
+      "20764"
+    ]
+  },
+  {
+    "name": "Randallstown",
+    "state": "MD",
+    "zips": [
+      "21133"
+    ]
+  },
+  {
+    "name": "Brinklow",
+    "state": "MD",
+    "zips": [
+      "20862"
+    ]
+  },
+  {
+    "name": "Lutherville Timonium",
+    "state": "MD",
+    "zips": [
+      "21093"
+    ]
+  },
+  {
+    "name": "Brentwood",
+    "state": "MD",
+    "zips": [
+      "20722"
+    ]
+  },
+  {
+    "name": "Brooklandville",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Stevenson",
+    "state": "MD",
+    "zips": [
+      "21153"
+    ]
+  },
+  {
+    "name": "Sandy Spring",
+    "state": "MD",
+    "zips": [
+      "20860"
+    ]
+  },
+  {
+    "name": "Marriottsville",
+    "state": "MD",
+    "zips": [
+      "21104"
+    ]
+  },
+  {
+    "name": "Mount Rainier",
+    "state": "MD",
+    "zips": [
+      "20712"
+    ]
+  },
+  {
+    "name": "Lothian",
+    "state": "MD",
+    "zips": [
+      "20711"
+    ]
+  },
+  {
+    "name": "Rock Hall",
+    "state": "MD",
+    "zips": [
+      "21661"
+    ]
+  },
+  {
+    "name": "Churchton",
+    "state": "MD",
+    "zips": [
+      "20733"
+    ]
+  },
+  {
+    "name": "Dayton",
+    "state": "MD",
+    "zips": [
+      "21036"
+    ]
+  },
+  {
+    "name": "Chester",
+    "state": "MD",
+    "zips": [
+      "21619"
+    ]
+  },
+  {
+    "name": "Chase",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Takoma Park",
+    "state": "MD",
+    "zips": [
+      "20912"
+    ]
+  },
+  {
+    "name": "West Friendship",
+    "state": "MD",
+    "zips": [
+      "21794"
+    ]
+  },
+  {
+    "name": "Washington",
+    "state": "DC",
+    "zips": [
+      "20001",
+      "20002",
+      "20003",
+      "20004",
+      "20005",
+      "20006",
+      "20007",
+      "20008",
+      "20009",
+      "20010",
+      "20011",
+      "20012",
+      "20015",
+      "20016",
+      "20017",
+      "20018",
+      "20019",
+      "20020",
+      "20024",
+      "20032"
+    ]
+  },
+  {
+    "name": "Deale",
+    "state": "MD",
+    "zips": [
+      "20751"
+    ]
+  },
+  {
+    "name": "Perry Hall",
+    "state": "MD",
+    "zips": [
+      "21128"
+    ]
+  },
+  {
+    "name": "District Heights",
+    "state": "MD",
+    "zips": [
+      "20747"
+    ]
+  },
+  {
+    "name": "White Marsh",
+    "state": "MD",
+    "zips": [
+      "21162"
+    ]
+  },
+  {
+    "name": "Suburb Maryland Fac",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Glenelg",
+    "state": "MD",
+    "zips": [
+      "21737"
+    ]
+  },
+  {
+    "name": "Owings Mills",
+    "state": "MD",
+    "zips": [
+      "21117"
+    ]
+  },
+  {
+    "name": "Olney",
+    "state": "MD",
+    "zips": [
+      "20832"
+    ]
+  },
+  {
+    "name": "Brookeville",
+    "state": "MD",
+    "zips": [
+      "20833"
+    ]
+  },
+  {
+    "name": "Glen Arm",
+    "state": "MD",
+    "zips": [
+      "21057"
+    ]
+  },
+  {
+    "name": "Lisbon",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Glenwood",
+    "state": "MD",
+    "zips": [
+      "21738"
+    ]
+  },
+  {
+    "name": "Suitland",
+    "state": "MD",
+    "zips": [
+      "20746"
+    ]
+  },
+  {
+    "name": "Tracys Landing",
+    "state": "MD",
+    "zips": [
+      "20779"
+    ]
+  },
+  {
+    "name": "Kensington",
+    "state": "MD",
+    "zips": [
+      "20895"
+    ]
+  },
+  {
+    "name": "Gunpowder",
+    "state": "MD",
+    "zips": [
+      "21010"
+    ]
+  },
+  {
+    "name": "Cooksville",
+    "state": "MD",
+    "zips": [
+      "21723"
+    ]
+  },
+  {
+    "name": "Andrews Air Force Base",
+    "state": "MD",
+    "zips": [
+      "20762"
+    ]
+  },
+  {
+    "name": "Rockville",
+    "state": "MD",
+    "zips": [
+      "20850",
+      "20851",
+      "20852",
+      "20853"
+    ]
+  },
+  {
+    "name": "Long Green",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Garrett Park",
+    "state": "MD",
+    "zips": [
+      "20896"
+    ]
+  },
+  {
+    "name": "Upper Falls",
+    "state": "MD",
+    "zips": [
+      "21156"
+    ]
+  },
+  {
+    "name": "Kingsville",
+    "state": "MD",
+    "zips": [
+      "21087"
+    ]
+  },
+  {
+    "name": "Washington Navy Yard",
+    "state": "DC",
+    "zips": [
+      "20374"
+    ]
+  },
+  {
+    "name": "Hunt Valley",
+    "state": "MD",
+    "zips": [
+      "21031"
+    ]
+  },
+  {
+    "name": "Grasonville",
+    "state": "MD",
+    "zips": [
+      "21638"
+    ]
+  },
+  {
+    "name": "Chevy Chase",
+    "state": "MD",
+    "zips": [
+      "20815"
+    ]
+  },
+  {
+    "name": "Bethesda",
+    "state": "MD",
+    "zips": [
+      "20814",
+      "20815",
+      "20816",
+      "20817"
+    ]
+  },
+  {
+    "name": "Cockeysville",
+    "state": "MD",
+    "zips": [
+      "21030"
+    ]
+  },
+  {
+    "name": "Friendship",
+    "state": "MD",
+    "zips": [
+      "20758"
+    ]
+  },
+  {
+    "name": "Dunkirk",
+    "state": "MD",
+    "zips": [
+      "20754"
+    ]
+  },
+  {
+    "name": "Hydes",
+    "state": "MD",
+    "zips": [
+      "21082"
+    ]
+  },
+  {
+    "name": "Sykesville",
+    "state": "MD",
+    "zips": [
+      "21784"
+    ]
+  },
+  {
+    "name": "Fork",
+    "state": "MD",
+    "zips": [
+      "21051"
+    ]
+  },
+  {
+    "name": "Temple Hills",
+    "state": "MD",
+    "zips": [
+      "20748"
+    ]
+  },
+  {
+    "name": "Glyndon",
+    "state": "MD",
+    "zips": [
+      "21071"
+    ]
+  },
+  {
+    "name": "Phoenix",
+    "state": "MD",
+    "zips": [
+      "21131"
+    ]
+  },
+  {
+    "name": "Naval Anacost Annex",
+    "state": "DC",
+    "zips": [
+      "20373"
+    ]
+  },
+  {
+    "name": "Reisterstown",
+    "state": "MD",
+    "zips": [
+      "21136"
+    ]
+  },
+  {
+    "name": "Joppa",
+    "state": "MD",
+    "zips": [
+      "21085"
+    ]
+  },
+  {
+    "name": "Derwood",
+    "state": "MD",
+    "zips": [
+      "20855"
+    ]
+  },
+  {
+    "name": "Claiborne",
+    "state": "MD",
+    "zips": [
+      "21624"
+    ]
+  },
+  {
+    "name": "North Beach",
+    "state": "MD",
+    "zips": [
+      "20714"
+    ]
+  },
+  {
+    "name": "Cheltenham",
+    "state": "MD",
+    "zips": [
+      "20623"
+    ]
+  },
+  {
+    "name": "Mcdaniel",
+    "state": "MD",
+    "zips": [
+      "21647"
+    ]
+  },
+  {
+    "name": "Woodbine",
+    "state": "MD",
+    "zips": [
+      "21797"
+    ]
+  },
+  {
+    "name": "Fort Washington",
+    "state": "MD",
+    "zips": [
+      "20744"
+    ]
+  },
+  {
+    "name": "Arlington",
+    "state": "VA",
+    "zips": [
+      "22201",
+      "22202",
+      "22203",
+      "22204",
+      "22205",
+      "22206",
+      "22207",
+      "22209",
+      "22213"
+    ]
+  },
+  {
+    "name": "Edgewood",
+    "state": "MD",
+    "zips": [
+      "21040"
+    ]
+  },
+  {
+    "name": "Gaithersburg",
+    "state": "MD",
+    "zips": [
+      "20877",
+      "20878",
+      "20879",
+      "20882",
+      "20899"
+    ]
+  },
+  {
+    "name": "Baldwin",
+    "state": "MD",
+    "zips": [
+      "21013"
+    ]
+  },
+  {
+    "name": "Wittman",
+    "state": "MD",
+    "zips": [
+      "21676"
+    ]
+  },
+  {
+    "name": "Fort Myer",
+    "state": "VA",
+    "zips": [
+      "22211"
+    ]
+  },
+  {
+    "name": "Oxon Hill",
+    "state": "MD",
+    "zips": [
+      "20745"
+    ]
+  },
+  {
+    "name": "Queenstown",
+    "state": "MD",
+    "zips": [
+      "21658"
+    ]
+  },
+  {
+    "name": "Washington Grove",
+    "state": "MD",
+    "zips": [
+      "20880"
+    ]
+  },
+  {
+    "name": "Glen Echo",
+    "state": "MD",
+    "zips": [
+      "20812"
+    ]
+  },
+  {
+    "name": "Owings",
+    "state": "MD",
+    "zips": [
+      "20736"
+    ]
+  },
+  {
+    "name": "Butler",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Benson",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Clinton",
+    "state": "MD",
+    "zips": [
+      "20735"
+    ]
+  },
+  {
+    "name": "Sherwood",
+    "state": "MD",
+    "zips": [
+      "21665"
+    ]
+  },
+  {
+    "name": "Finksburg",
+    "state": "MD",
+    "zips": [
+      "21048"
+    ]
+  },
+  {
+    "name": "Sparks Glencoe",
+    "state": "MD",
+    "zips": [
+      "21152"
+    ]
+  },
+  {
+    "name": "Chestertown",
+    "state": "MD",
+    "zips": [
+      "21620"
+    ]
+  },
+  {
+    "name": "Cabin John",
+    "state": "MD",
+    "zips": [
+      "20818"
+    ]
+  },
+  {
+    "name": "Alexandria",
+    "state": "VA",
+    "zips": [
+      "22301",
+      "22302",
+      "22304",
+      "22305",
+      "22306",
+      "22307",
+      "22308",
+      "22309",
+      "22310",
+      "22311",
+      "22312",
+      "22314",
+      "22315"
+    ]
+  },
+  {
+    "name": "Saint Michaels",
+    "state": "MD",
+    "zips": [
+      "21663"
+    ]
+  },
+  {
+    "name": "Boring",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Fallston",
+    "state": "MD",
+    "zips": [
+      "21047"
+    ]
+  },
+  {
+    "name": "Montgomery Village",
+    "state": "MD",
+    "zips": [
+      "20886"
+    ]
+  },
+  {
+    "name": "Abingdon",
+    "state": "MD",
+    "zips": [
+      "21009"
+    ]
+  },
+  {
+    "name": "Mc Lean",
+    "state": "VA",
+    "zips": [
+      "22101",
+      "22102"
+    ]
+  },
+  {
+    "name": "Worton",
+    "state": "MD",
+    "zips": [
+      "21678"
+    ]
+  },
+  {
+    "name": "Sunderland",
+    "state": "MD",
+    "zips": [
+      "20689"
+    ]
+  },
+  {
+    "name": "Bozman",
+    "state": "MD",
+    "zips": [
+      "21612"
+    ]
+  },
+  {
+    "name": "Chesapeake Beach",
+    "state": "MD",
+    "zips": [
+      "20732"
+    ]
+  },
+  {
+    "name": "Potomac",
+    "state": "MD",
+    "zips": [
+      "20854"
+    ]
+  },
+  {
+    "name": "Monkton",
+    "state": "MD",
+    "zips": [
+      "21111"
+    ]
+  },
+  {
+    "name": "West Mclean",
+    "state": "VA",
+    "zips": [
+      "22102"
+    ]
+  },
+  {
+    "name": "Wye Mills",
+    "state": "MD",
+    "zips": [
+      "21679"
+    ]
+  },
+  {
+    "name": "Belcamp",
+    "state": "MD",
+    "zips": [
+      "21017"
+    ]
+  },
+  {
+    "name": "Centreville",
+    "state": "MD",
+    "zips": [
+      "21617"
+    ]
+  },
+  {
+    "name": "Neavitt",
+    "state": "MD",
+    "zips": [
+      "21652"
+    ]
+  },
+  {
+    "name": "Bel Air",
+    "state": "MD",
+    "zips": [
+      "21014",
+      "21015"
+    ]
+  },
+  {
+    "name": "Upperco",
+    "state": "MD",
+    "zips": [
+      "21155"
+    ]
+  },
+  {
+    "name": "Tilghman",
+    "state": "MD",
+    "zips": [
+      "21671"
+    ]
+  },
+  {
+    "name": "Falls Church",
+    "state": "VA",
+    "zips": [
+      "22041",
+      "22042",
+      "22043",
+      "22044",
+      "22046"
+    ]
+  },
+  {
+    "name": "Germantown",
+    "state": "MD",
+    "zips": [
+      "20874",
+      "20876"
+    ]
+  },
+  {
+    "name": "Perryman",
+    "state": "MD",
+    "zips": [
+      "21130"
+    ]
+  },
+  {
+    "name": "Mount Airy",
+    "state": "MD",
+    "zips": [
+      "21771"
+    ]
+  },
+  {
+    "name": "Brandywine",
+    "state": "MD",
+    "zips": [
+      "20613"
+    ]
+  },
+  {
+    "name": "Greenway",
+    "state": "MD",
+    "zips": [
+      "20770"
+    ]
+  },
+  {
+    "name": "Damascus",
+    "state": "MD",
+    "zips": [
+      "20872"
+    ]
+  },
+  {
+    "name": "Betterton",
+    "state": "MD",
+    "zips": [
+      "21610"
+    ]
+  },
+  {
+    "name": "Still Pond",
+    "state": "MD",
+    "zips": [
+      "21667"
+    ]
+  },
+  {
+    "name": "Price",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Newcomb",
+    "state": "MD",
+    "zips": [
+      "21653"
+    ]
+  },
+  {
+    "name": "Forest Hill",
+    "state": "MD",
+    "zips": [
+      "21050"
+    ]
+  },
+  {
+    "name": "Huntingtown",
+    "state": "MD",
+    "zips": [
+      "20639"
+    ]
+  },
+  {
+    "name": "Aberdeen",
+    "state": "MD",
+    "zips": [
+      "21001"
+    ]
+  },
+  {
+    "name": "Dunn Loring",
+    "state": "VA",
+    "zips": [
+      "22027"
+    ]
+  },
+  {
+    "name": "Church Hill",
+    "state": "MD",
+    "zips": [
+      "21623"
+    ]
+  },
+  {
+    "name": "Jarrettsville",
+    "state": "MD",
+    "zips": [
+      "21084"
+    ]
+  },
+  {
+    "name": "Westminster",
+    "state": "MD",
+    "zips": [
+      "21157",
+      "21158"
+    ]
+  },
+  {
+    "name": "Queen Anne",
+    "state": "MD",
+    "zips": [
+      "21657"
+    ]
+  },
+  {
+    "name": "Merrifield",
+    "state": "VA",
+    "zips": [
+      "22031"
+    ]
+  },
+  {
+    "name": "Royal Oak",
+    "state": "MD",
+    "zips": [
+      "21662"
+    ]
+  },
+  {
+    "name": "Vienna",
+    "state": "VA",
+    "zips": [
+      "22180",
+      "22181",
+      "22182"
+    ]
+  },
+  {
+    "name": "Aberdeen Proving Ground",
+    "state": "MD",
+    "zips": [
+      "21005"
+    ]
+  },
+  {
+    "name": "Hampstead",
+    "state": "MD",
+    "zips": [
+      "21074"
+    ]
+  },
+  {
+    "name": "Annandale",
+    "state": "VA",
+    "zips": [
+      "22003"
+    ]
+  },
+  {
+    "name": "Fairfax",
+    "state": "VA",
+    "zips": [
+      "22030",
+      "22031",
+      "22032",
+      "22033",
+      "22035"
+    ]
+  },
+  {
+    "name": "Clarksburg",
+    "state": "MD",
+    "zips": [
+      "20871"
+    ]
+  },
+  {
+    "name": "Parkton",
+    "state": "MD",
+    "zips": [
+      "21120"
+    ]
+  },
+  {
+    "name": "Waldorf",
+    "state": "MD",
+    "zips": [
+      "20601",
+      "20602",
+      "20603"
+    ]
+  },
+  {
+    "name": "Aquasco",
+    "state": "MD",
+    "zips": [
+      "20608"
+    ]
+  },
+  {
+    "name": "Boyds",
+    "state": "MD",
+    "zips": [
+      "20841"
+    ]
+  },
+  {
+    "name": "Accokeek",
+    "state": "MD",
+    "zips": [
+      "20607"
+    ]
+  },
+  {
+    "name": "Great Falls",
+    "state": "VA",
+    "zips": [
+      "22066"
+    ]
+  },
+  {
+    "name": "Monrovia",
+    "state": "MD",
+    "zips": [
+      "21770"
+    ]
+  },
+  {
+    "name": "Mount Vernon",
+    "state": "VA",
+    "zips": []
+  },
+  {
+    "name": "Springfield",
+    "state": "VA",
+    "zips": [
+      "22150",
+      "22151",
+      "22152"
+    ]
+  },
+  {
+    "name": "New Windsor",
+    "state": "MD",
+    "zips": [
+      "21776"
+    ]
+  },
+  {
+    "name": "Churchville",
+    "state": "MD",
+    "zips": [
+      "21028"
+    ]
+  },
+  {
+    "name": "White Hall",
+    "state": "MD",
+    "zips": [
+      "21161"
+    ]
+  },
+  {
+    "name": "Kennedyville",
+    "state": "MD",
+    "zips": [
+      "21645"
+    ]
+  },
+  {
+    "name": "Cordova",
+    "state": "MD",
+    "zips": [
+      "21625"
+    ]
+  },
+  {
+    "name": "Easton",
+    "state": "MD",
+    "zips": [
+      "21601"
+    ]
+  },
+  {
+    "name": "Crumpton",
+    "state": "MD",
+    "zips": [
+      "21628"
+    ]
+  },
+  {
+    "name": "Unionville",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Street",
+    "state": "MD",
+    "zips": [
+      "21154"
+    ]
+  },
+  {
+    "name": "Hillsboro",
+    "state": "MD",
+    "zips": [
+      "21641"
+    ]
+  },
+  {
+    "name": "Reston",
+    "state": "VA",
+    "zips": [
+      "20190",
+      "20191",
+      "20194"
+    ]
+  },
+  {
+    "name": "Ijamsville",
+    "state": "MD",
+    "zips": [
+      "21754"
+    ]
+  },
+  {
+    "name": "Barnesville",
+    "state": "MD",
+    "zips": [
+      "20838"
+    ]
+  },
+  {
+    "name": "Newington",
+    "state": "VA",
+    "zips": []
+  },
+  {
+    "name": "Freeland",
+    "state": "MD",
+    "zips": [
+      "21053"
+    ]
+  },
+  {
+    "name": "Havre De Grace",
+    "state": "MD",
+    "zips": [
+      "21078"
+    ]
+  },
+  {
+    "name": "Fort Belvoir",
+    "state": "VA",
+    "zips": [
+      "22060"
+    ]
+  },
+  {
+    "name": "Oxford",
+    "state": "MD",
+    "zips": [
+      "21654"
+    ]
+  },
+  {
+    "name": "New Market",
+    "state": "MD",
+    "zips": [
+      "21774"
+    ]
+  },
+  {
+    "name": "Bryans Road",
+    "state": "MD",
+    "zips": [
+      "20616"
+    ]
+  },
+  {
+    "name": "Ingleside",
+    "state": "MD",
+    "zips": [
+      "21644"
+    ]
+  },
+  {
+    "name": "Oakton",
+    "state": "VA",
+    "zips": [
+      "22124"
+    ]
+  },
+  {
+    "name": "Manchester",
+    "state": "MD",
+    "zips": [
+      "21102"
+    ]
+  },
+  {
+    "name": "Barstow",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Sterling",
+    "state": "VA",
+    "zips": [
+      "20164",
+      "20165",
+      "20166"
+    ]
+  },
+  {
+    "name": "Ridgely",
+    "state": "MD",
+    "zips": [
+      "21660"
+    ]
+  },
+  {
+    "name": "Burke",
+    "state": "VA",
+    "zips": [
+      "22015"
+    ]
+  },
+  {
+    "name": "Chantilly",
+    "state": "VA",
+    "zips": [
+      "20151",
+      "20152"
+    ]
+  },
+  {
+    "name": "White Plains",
+    "state": "MD",
+    "zips": [
+      "20695"
+    ]
+  },
+  {
+    "name": "Sudlersville",
+    "state": "MD",
+    "zips": [
+      "21668"
+    ]
+  },
+  {
+    "name": "Herndon",
+    "state": "VA",
+    "zips": [
+      "20170",
+      "20171"
+    ]
+  },
+  {
+    "name": "Millington",
+    "state": "MD",
+    "zips": [
+      "21651"
+    ]
+  },
+  {
+    "name": "Maryland Line",
+    "state": "MD",
+    "zips": [
+      "21105"
+    ]
+  },
+  {
+    "name": "Benedict",
+    "state": "MD",
+    "zips": [
+      "20612"
+    ]
+  },
+  {
+    "name": "Bryantown",
+    "state": "MD",
+    "zips": [
+      "20617"
+    ]
+  },
+  {
+    "name": "Pylesville",
+    "state": "MD",
+    "zips": [
+      "21132"
+    ]
+  },
+  {
+    "name": "Union Bridge",
+    "state": "MD",
+    "zips": [
+      "21791"
+    ]
+  },
+  {
+    "name": "Hughesville",
+    "state": "MD",
+    "zips": [
+      "20637"
+    ]
+  },
+  {
+    "name": "Libertytown",
+    "state": "MD",
+    "zips": [
+      "21762"
+    ]
+  },
+  {
+    "name": "Prince Frederick",
+    "state": "MD",
+    "zips": [
+      "20678"
+    ]
+  },
+  {
+    "name": "Barclay",
+    "state": "MD",
+    "zips": [
+      "21607"
+    ]
+  },
+  {
+    "name": "Poolesville",
+    "state": "MD",
+    "zips": [
+      "20837"
+    ]
+  },
+  {
+    "name": "Pomfret",
+    "state": "MD",
+    "zips": [
+      "20675"
+    ]
+  },
+  {
+    "name": "Dulles",
+    "state": "VA",
+    "zips": [
+      "20166"
+    ]
+  },
+  {
+    "name": "Bealsville",
+    "state": "MD",
+    "zips": [
+      "20611"
+    ]
+  },
+  {
+    "name": "Perry Point",
+    "state": "MD",
+    "zips": [
+      "21902"
+    ]
+  },
+  {
+    "name": "Dickerson",
+    "state": "MD",
+    "zips": [
+      "20842"
+    ]
+  },
+  {
+    "name": "Lineboro",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Lorton",
+    "state": "VA",
+    "zips": [
+      "22079"
+    ]
+  },
+  {
+    "name": "Darlington",
+    "state": "MD",
+    "zips": [
+      "21034"
+    ]
+  },
+  {
+    "name": "Galena",
+    "state": "MD",
+    "zips": [
+      "21635"
+    ]
+  },
+  {
+    "name": "Frederick",
+    "state": "MD",
+    "zips": [
+      "21701",
+      "21702",
+      "21703",
+      "21704",
+      "21705"
+    ]
+  },
+  {
+    "name": "Earleville",
+    "state": "MD",
+    "zips": [
+      "21919"
+    ]
+  },
+  {
+    "name": "Georgetown",
+    "state": "MD",
+    "zips": [
+      "21930"
+    ]
+  },
+  {
+    "name": "Henderson",
+    "state": "MD",
+    "zips": [
+      "21640"
+    ]
+  },
+  {
+    "name": "Whiteford",
+    "state": "MD",
+    "zips": [
+      "21160"
+    ]
+  },
+  {
+    "name": "Fairfax Station",
+    "state": "VA",
+    "zips": [
+      "22039"
+    ]
+  },
+  {
+    "name": "Trappe",
+    "state": "MD",
+    "zips": [
+      "21673"
+    ]
+  },
+  {
+    "name": "Perryville",
+    "state": "MD",
+    "zips": [
+      "21903"
+    ]
+  },
+  {
+    "name": "Port Republic",
+    "state": "MD",
+    "zips": [
+      "20676"
+    ]
+  },
+  {
+    "name": "Goldsboro",
+    "state": "MD",
+    "zips": [
+      "21636"
+    ]
+  },
+  {
+    "name": "Bethlehem",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Occoquan",
+    "state": "VA",
+    "zips": [
+      "22125"
+    ]
+  },
+  {
+    "name": "Adamstown",
+    "state": "MD",
+    "zips": [
+      "21710"
+    ]
+  },
+  {
+    "name": "Preston",
+    "state": "MD",
+    "zips": [
+      "21655"
+    ]
+  },
+  {
+    "name": "Cecilton",
+    "state": "MD",
+    "zips": [
+      "21913"
+    ]
+  },
+  {
+    "name": "La Plata",
+    "state": "MD",
+    "zips": [
+      "20646"
+    ]
+  },
+  {
+    "name": "Greensboro",
+    "state": "MD",
+    "zips": [
+      "21639"
+    ]
+  },
+  {
+    "name": "Marydel",
+    "state": "MD",
+    "zips": [
+      "21649"
+    ]
+  },
+  {
+    "name": "Massey",
+    "state": "MD",
+    "zips": [
+      "21650"
+    ]
+  },
+  {
+    "name": "Buckeystown",
+    "state": "MD",
+    "zips": [
+      "21717"
+    ]
+  },
+  {
+    "name": "Woodbridge",
+    "state": "VA",
+    "zips": [
+      "22191",
+      "22192",
+      "22193"
+    ]
+  },
+  {
+    "name": "Ashburn",
+    "state": "VA",
+    "zips": [
+      "20147",
+      "20148"
+    ]
+  },
+  {
+    "name": "Conowingo",
+    "state": "MD",
+    "zips": [
+      "21918"
+    ]
+  },
+  {
+    "name": "Templeville",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Walkersville",
+    "state": "MD",
+    "zips": [
+      "21793"
+    ]
+  },
+  {
+    "name": "Denton",
+    "state": "MD",
+    "zips": [
+      "21629"
+    ]
+  },
+  {
+    "name": "Port Deposit",
+    "state": "MD",
+    "zips": [
+      "21904"
+    ]
+  },
+  {
+    "name": "Woodsboro",
+    "state": "MD",
+    "zips": [
+      "21798"
+    ]
+  },
+  {
+    "name": "Indian Head",
+    "state": "MD",
+    "zips": [
+      "20640"
+    ]
+  },
+  {
+    "name": "Ladiesburg",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Keymar",
+    "state": "MD",
+    "zips": [
+      "21757"
+    ]
+  },
+  {
+    "name": "Clifton",
+    "state": "VA",
+    "zips": [
+      "20124"
+    ]
+  },
+  {
+    "name": "Charlestown",
+    "state": "MD",
+    "zips": [
+      "21914"
+    ]
+  },
+  {
+    "name": "Marbury",
+    "state": "MD",
+    "zips": [
+      "20658"
+    ]
+  },
+  {
+    "name": "New Midway",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Saint Leonard",
+    "state": "MD",
+    "zips": [
+      "20685"
+    ]
+  },
+  {
+    "name": "Colora",
+    "state": "MD",
+    "zips": [
+      "21917"
+    ]
+  },
+  {
+    "name": "Taneytown",
+    "state": "MD",
+    "zips": [
+      "21787"
+    ]
+  },
+  {
+    "name": "Mechanicsville",
+    "state": "MD",
+    "zips": [
+      "20659"
+    ]
+  },
+  {
+    "name": "Charlotte Hall",
+    "state": "MD",
+    "zips": [
+      "20622"
+    ]
+  },
+  {
+    "name": "Leesburg",
+    "state": "VA",
+    "zips": [
+      "20175",
+      "20176"
+    ]
+  },
+  {
+    "name": "Madison",
+    "state": "MD",
+    "zips": [
+      "21648"
+    ]
+  },
+  {
+    "name": "Woolford",
+    "state": "MD",
+    "zips": [
+      "21677"
+    ]
+  },
+  {
+    "name": "Tuscarora",
+    "state": "MD",
+    "zips": [
+      "21790"
+    ]
+  },
+  {
+    "name": "Port Tobacco",
+    "state": "MD",
+    "zips": [
+      "20677"
+    ]
+  },
+  {
+    "name": "North East",
+    "state": "MD",
+    "zips": [
+      "21901"
+    ]
+  },
+  {
+    "name": "Warwick",
+    "state": "MD",
+    "zips": [
+      "21912"
+    ]
+  },
+  {
+    "name": "Bel Alton",
+    "state": "MD",
+    "zips": [
+      "20611"
+    ]
+  },
+  {
+    "name": "Broomes Island",
+    "state": "MD",
+    "zips": [
+      "20615"
+    ]
+  },
+  {
+    "name": "Taylors Island",
+    "state": "MD",
+    "zips": [
+      "21669"
+    ]
+  },
+  {
+    "name": "Rising Sun",
+    "state": "MD",
+    "zips": [
+      "21911"
+    ]
+  },
+  {
+    "name": "Chesapeake City",
+    "state": "MD",
+    "zips": [
+      "21915"
+    ]
+  },
+  {
+    "name": "Point Of Rocks",
+    "state": "MD",
+    "zips": [
+      "21777"
+    ]
+  },
+  {
+    "name": "Manassas",
+    "state": "VA",
+    "zips": [
+      "20109",
+      "20110",
+      "20111"
+    ]
+  },
+  {
+    "name": "Faulkner",
+    "state": "MD",
+    "zips": [
+      "20632"
+    ]
+  },
+  {
+    "name": "Secretary",
+    "state": "MD",
+    "zips": [
+      "21664"
+    ]
+  },
+  {
+    "name": "Rocky Ridge",
+    "state": "MD",
+    "zips": [
+      "21778"
+    ]
+  },
+  {
+    "name": "Morganza",
+    "state": "MD",
+    "zips": [
+      "20660"
+    ]
+  },
+  {
+    "name": "Braddock Heights",
+    "state": "MD",
+    "zips": [
+      "21714"
+    ]
+  },
+  {
+    "name": "Cambridge",
+    "state": "MD",
+    "zips": [
+      "21613"
+    ]
+  },
+  {
+    "name": "Lusby",
+    "state": "MD",
+    "zips": [
+      "20657"
+    ]
+  },
+  {
+    "name": "Dumfries",
+    "state": "VA",
+    "zips": [
+      "22025"
+    ]
+  },
+  {
+    "name": "Paeonian Springs",
+    "state": "VA",
+    "zips": [
+      "20129"
+    ]
+  },
+  {
+    "name": "East New Market",
+    "state": "MD",
+    "zips": [
+      "21631"
+    ]
+  },
+  {
+    "name": "Hurlock",
+    "state": "MD",
+    "zips": [
+      "21643"
+    ]
+  },
+  {
+    "name": "Federalsburg",
+    "state": "MD",
+    "zips": [
+      "21632"
+    ]
+  },
+  {
+    "name": "Loveville",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Welcome",
+    "state": "MD",
+    "zips": [
+      "20693"
+    ]
+  },
+  {
+    "name": "Hollywood",
+    "state": "MD",
+    "zips": [
+      "20636"
+    ]
+  },
+  {
+    "name": "Jefferson",
+    "state": "MD",
+    "zips": [
+      "21755"
+    ]
+  },
+  {
+    "name": "Dhs",
+    "state": "MD",
+    "zips": [
+      "20747"
+    ]
+  },
+  {
+    "name": "Aldie",
+    "state": "VA",
+    "zips": [
+      "20105"
+    ]
+  },
+  {
+    "name": "Elkton",
+    "state": "MD",
+    "zips": [
+      "21921"
+    ]
+  },
+  {
+    "name": "Catharpin",
+    "state": "VA",
+    "zips": [
+      "20143"
+    ]
+  },
+  {
+    "name": "Waterford",
+    "state": "VA",
+    "zips": [
+      "20197"
+    ]
+  },
+  {
+    "name": "Thurmont",
+    "state": "MD",
+    "zips": [
+      "21788"
+    ]
+  },
+  {
+    "name": "Emmitsburg",
+    "state": "MD",
+    "zips": [
+      "21727"
+    ]
+  },
+  {
+    "name": "Church Creek",
+    "state": "MD",
+    "zips": [
+      "21622"
+    ]
+  },
+  {
+    "name": "Clements",
+    "state": "MD",
+    "zips": [
+      "20624"
+    ]
+  },
+  {
+    "name": "Quantico",
+    "state": "MD",
+    "zips": [
+      "21856"
+    ]
+  },
+  {
+    "name": "Mount Victoria",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Dowell",
+    "state": "MD",
+    "zips": [
+      "20629"
+    ]
+  },
+  {
+    "name": "Childs",
+    "state": "MD",
+    "zips": [
+      "21916"
+    ]
+  },
+  {
+    "name": "Lovettsville",
+    "state": "VA",
+    "zips": [
+      "20180"
+    ]
+  },
+  {
+    "name": "Linkwood",
+    "state": "MD",
+    "zips": [
+      "21835"
+    ]
+  },
+  {
+    "name": "Chaptico",
+    "state": "MD",
+    "zips": [
+      "20621"
+    ]
+  },
+  {
+    "name": "Solomons",
+    "state": "MD",
+    "zips": [
+      "20688"
+    ]
+  },
+  {
+    "name": "Brunswick",
+    "state": "MD",
+    "zips": [
+      "21716"
+    ]
+  },
+  {
+    "name": "Hamilton",
+    "state": "VA",
+    "zips": [
+      "20158"
+    ]
+  },
+  {
+    "name": "Middletown",
+    "state": "MD",
+    "zips": [
+      "21769"
+    ]
+  },
+  {
+    "name": "Bristow",
+    "state": "VA",
+    "zips": [
+      "20136"
+    ]
+  },
+  {
+    "name": "Nanjemoy",
+    "state": "MD",
+    "zips": [
+      "20662"
+    ]
+  },
+  {
+    "name": "Woodside",
+    "state": "MD",
+    "zips": [
+      "20852"
+    ]
+  },
+  {
+    "name": "Haymarket",
+    "state": "VA",
+    "zips": [
+      "20169"
+    ]
+  },
+  {
+    "name": "Gainesville",
+    "state": "VA",
+    "zips": [
+      "20155"
+    ]
+  },
+  {
+    "name": "Elk Mills",
+    "state": "MD",
+    "zips": [
+      "21920"
+    ]
+  },
+  {
+    "name": "Burkittsville",
+    "state": "MD",
+    "zips": [
+      "21718"
+    ]
+  },
+  {
+    "name": "California",
+    "state": "MD",
+    "zips": [
+      "20619"
+    ]
+  },
+  {
+    "name": "Newburg",
+    "state": "MD",
+    "zips": [
+      "20664"
+    ]
+  },
+  {
+    "name": "Bushwood",
+    "state": "MD",
+    "zips": [
+      "20618"
+    ]
+  },
+  {
+    "name": "Triangle",
+    "state": "VA",
+    "zips": [
+      "22172"
+    ]
+  },
+  {
+    "name": "Nokesville",
+    "state": "VA",
+    "zips": [
+      "20181"
+    ]
+  },
+  {
+    "name": "Rhodesdale",
+    "state": "MD",
+    "zips": [
+      "21659"
+    ]
+  },
+  {
+    "name": "Purcellville",
+    "state": "VA",
+    "zips": [
+      "20132"
+    ]
+  },
+  {
+    "name": "Dahlgren",
+    "state": "VA",
+    "zips": [
+      "22448"
+    ]
+  },
+  {
+    "name": "Myersville",
+    "state": "MD",
+    "zips": [
+      "21773"
+    ]
+  },
+  {
+    "name": "Knoxville",
+    "state": "MD",
+    "zips": [
+      "21758"
+    ]
+  },
+  {
+    "name": "Compton",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Brownsville",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Patuxent River",
+    "state": "MD",
+    "zips": [
+      "20670"
+    ]
+  },
+  {
+    "name": "Rohrersville",
+    "state": "MD",
+    "zips": [
+      "21779"
+    ]
+  },
+  {
+    "name": "Great Mills",
+    "state": "MD",
+    "zips": [
+      "20634"
+    ]
+  },
+  {
+    "name": "Avenue",
+    "state": "MD",
+    "zips": [
+      "20609"
+    ]
+  },
+  {
+    "name": "Leonardtown",
+    "state": "MD",
+    "zips": [
+      "20650"
+    ]
+  },
+  {
+    "name": "Sabillasville",
+    "state": "MD",
+    "zips": [
+      "21780"
+    ]
+  },
+  {
+    "name": "Rock Point",
+    "state": "MD",
+    "zips": []
+  },
+  {
+    "name": "Abell",
+    "state": "MD",
+    "zips": [
+      "20606"
+    ]
+  },
+  {
+    "name": "Middleburg",
+    "state": "VA",
+    "zips": [
+      "20117"
+    ]
+  },
+  {
+    "name": "Cobb Island",
+    "state": "MD",
+    "zips": [
+      "20625"
+    ]
+  },
+  {
+    "name": "Newark",
+    "state": "MD",
+    "zips": [
+      "21841"
+    ]
+  },
+  {
+    "name": "Lexington Park",
+    "state": "MD",
+    "zips": [
+      "20653"
+    ]
+  },
+  {
+    "name": "Callaway",
+    "state": "MD",
+    "zips": [
+      "20620"
+    ]
+  },
+  {
+    "name": "Round Hill",
+    "state": "VA",
+    "zips": [
+      "20141"
+    ]
+  },
+  {
+    "name": "Issue",
+    "state": "MD",
+    "zips": [
+      "20645"
+    ]
+  },
+  {
+    "name": "Cascade",
+    "state": "MD",
+    "zips": [
+      "21719"
+    ]
+  },
+  {
+    "name": "Fishing Creek",
+    "state": "MD",
+    "zips": [
+      "21634"
+    ]
+  },
+  {
+    "name": "Keedysville",
+    "state": "MD",
+    "zips": [
+      "21756"
+    ]
+  }
+]

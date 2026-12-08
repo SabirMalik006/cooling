@@ -14,7 +14,7 @@ import {
 import useReveals from '../animations/useReveals';
 import useReducedMotion from '../hooks/useReducedMotion';
 import { siteConfig } from '../data/siteConfig';
-import { activeServices } from '../data/services';
+import { totalServiceCount } from '../data/services';
 import { coverageRegions, hq } from '../data/serviceAreas';
 import Button from '../components/ui/Button';
 import ownerPortrait from '../assets/img/owner-portrait.jpg';
@@ -73,17 +73,28 @@ function StatCounter({ value, suffix = '', label }) {
   }, [reduced, value]);
 
   return (
-    <div ref={ref} className="group relative flex flex-col px-4 first:pl-0 last:pr-0">
-      <dt className="order-2 mt-2.5 text-[0.6rem] uppercase leading-snug tracking-[0.15em] text-iso-charcoal/75">
+    <div
+      ref={ref}
+      className="group relative flex flex-col overflow-hidden border border-navy/10 bg-white px-5 py-6 shadow-[0_24px_50px_-40px_rgba(9,24,44,0.35)] transition duration-500 hover:-translate-y-1 hover:border-iso-orange/45 hover:shadow-[0_30px_60px_-38px_rgba(244,90,10,0.35)] sm:px-6 sm:py-7"
+    >
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-iso-orange via-iso-orange/60 to-iso-blue opacity-70 transition-opacity duration-500 group-hover:opacity-100"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-iso-orange/[0.07] blur-2xl transition group-hover:bg-iso-orange/[0.16]"
+      />
+      <dt className="order-2 mt-3 text-[0.82rem] font-semibold uppercase leading-snug tracking-[0.12em] text-iso-charcoal/85">
         {label}
       </dt>
-      <dd className="order-1 font-display text-[clamp(1.9rem,3.6vw,2.7rem)] font-extrabold leading-none tracking-tight text-navy tabular-nums">
+      <dd className="order-1 font-display text-[clamp(2.3rem,4.6vw,3.3rem)] font-extrabold leading-none tracking-tight text-navy tabular-nums">
         {display}
         {suffix && <span className="text-iso-orange">{suffix}</span>}
       </dd>
       <span
         aria-hidden="true"
-        className="order-3 mt-3 block h-px w-8 bg-iso-orange/40 transition-all duration-500 group-hover:w-14 group-hover:bg-iso-orange"
+        className="order-3 mt-4 block h-0.5 w-10 rounded-full bg-iso-orange/50 transition-all duration-500 group-hover:w-20 group-hover:bg-iso-orange"
       />
     </div>
   );
@@ -92,7 +103,7 @@ function StatCounter({ value, suffix = '', label }) {
 const COMPANY_STATS = [
   { value: coverageRegions.length, label: 'Regions Served' },
   { value: 365, label: 'Days of Comfort' },
-  { value: activeServices.length, label: 'Service categories' },
+  { value: totalServiceCount, label: 'Services' },
   { value: 1, label: 'Local base' },
 ];
 
@@ -201,7 +212,6 @@ export default function AboutPage() {
         <div className="shell relative grid items-center gap-12 pb-14 pt-28 sm:pt-32 lg:grid-cols-12 lg:gap-14 lg:pb-16 lg:pt-36">
           <div className="lg:col-span-7">
             <div className="eyebrow fade-up mb-6 inline-flex items-center gap-3 border border-white/20 bg-white/10 px-4 py-2 text-white/90 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.6)] backdrop-blur-sm">
-              <span aria-hidden="true" className="h-px w-7 bg-iso-orange" />
               About ISO Mechanical
             </div>
 
@@ -404,7 +414,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <dl className="fade-up mt-14 grid grid-cols-2 gap-y-8 border-t border-navy/10 pt-10 sm:mt-16 sm:grid-cols-4 sm:divide-x sm:divide-navy/10">
+          <dl className="fade-up mt-14 grid grid-cols-2 gap-3 sm:mt-16 sm:gap-4 lg:grid-cols-4">
             {COMPANY_STATS.map((stat) => (
               <StatCounter
                 key={stat.label}

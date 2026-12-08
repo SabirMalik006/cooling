@@ -1,4 +1,4 @@
-import { ArrowUpRight, Clock3, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
 
 import { siteConfig } from '../../data/siteConfig';
 import { hq } from '../../data/serviceAreas';
@@ -8,12 +8,10 @@ const FULL_ADDRESS = `${siteConfig.address.line1}, ${siteConfig.address.line2}`;
 const ADDRESS_QUERY = encodeURIComponent(FULL_ADDRESS);
 const MAP_EMBED = `https://www.google.com/maps?q=${ADDRESS_QUERY}&z=15&output=embed`;
 const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${ADDRESS_QUERY}`;
-
-const NEARBY = ['Glen Burnie', 'Severna Park', 'Annapolis'];
+const HQ_LABEL = hq.label.replace(/s$/, '');
+const ADDRESS_LOCALITY = `${siteConfig.address.city}, ${siteConfig.address.stateAbbr}`;
 
 export default function LocationSection() {
-  const phoneHref = siteConfig.phone ? `tel:${siteConfig.phone.replace(/[^\d+]/g, '')}` : null;
-
   return (
     <section
       id="location"
@@ -49,11 +47,11 @@ export default function LocationSection() {
               id="location-heading"
               eyebrow="Our location"
               lines={['Find Us Easily']}
-              lead={`We’re based in ${hq.city}, ${hq.state} — minutes from Glen Burnie, Severna Park and Annapolis. Visits are by appointment, so call ahead and we’ll confirm a time that works.`}
+              lead={`Our team is based in ${hq.city}, ${hq.state}. Use the map below or give us a call about your service request.`}
               className="max-w-[32rem]"
             />
 
-            <div className="fade-up relative mt-8 overflow-hidden rounded-xl border border-navy/10 bg-white shadow-[0_28px_65px_-50px_rgba(20,44,86,0.75)]">
+            <div className="fade-up relative mt-8 flex flex-1 flex-col overflow-hidden rounded-xl border border-navy/10 bg-white shadow-[0_28px_65px_-50px_rgba(20,44,86,0.75)]">
               <span
                 aria-hidden="true"
                 className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-iso-orange via-iso-orange/60 to-iso-blue"
@@ -66,67 +64,28 @@ export default function LocationSection() {
                   </span>
                   <span>
                     <span className="block font-display text-[0.72rem] font-extrabold uppercase tracking-[0.18em] text-navy">
-                      {hq.label}
+                      {HQ_LABEL}
                     </span>
                     <span className="mt-0.5 block text-[0.7rem] text-iso-charcoal/60">
                       {hq.city}, {siteConfig.address.stateAbbr} {siteConfig.address.postalCode}
                     </span>
                   </span>
                 </span>
-                <span className="rounded-full border border-navy/12 bg-white px-3.5 py-1.5 font-display text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-navy/55">
-                  Anne Arundel County
-                </span>
               </div>
 
-              <div className="relative px-6 py-6 sm:px-7">
-                <p className="font-display text-[1.6rem] font-extrabold leading-none tracking-tight text-navy sm:text-[1.8rem]">
-                  {siteConfig.address.line1}
-                </p>
-                <p className="mt-2 font-display text-[1.05rem] font-bold text-iso-charcoal/80">
-                  {siteConfig.address.line2}
-                </p>
-
-                <p className="mt-4 flex items-start gap-2.5 rounded-lg bg-iso-soft-white px-4 py-3 text-[0.82rem] leading-relaxed text-iso-charcoal/70">
-                  <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-iso-orange" />
-                  {hq.note}
-                </p>
-
-                <div className="mt-5 grid gap-5 border-t border-navy/10 pt-5 sm:grid-cols-2">
-                  <div>
-                    <p className="font-display text-[0.56rem] font-semibold uppercase tracking-wide2 text-navy/50">
-                      Visits
-                    </p>
-                    <p className="mt-2 flex items-center gap-2 font-display text-[0.92rem] font-bold text-navy">
-                      <Clock3 className="h-4 w-4 shrink-0 text-iso-blue" strokeWidth={1.9} aria-hidden="true" />
-                      By appointment only
-                    </p>
-                  </div>
-                  <div className="sm:border-l sm:border-navy/10 sm:pl-5">
-                    <p className="font-display text-[0.56rem] font-semibold uppercase tracking-wide2 text-navy/50">
-                      Minutes from
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {NEARBY.map((town) => (
-                        <span
-                          key={town}
-                          className="rounded-full border border-navy/12 bg-iso-soft-white px-3 py-1.5 text-[0.74rem] font-semibold text-navy/75 transition duration-300 hover:border-iso-orange/50 hover:bg-white hover:text-navy"
-                        >
-                          {town}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+              <div className="relative flex flex-1 flex-col justify-center px-5 py-5 sm:px-7 sm:py-6">
+                <div className="rounded-xl border border-navy/8 bg-gradient-to-br from-iso-soft-white to-white p-5 sm:p-6">
+                  <p className="font-display text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-navy/50">
+                    Street address
+                  </p>
+                  <p className="mt-3 font-display text-[1.35rem] font-extrabold leading-tight tracking-tight text-navy sm:text-[1.6rem]">
+                    {siteConfig.address.line1}
+                  </p>
+                  <p className="mt-1.5 text-[0.9rem] font-semibold text-iso-charcoal/70">
+                    {ADDRESS_LOCALITY}
+                  </p>
                 </div>
 
-                {phoneHref && siteConfig.phone && (
-                  <a
-                    href={phoneHref}
-                    className="btn-outline-dark mt-6 inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap sm:w-auto"
-                  >
-                    <Phone className="h-4 w-4 text-iso-orange" strokeWidth={1.9} aria-hidden="true" />
-                    {siteConfig.phone}
-                  </a>
-                )}
               </div>
             </div>
           </div>
@@ -167,12 +126,12 @@ export default function LocationSection() {
                 <div className="pointer-events-none absolute bottom-3 left-3 max-w-[15rem] border border-navy/10 bg-white/95 px-3.5 py-2.5 shadow-[0_18px_40px_-28px_rgba(20,44,86,0.9)] backdrop-blur-sm">
                   <p className="flex items-center gap-2 font-display text-[0.54rem] font-semibold uppercase tracking-[0.18em] text-iso-orange">
                     <MapPin className="h-3 w-3" aria-hidden="true" />
-                    {hq.label}
+                    {HQ_LABEL}
                   </p>
                   <p className="mt-1 text-[0.74rem] leading-snug text-navy">
                     {siteConfig.address.line1}
                     <br />
-                    {siteConfig.address.line2}
+                    {ADDRESS_LOCALITY}
                   </p>
                 </div>
               </div>

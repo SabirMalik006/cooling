@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { gsap } from '../../animations/gsap';
 import useReveals from '../../animations/useReveals';
 import useReducedMotion from '../../hooks/useReducedMotion';
 import { activeServices } from '../../data/services';
@@ -36,7 +35,6 @@ const TONE_STYLE = {
 
 export default function ServicesWheelSection() {
   const rootRef = useRef(null);
-  const wheelRef = useRef(null);
   const reduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -45,29 +43,6 @@ export default function ServicesWheelSection() {
   const tone = TONE_STYLE[active.tone] || TONE_STYLE.systems;
 
   useReveals(rootRef, { reduced, start: 'top 80%' });
-
-  useEffect(() => {
-    if (reduced) return undefined;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        wheelRef.current,
-        { '--rot': '-32deg' },
-        {
-          '--rot': '168deg',
-          ease: 'none',
-          scrollTrigger: {
-            trigger: rootRef.current,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.7,
-          },
-        },
-      );
-    }, rootRef);
-
-    return () => ctx.revert();
-  }, [reduced]);
 
   const go = (nextIndex) => {
     const total = services.length;
@@ -98,6 +73,8 @@ export default function ServicesWheelSection() {
             id="services-heading"
             tone="light"
             eyebrow="Services"
+            showMarker={false}
+            eyebrowTextClassName="text-[0.82rem] font-bold tracking-[0.16em] text-iso-orange"
             lines={['Every Service,', 'One Precise Dial.']}
             lead="Turn the dial. Each marker opens a service category — select one to read what it involves."
           />
@@ -161,17 +138,14 @@ export default function ServicesWheelSection() {
         </div>
 
         <div className="mt-8 grid items-center gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7" ref={wheelRef}>
+          <div className="lg:col-span-7">
             <ServiceWheel
               services={services}
               activeIndex={activeIndex}
               onSelect={setActiveIndex}
+              autoRotate={!reduced}
             />
 
-            <p className="mt-4 flex items-center justify-center gap-3 text-[0.6rem] uppercase tracking-[0.2em] text-white/40">
-              <span className="h-px w-8 bg-white/25" aria-hidden="true" />
-              Scroll to rotate the dial
-            </p>
           </div>
 
           <div className="lg:col-span-5">
