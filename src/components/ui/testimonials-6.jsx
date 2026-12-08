@@ -2,7 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from './avatar';
 import { InfiniteSlider } from './InfiniteSlider';
 import { cn } from '../../lib/utils';
 
-const testimonials = [
+export const testimonials = [
   {
     quote: 'Our heat stopped on a cold morning. The technician explained the repair clearly and got everything running again.',
     image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=128&h=128&q=80',

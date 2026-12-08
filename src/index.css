@@ -490,7 +490,7 @@
 }
 
 .infinite-slider:hover .infinite-slider__track {
-  animation-duration: var(--infinite-hover-duration, 60s);
+  animation-play-state: paused;
 }
 
 .infinite-slider--horizontal .infinite-slider__track {

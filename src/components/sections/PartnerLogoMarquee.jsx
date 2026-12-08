@@ -1,4 +1,4 @@
-﻿const credentials = [
+export const credentials = [
   { name: 'BBB Accredited Business', kind: 'bbb' },
   { name: 'Elite Service - HomeAdvisor', kind: 'elite' },
   { name: 'NATE Certified', kind: 'nate' },
@@ -7,7 +7,7 @@
   { name: 'Bryant Factory Authorized Dealer', kind: 'bryant' },
 ];
 
-const equipmentBrands = [
+export const equipmentBrands = [
   { name: 'Goodman', kind: 'goodman' },
   { name: 'Rheem', kind: 'rheem' },
   { name: 'Carrier', kind: 'carrier' },
@@ -80,6 +80,3 @@ export default function PartnerLogoMarquee() {
     </section>
   );
 }
-
-
-

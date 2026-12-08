@@ -4,7 +4,7 @@ import { Plus } from 'lucide-react';
 import useReveals from '../../animations/useReveals';
 import useReducedMotion from '../../hooks/useReducedMotion';
 
-const faqs = [
+export const faqs = [
   {
     question: 'Do you work with the heating or cooling system I already have?',
     answer:
