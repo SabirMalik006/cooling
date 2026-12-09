@@ -5,7 +5,6 @@ import { ArrowRight, ChevronDown, Phone, X } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import { serviceCategories } from '../../data/services';
 import { getIcon } from '../ui/iconRegistry';
-import { toneOf } from '../services/tone';
 import useReducedMotion from '../../hooks/useReducedMotion';
 import Button from '../ui/Button';
 
@@ -18,6 +17,8 @@ const itemVariants = {
   hidden: { opacity: 0, y: 26 },
   show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
 };
+
+const mobileServiceIconStyle = 'border-sky-300/35 bg-sky-400/15 text-sky-200';
 
 export default function MobileNavigation({ open, onClose, activeHref }) {
   const navigate = useNavigate();
@@ -140,7 +141,6 @@ export default function MobileNavigation({ open, onClose, activeHref }) {
                             <ul className="mt-2">
                               {serviceCategories.map((category) => {
                                 const Icon = getIcon(category.icon);
-                                const styles = toneOf(category.tone);
                                 const hasChildren = !category.leaf && category.children?.length > 0;
                                 const isOpen = openCategory === category.id;
 
@@ -156,11 +156,11 @@ export default function MobileNavigation({ open, onClose, activeHref }) {
                                         className="group flex min-w-0 flex-1 items-center gap-3 py-2.5 text-[0.88rem] font-medium text-white/70 transition hover:text-white"
                                       >
                                         <span
-                                          className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04] ${styles.text}`}
+                                          className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border shadow-[0_0_14px_rgba(255,255,255,0.06)] ${mobileServiceIconStyle}`}
                                         >
                                           <Icon
-                                            className="h-3.5 w-3.5"
-                                            strokeWidth={1.9}
+                                            className="h-4 w-4"
+                                            strokeWidth={2.1}
                                             aria-hidden="true"
                                           />
                                         </span>

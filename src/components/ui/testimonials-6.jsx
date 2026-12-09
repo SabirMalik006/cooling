@@ -74,7 +74,7 @@ const thirdColumn = testimonials.slice(6, 9);
 
 export function TestimonialsSection() {
   return (
-    <section id="reviews" className="relative bg-background py-16 sm:py-20 lg:py-24">
+    <section id="reviews" className="relative bg-background py-12 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <div className="mx-auto flex max-w-md flex-col items-center justify-center gap-4 text-center">
           <div className="rounded-lg border border-border bg-card px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
@@ -89,7 +89,21 @@ export function TestimonialsSection() {
         </div>
 
         <div
-          className="testimonials-slider-grid mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+          className="testimonials-mobile-track no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-5 md:hidden"
+          role="region"
+          aria-label="Homeowner testimonials, swipe to view more"
+        >
+          {testimonials.map((testimonial) => (
+            <TestimonialsCard
+              key={`mobile-${testimonial.name}`}
+              testimonial={testimonial}
+              className="w-[min(84vw,360px)] max-w-none shrink-0 snap-center"
+            />
+          ))}
+        </div>
+
+        <div
+          className="testimonials-slider-grid mt-10 hidden grid-cols-2 gap-5 md:grid lg:grid-cols-3 lg:gap-6"
           style={{ WebkitMaskImage: 'linear-gradient(to bottom, transparent, black 8%, black 92%, transparent)', maskImage: 'linear-gradient(to bottom, transparent, black 8%, black 92%, transparent)' }}
         >
           <InfiniteSlider direction="vertical" speed={30} speedOnHover={15}>

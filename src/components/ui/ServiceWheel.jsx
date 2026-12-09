@@ -157,20 +157,12 @@ export default function ServiceWheel({ services, activeIndex, onSelect, autoRota
 
   const selectIndex = (index) => {
     activeIndexRef.current = index;
-    const targetRotation = -index * step;
-    const nearestRotation = targetRotation + Math.round((rotationRef.current - targetRotation) / 360) * 360;
-    setRotation(nearestRotation);
     onSelect(index);
   };
 
   useEffect(() => {
-    if (activeIndexRef.current === activeIndex) return;
-
     activeIndexRef.current = activeIndex;
-    const targetRotation = -activeIndex * step;
-    const nearestRotation = targetRotation + Math.round((rotationRef.current - targetRotation) / 360) * 360;
-    setRotation(nearestRotation);
-  }, [activeIndex, step]);
+  }, [activeIndex]);
 
   useEffect(() => {
     if (!autoRotate || count < 2) return undefined;
@@ -179,15 +171,9 @@ export default function ServiceWheel({ services, activeIndex, onSelect, autoRota
     let previousTime;
     const rotate = (time) => {
       if (previousTime !== undefined && !dragRef.current.active) {
-        const rotation = rotationRef.current - ((time - previousTime) * 360) / 28000;
+        const rotation = rotationRef.current - ((time - previousTime) * 360) / 60000;
         const wrappedRotation = ((rotation + 180) % 360 + 360) % 360 - 180;
         setRotation(wrappedRotation);
-
-        const nextIndex = getIndexForRotation(wrappedRotation, step, count);
-        if (nextIndex !== activeIndexRef.current) {
-          activeIndexRef.current = nextIndex;
-          onSelect(nextIndex);
-        }
       }
 
       previousTime = time;
@@ -196,7 +182,19 @@ export default function ServiceWheel({ services, activeIndex, onSelect, autoRota
 
     frameId = window.requestAnimationFrame(rotate);
     return () => window.cancelAnimationFrame(frameId);
-  }, [autoRotate, count, onSelect, step]);
+  }, [autoRotate, count]);
+
+  useEffect(() => {
+    if (!autoRotate || count < 2) return undefined;
+
+    const intervalId = window.setInterval(() => {
+      const nextIndex = (activeIndexRef.current + 1) % count;
+      activeIndexRef.current = nextIndex;
+      onSelect(nextIndex);
+    }, 30000);
+
+    return () => window.clearInterval(intervalId);
+  }, [autoRotate, count, onSelect]);
 
   const pointerAngle = (event) => {
     const bounds = event.currentTarget.getBoundingClientRect();

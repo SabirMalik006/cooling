@@ -244,9 +244,9 @@ export default function ServiceAreasPage() {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Type a town or ZIP codeâ€¦ e.g. Annapolis or 21401"
+                placeholder="Town or ZIP code"
                 aria-label="Search towns or ZIP codes we serve"
-                className="town-search-input w-full rounded-full border-2 border-navy/10 bg-white py-4 pl-12 pr-12 font-display text-[0.98rem] text-navy shadow-[0_24px_55px_-40px_rgba(20,44,86,0.75)] outline-none transition duration-300 placeholder:text-navy/35 focus:border-iso-orange/70 focus:shadow-[0_28px_60px_-38px_rgba(244,90,10,0.55)]"
+                className="town-search-input w-full rounded-full border-2 border-navy/10 bg-white py-4 pl-12 pr-12 font-display text-[0.9rem] text-navy shadow-[0_24px_55px_-40px_rgba(20,44,86,0.75)] outline-none transition duration-300 placeholder:text-navy/55 sm:text-[0.98rem] focus:border-iso-orange/70 focus:shadow-[0_28px_60px_-38px_rgba(244,90,10,0.55)]"
               />
               {query && (
                 <button
