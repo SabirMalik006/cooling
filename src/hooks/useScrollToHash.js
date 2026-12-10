@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
 /**
@@ -7,8 +7,12 @@ import { useLocation } from 'react-router-dom';
  */
 export default function useScrollToHash(lenisRef, headerOffset = 88) {
   const { pathname, hash } = useLocation();
+  const previousPathnameRef = useRef(pathname);
 
   useEffect(() => {
+    const changedRoute = previousPathnameRef.current !== pathname;
+    previousPathnameRef.current = pathname;
+
     let frame = 0;
     let followupFrame = 0;
 
@@ -34,10 +38,13 @@ export default function useScrollToHash(lenisRef, headerOffset = 88) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
         if (lenisRef?.current) {
-          lenisRef.current.scrollTo(target);
+          lenisRef.current.scrollTo(target, { immediate: changedRoute });
         } else {
           const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
-          window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+          window.scrollTo({
+            top: Math.max(top, 0),
+            behavior: changedRoute ? 'instant' : 'smooth',
+          });
         }
         return;
       }

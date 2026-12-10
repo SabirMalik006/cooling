@@ -6,7 +6,10 @@ import { gsap, ScrollTrigger } from './gsap';
  * `ref` as it enters the viewport by toggling the `is-revealed` class.
  * CSS owns the actual transition, which keeps scroll work cheap.
  */
-export default function useReveals(ref, { reduced = false, start = 'top 85%' } = {}) {
+export default function useReveals(
+  ref,
+  { reduced = false, start = 'top 85%', refreshKey } = {},
+) {
   useEffect(() => {
     const scope = ref.current;
     if (!scope) return undefined;
@@ -34,7 +37,7 @@ export default function useReveals(ref, { reduced = false, start = 'top 85%' } =
     }, scope);
 
     return () => ctx.revert();
-  }, [ref, reduced, start]);
+  }, [ref, reduced, start, refreshKey]);
 
   return null;
 }

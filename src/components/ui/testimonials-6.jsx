@@ -87,8 +87,7 @@ export function TestimonialsSection() {
       if (paused) return;
       setActiveMobileIndex((current) => {
         const next = (current + 1) % testimonials.length;
-        const cards = track.querySelectorAll('[data-mobile-testimonial]');
-        cards[next]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        scrollMobileTestimonial(track, next);
         return next;
       });
     }, 4200);
@@ -141,9 +140,8 @@ export function TestimonialsSection() {
   const moveMobileTrack = (nextIndex) => {
     const track = mobileTrackRef.current;
     if (!track) return;
-    const cards = track.querySelectorAll('[data-mobile-testimonial]');
     const safeIndex = (nextIndex + testimonials.length) % testimonials.length;
-    cards[safeIndex]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    scrollMobileTestimonial(track, safeIndex);
     setActiveMobileIndex(safeIndex);
   };
 
@@ -233,6 +231,21 @@ export function TestimonialsSection() {
       </div>
     </section>
   );
+}
+
+function scrollMobileTestimonial(track, index) {
+  const card = track.querySelectorAll('[data-mobile-testimonial]')[index];
+  if (!card) return;
+
+  const trackRect = track.getBoundingClientRect();
+  const cardRect = card.getBoundingClientRect();
+  const left =
+    track.scrollLeft +
+    cardRect.left -
+    trackRect.left -
+    (track.clientWidth - cardRect.width) / 2;
+
+  track.scrollTo({ left, behavior: 'smooth' });
 }
 
 function TestimonialsCard({ testimonial, className, ...props }) {

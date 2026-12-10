@@ -42,7 +42,11 @@ export default function ServiceDetailView({ parent, service }) {
   const rootRef = useRef(null);
   const reduced = useReducedMotion();
 
-  useReveals(rootRef, { reduced, start: 'top 85%' });
+  useReveals(rootRef, {
+    reduced,
+    start: 'top 85%',
+    refreshKey: `${parent.id}:${service.id}`,
+  });
 
   const styles = toneOf(parent.tone);
   const Icon = getIcon(service.icon || parent.icon);

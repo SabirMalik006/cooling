@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Facebook, Instagram, Linkedin } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import { activeServices } from '../../data/services';
-import { communities, hq } from '../../data/serviceAreas';
+import { coverageRegions } from '../../data/serviceAreas';
 import useReveals from '../../animations/useReveals';
 import useReducedMotion from '../../hooks/useReducedMotion';
 import { useLenisRef } from './LenisProvider';
@@ -60,7 +60,7 @@ export default function Footer() {
     }
   };
   const footerLinkClass = (href) =>
-    `link-underline block rounded-md px-2.5 py-1.5 text-[0.9rem] transition hover:text-white ${
+    `link-underline block rounded-md px-2.5 py-1.5 text-[0.9rem] transition hover:text-white sm:-mx-2.5 ${
       isCurrentPage(href)
         ? 'bg-iso-orange font-bold text-white shadow-[0_8px_24px_-12px_rgba(244,90,10,0.9)] ring-1 ring-inset ring-iso-orange'
         : 'text-white/65'
@@ -188,7 +188,7 @@ export default function Footer() {
 
           <nav aria-label="HVAC services" className="lg:col-span-3">
             <ColumnHeading>Services</ColumnHeading>
-            <ul className="grid grid-cols-1 justify-items-center gap-3 sm:grid-cols-2 sm:justify-items-start lg:grid-cols-1">
+            <ul className="grid grid-cols-1 justify-items-center gap-3 sm:justify-items-start">
               {activeServices.slice(0, 8).map((service) => (
                 <li key={service.id}>
                   <Link
@@ -206,7 +206,7 @@ export default function Footer() {
               to="/services"
               onClick={(event) => scrollToTopWhenCurrent(event, '/services')}
               aria-current={pathname === '/services' ? 'page' : undefined}
-              className={`mt-4 inline-block rounded-md px-2.5 py-1.5 font-display text-[0.62rem] font-bold uppercase tracking-[0.16em] transition ${
+              className={`mt-4 inline-block rounded-md px-2.5 py-1.5 font-display text-[0.62rem] font-bold uppercase tracking-[0.16em] transition sm:-ml-2.5 ${
                 pathname === '/services'
                   ? 'bg-iso-orange text-white shadow-[0_8px_24px_-12px_rgba(244,90,10,0.9)] ring-1 ring-inset ring-iso-orange'
                   : 'text-iso-orange hover:text-white'
@@ -219,38 +219,42 @@ export default function Footer() {
           <nav aria-label="Service areas" className="lg:col-span-3">
             <ColumnHeading>Service Areas</ColumnHeading>
             <ul className="flex flex-col items-center gap-3 sm:items-start">
-              <li>
-                <span className="text-[0.9rem] font-semibold text-white">
-                  {hq.city}, {hq.stateAbbr}
-                </span>
-              </li>
-              {communities
-                .filter((community) => community.name !== hq.city)
-                .slice(0, 6)
-                .map((community) => (
-                  <li key={community.name}>
-                    <Link
-                      to="/service-areas"
-                      onClick={(event) => scrollToTopWhenCurrent(event, '/service-areas')}
-                      className="link-underline text-[0.9rem] text-white/65 transition hover:text-white"
-                    >
-                      {community.name}
-                    </Link>
-                  </li>
-                ))}
+              {coverageRegions.map((region) => (
+                <li key={region.label}>
+                  <span className="text-[0.9rem] text-white/75">
+                    {region.label === 'Washington DC' ? 'Washington, DC' : region.label}
+                  </span>
+                </li>
+              ))}
             </ul>
             <Link
-              to="/service-areas"
-              onClick={(event) => scrollToTopWhenCurrent(event, '/service-areas')}
-              aria-current={pathname === '/service-areas' ? 'page' : undefined}
-              className={`mt-4 inline-block rounded-md px-2.5 py-1.5 font-display text-[0.62rem] font-bold uppercase tracking-[0.16em] transition ${
+              to="/service-areas#town-finder"
+              className={`mt-4 inline-block rounded-md px-2.5 py-1.5 font-display text-[0.62rem] font-bold uppercase tracking-[0.16em] transition sm:-ml-2.5 ${
                 pathname === '/service-areas'
                   ? 'bg-iso-orange text-white shadow-[0_8px_24px_-12px_rgba(244,90,10,0.9)] ring-1 ring-inset ring-iso-orange'
-                  : 'text-iso-blue hover:text-white'
+                  : 'text-iso-orange hover:text-white'
               }`}
             >
-              Coverage details
+              Check My Area
             </Link>
+            <div className="mt-4 border-t border-white/10 pt-4">
+              <p className="font-display text-[0.56rem] font-semibold uppercase tracking-[0.18em] text-white/45">
+                Business hours
+              </p>
+              <dl className="mt-2 space-y-1.5 text-[0.82rem] text-white/75">
+                <div className="flex items-center justify-between gap-4">
+                  <dt>Mon to Fri</dt>
+                  <dd className="font-semibold text-white">7:30 AM to 4:30 PM</dd>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <dt>Sat to Sun</dt>
+                  <dd className="font-semibold text-white">Closed</dd>
+                </div>
+              </dl>
+              <p className="mt-3 border-l-2 border-iso-orange pl-2.5 text-[0.78rem] font-semibold leading-relaxed text-white">
+                Emergency service available 24/7
+              </p>
+            </div>
           </nav>
         </div>
 

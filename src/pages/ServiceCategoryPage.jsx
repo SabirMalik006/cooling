@@ -23,7 +23,7 @@ export default function ServiceCategoryPage() {
   const rootRef = useRef(null);
   const reduced = useReducedMotion();
 
-  useReveals(rootRef, { reduced, start: 'top 88%' });
+  useReveals(rootRef, { reduced, start: 'top 88%', refreshKey: categorySlug });
 
   const parent = findCategory(categorySlug);
 

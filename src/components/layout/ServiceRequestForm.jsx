@@ -7,6 +7,11 @@ import { flatServices, serviceCategories } from '../../data/services';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const NAME_RE = /^[A-Za-z][A-Za-z .'-]*$/;
+const PHONE_RE = /^(?:\+1[\s.-]*)?(?:\(\d{3}\)|\d{3})[\s.-]*\d{3}[\s.-]*\d{4}$/;
+const SERVICE_AREA_CODES = new Set([
+  '202', '227', '240', '276', '301', '410', '434', '443', '540', '571',
+  '667', '686', '703', '757', '771', '804', '826', '948',
+]);
 
 const INPUT_BASE =
   'w-full rounded-md border px-4 py-2.5 text-[0.92rem] text-navy placeholder:text-navy/30 transition duration-200 focus:outline-none focus:ring-2';
@@ -97,9 +102,15 @@ export default function ServiceRequestForm() {
       }
       case 'phone': {
         if (!value.trim()) return 'Please enter your phone number.';
-        const digits = value.replace(/\D/g, '');
-        if (digits.length < 10) return 'Enter at least 10 digits, e.g. (410) 555-0198.';
-        if (digits.length > 15) return 'That number looks too long.';
+        const phone = value.trim();
+        if (!PHONE_RE.test(phone)) {
+          return 'Enter 10 digits, or use +1 followed by 10 digits.';
+        }
+        const digits = phone.replace(/\D/g, '');
+        const nationalNumber = digits.length === 11 ? digits.slice(1) : digits;
+        if (!SERVICE_AREA_CODES.has(nationalNumber.slice(0, 3))) {
+          return 'Use a Maryland, Washington, DC, or Virginia area code.';
+        }
         return '';
       }
       case 'zipcode': {
@@ -112,7 +123,7 @@ export default function ServiceRequestForm() {
         return '';
       }
       case 'service': {
-        if (!value) return 'Please select a service.';
+        if (!value && values['service-category'] !== 'other') return 'Please select a service.';
         return '';
       }
       case 'service-action': {
@@ -126,7 +137,19 @@ export default function ServiceRequestForm() {
 
   const sanitize = (field, raw) => {
     if (field === 'name') return raw.replace(/[^A-Za-z .'-]/g, '');
-    if (field === 'phone') return raw.replace(/[^\d()+\-. ]/g, '').slice(0, 20);
+    if (field === 'phone') {
+      const allowed = raw.replace(/[^\d()+\-. ]/g, '');
+      let digitCount = 0;
+      let capped = '';
+      for (const character of allowed) {
+        if (/\d/.test(character)) {
+          if (digitCount === 11) break;
+          digitCount += 1;
+        }
+        capped += character;
+      }
+      return capped.slice(0, 20);
+    }
     if (field === 'zipcode') return raw.replace(/\D/g, '').slice(0, 5);
     if (field === 'email') return raw.replace(/\s/g, '');
     return raw;
@@ -427,12 +450,15 @@ export default function ServiceRequestForm() {
                     aria-invalid={Boolean(errors['service-category'])}
                     className={`${INPUT_BASE} appearance-none pr-10 ${errors['service-category'] ? INPUT_BAD : INPUT_OK}`}
                   >
-                    <option value="">Select a service type</option>
+                    <option value="" hidden aria-hidden="true">
+                      Select a service type
+                    </option>
                     {serviceCategories.map((category) => (
                       <option key={category.id} value={category.id}>
                         {category.label}
                       </option>
                     ))}
+                    <option value="other">Something else / Not sure</option>
                   </select>
                   <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-navy/40" aria-hidden="true">
                     ▾
