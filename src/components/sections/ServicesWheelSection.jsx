@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -35,14 +35,33 @@ const TONE_STYLE = {
 
 export default function ServicesWheelSection() {
   const rootRef = useRef(null);
+  const mobileTabsRef = useRef(null);
   const reduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
 
   const services = activeServices;
   const active = services[activeIndex] || services[0];
+  const hasSubservices = active.children?.length > 0;
+  const compactSubservices = active.children?.length >= 3;
   const tone = TONE_STYLE[active.tone] || TONE_STYLE.systems;
 
   useReveals(rootRef, { reduced, start: 'top 80%' });
+
+  useEffect(() => {
+    const container = mobileTabsRef.current;
+    const selectedTab = container?.querySelector(`[data-service-tab="${active.id}"]`);
+    if (!container || !selectedTab) return;
+
+    const containerBounds = container.getBoundingClientRect();
+    const tabBounds = selectedTab.getBoundingClientRect();
+    const left =
+      container.scrollLeft +
+      tabBounds.left -
+      containerBounds.left -
+      (container.clientWidth - tabBounds.width) / 2;
+
+    container.scrollTo({ left, behavior: reduced ? 'auto' : 'smooth' });
+  }, [active.id, reduced]);
 
   const go = (nextIndex) => {
     const total = services.length;
@@ -74,12 +93,13 @@ export default function ServicesWheelSection() {
             tone="light"
             eyebrow="Services"
             showMarker={false}
-            eyebrowTextClassName="text-[0.82rem] font-bold tracking-[0.16em] text-iso-orange"
+            eyebrowClassName="rounded-lg border border-iso-orange/20 bg-white/[0.04] px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em]"
+            eyebrowTextClassName="text-xs font-semibold tracking-[0.16em] text-iso-orange"
             lines={['Every Service,', 'One Precise Dial.']}
-            lead="Turn the dial. Each marker opens a service category — select one to read what it involves."
+            lead="Turn the dial. Each marker opens a service category, select one to read what it involves."
           />
           <p className="fade-up mx-auto mt-2 max-w-[52ch] text-center text-[0.76rem] leading-relaxed text-white/45">
-            HVAC only — cooling, heating, air quality, controls and commercial systems.
+            HVAC only, cooling, heating, air quality, controls and commercial systems.
           </p>
 
           <div className="fade-up mx-auto mt-5 flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-2">
@@ -117,10 +137,11 @@ export default function ServicesWheelSection() {
         </div>
 
         {/* mobile selector chips */}
-        <div className="no-scrollbar -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 lg:hidden">
+        <div ref={mobileTabsRef} className="no-scrollbar -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 lg:hidden">
           {services.map((service, index) => (
             <button
               key={service.id}
+              data-service-tab={service.id}
               type="button"
               onClick={() => setActiveIndex(index)}
               aria-pressed={index === activeIndex}
@@ -182,7 +203,7 @@ export default function ServicesWheelSection() {
                       height={625}
                       loading="lazy"
                       decoding="async"
-                      className="h-36 w-full object-cover sm:h-40"
+                      className={`w-full object-cover ${hasSubservices ? 'h-16 sm:h-20' : 'h-36 sm:h-40'}`}
                     />
                     <div
                       aria-hidden="true"
@@ -210,7 +231,7 @@ export default function ServicesWheelSection() {
                     </div>
                   </figure>
 
-                  <div className="p-5 text-center sm:p-6">
+                  <div className={`text-center ${hasSubservices ? 'p-2 sm:p-3' : 'p-5 sm:p-6'}`}>
                     <div className="flex items-center justify-center gap-3">
                       <span className="h-px w-6 bg-iso-orange/70" aria-hidden="true" />
                       <span className="font-display text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-white/40">
@@ -219,12 +240,42 @@ export default function ServicesWheelSection() {
                       <span className="h-px w-6 bg-iso-orange/70" aria-hidden="true" />
                     </div>
 
-                    <h3 className="mx-auto mt-3 max-w-[18ch] text-[clamp(1.45rem,2.5vw,2rem)] font-bold leading-[1.06] tracking-tight text-white">
+                    <h3 className="mx-auto mt-3 max-w-[18ch] text-[clamp(1.45rem,2.5vw,2rem)] font-bold leading-[1.06] tracking-tight text-white max-[360px]:mt-2 max-[360px]:text-[1.25rem]">
                       {active.label}
                     </h3>
-                    <p className="mx-auto mt-3 max-w-[34ch] text-[0.92rem] leading-[1.75] text-white/65">
+                    <p className={`mx-auto text-white/65 max-[360px]:text-[0.78rem] max-[360px]:leading-snug ${hasSubservices ? 'mt-2 line-clamp-2 max-w-[38ch] text-[0.82rem] leading-relaxed' : 'mt-3 max-w-[34ch] text-[0.92rem] leading-[1.75]'}`}>
                       {active.summary}
                     </p>
+
+                    {active.children?.length > 0 && (
+                      <div className="mx-auto mt-2 max-w-md text-center">
+                        <p className="mb-1 font-display text-[0.56rem] font-semibold uppercase tracking-[0.16em] text-white/40">
+                          Included services
+                        </p>
+                        <ul className="grid min-h-[6.5rem] grid-cols-2 content-start gap-2">
+                          {active.children.map((child, index) => (
+                            <li
+                              key={child.id}
+                              className={active.children.length % 2 === 1 && index === active.children.length - 1 ? 'col-span-2' : ''}
+                            >
+                              <Link
+                                to={`/services/${active.id}/${child.id}`}
+                                className={`group flex ${compactSubservices ? 'h-12' : 'h-20'} flex-col items-center justify-center rounded-lg border border-white/10 bg-white/[0.035] px-2 py-1 text-center transition hover:border-white/25 hover:bg-white/[0.07]`}
+                              >
+                                <span className="font-display text-[0.64rem] font-semibold leading-snug text-white/85">
+                                  {child.label}
+                                </span>
+                                {!compactSubservices && (
+                                  <span className="mt-0.5 line-clamp-2 text-[0.55rem] leading-snug text-white/50">
+                                    {child.summary}
+                                  </span>
+                                )}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
 
                     <div className="mx-auto mt-4 max-w-[18rem]" aria-hidden="true">
                       <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
@@ -243,9 +294,9 @@ export default function ServicesWheelSection() {
 
                     <div className="mt-5 flex flex-col items-center gap-3">
                       <Button
-                        href="/contact-us"
+                        href={`/contact-us?service=${encodeURIComponent(active.id)}#request-service`}
                         variant="primary"
-                        className="rounded-full border border-white/10 px-6 py-3 shadow-[0_18px_36px_-16px_rgba(244,90,10,0.85)] ring-1 ring-inset ring-white/10 transition hover:shadow-[0_22px_42px_-16px_rgba(244,90,10,0.95)]"
+                        className="rounded-full border border-white/10 px-6 py-3 text-[0.72rem] shadow-[0_18px_36px_-16px_rgba(244,90,10,0.85)] ring-1 ring-inset ring-white/10 transition hover:shadow-[0_22px_42px_-16px_rgba(244,90,10,0.95)] max-[360px]:px-4 max-[360px]:py-2 max-[360px]:text-[0.64rem]"
                       >
                         Schedule this service
                       </Button>
@@ -253,7 +304,7 @@ export default function ServicesWheelSection() {
                         to={`/services/${active.id}`}
                         className="group inline-flex items-center gap-2 font-display text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-white/55 transition hover:text-white"
                       >
-                        View service details
+                        {active.children?.length > 0 ? 'View category' : 'View service details'}
                         <ArrowRight
                           className="h-3 w-3 text-iso-orange transition-transform duration-300 group-hover:translate-x-0.5"
                           aria-hidden="true"

@@ -1,12 +1,12 @@
 /**
  * Central business configuration.
- * Update real business details here — presentation components read from this file.
+ * Update real business details here, presentation components read from this file.
  */
 
 export const siteConfig = {
   name: 'ISO Mechanical',
   legalName: 'ISO Mechanical',
-  fullName: 'ISO Mechanical — Heating & Cooling Services',
+  fullName: 'ISO Mechanical, Heating & Cooling Services',
   tagline: 'Heating & Cooling Services',
   description:
     'Reliable heating and cooling solutions designed to bring lasting comfort to your home and workplace.',
@@ -21,7 +21,7 @@ export const siteConfig = {
     postalCode: '21108',
   },
 
-  // Confirmed contact channels only. Update as needed — the UI shows these when set.
+  // Confirmed contact channels only. Update as needed, the UI shows these when set.
   phone: '(410) 555-0198',
   email: null,
   hours: null,

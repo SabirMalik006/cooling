@@ -56,10 +56,8 @@ export function RegionTownsMarquee() {
     >
       <div className="shell relative">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="eyebrow fade-up justify-center text-iso-orange">
-            <span aria-hidden="true" className="h-px w-8 bg-iso-orange" />
-            <span className="text-navy/60">Across the region</span>
-            <span aria-hidden="true" className="h-px w-8 bg-iso-orange" />
+          <div className="eyebrow fade-up mx-auto w-fit justify-center rounded-full border border-navy/12 bg-white px-4 py-1.5 text-iso-orange shadow-[0_14px_34px_-28px_rgba(20,44,86,0.7)]">
+            Across the region
           </div>
           <h2
             id="towns-marquee-heading"
@@ -68,12 +66,9 @@ export function RegionTownsMarquee() {
             Towns and communities <span className="text-iso-orange">we take requests for.</span>
           </h2>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-            {[
-              { label: 'Maryland', code: 'MD' },
-              { label: 'Virginia', code: 'VA' },
-            ].map((region) => (
+            {coverageRegions.map((region) => (
               <span
-                key={region.code}
+                key={region.label}
                 className="inline-flex items-center gap-2 rounded-full border border-navy/10 bg-white px-3.5 py-2 text-[0.74rem] font-semibold text-navy shadow-sm"
               >
                 <MapPin className="h-3.5 w-3.5 text-iso-orange" aria-hidden="true" />
@@ -92,13 +87,6 @@ export function RegionTownsMarquee() {
           </div>
         </div>
 
-        <p className="fade-up mt-5 text-center text-[0.8rem] leading-relaxed text-iso-charcoal/65 sm:text-sm">
-          Don&apos;t see your town?{' '}
-          <a className="font-semibold text-navy underline decoration-iso-orange/50 underline-offset-4 transition hover:text-iso-orange" href="/service-areas#town-finder">
-            Search the town finder
-          </a>{' '}
-          or send your ZIP with the request.
-        </p>
       </div>
     </section>
   );
@@ -159,7 +147,7 @@ export default function ServiceAreasMarquee() {
                 <li key={region.label}>
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/[0.07] px-3.5 py-2 text-[0.74rem] font-medium text-white/85 backdrop-blur-sm transition duration-300 hover:border-iso-orange/55 hover:bg-iso-orange/15 hover:text-white">
                     <MapPin className="h-3.5 w-3.5 text-iso-orange" strokeWidth={2} aria-hidden="true" />
-                    {region.label === 'Washington, DC' ? 'Washington DC' : region.label}
+                    {region.label}
                   </span>
                 </li>
               ))}

@@ -91,12 +91,13 @@ export default function WhyChooseUsSection() {
             align="center"
             eyebrow="Why Choose Us"
             showMarker={false}
-            eyebrowTextClassName="text-[0.82rem] font-bold tracking-[0.16em] text-navy"
+            eyebrowClassName="rounded-lg border border-navy/10 bg-white px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em]"
+            eyebrowTextClassName="text-xs font-semibold tracking-[0.16em] text-navy"
             lines={['Your Comfort Deserves', 'a Better Standard.']}
             lead="Every space is different. The right heating and cooling solution should reflect the way you live, work, and experience comfort."
           />
           <p className="fade-up mx-auto mt-3 max-w-[52ch] text-center text-[0.88rem] leading-relaxed text-iso-charcoal/70">
-            Precision engineering on one side, everyday comfort on the other — the balance ISO
+            Precision engineering on one side, everyday comfort on the other, the balance ISO
             Mechanical is built around.
           </p>
         </div>

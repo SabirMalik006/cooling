@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronRight, Phone } from 'lucide-react';
 
@@ -11,10 +11,32 @@ import {
   TONE_LABELS,
   totalServiceCount,
 } from '../data/services';
-import { getIcon } from '../components/ui/iconRegistry';
 import Button from '../components/ui/Button';
 import ServiceCard from '../components/services/ServiceCard';
-import { toneOf } from '../components/services/tone';
+import heatPumpImage from '../assets/img/heat-pump.jpg';
+import equipmentRoofImage from '../assets/img/equipment-roof.jpg';
+import technicianImage from '../assets/img/why-technician.jpg';
+
+const SERVICE_HERO_IMAGES = [
+  {
+    src: heatPumpImage,
+    alt: 'Outdoor heat pump equipment beside a home',
+    label: 'Heating & cooling',
+    caption: 'Comfort through every season.',
+  },
+  {
+    src: equipmentRoofImage,
+    alt: 'Commercial rooftop heating and cooling equipment',
+    label: 'Commercial HVAC',
+    caption: 'Systems sized for your space.',
+  },
+  {
+    src: technicianImage,
+    alt: 'HVAC technician inspecting air conditioning equipment',
+    label: 'Service & maintenance',
+    caption: 'Careful work. Clear answers.',
+  },
+];
 
 const PROCESS = [
   {
@@ -23,7 +45,7 @@ const PROCESS = [
   },
   {
     title: 'Explain the options',
-    body: 'You get the cause, the scope and the realistic choices — in plain language, not a parts list.',
+    body: 'You get the cause, the scope and the realistic choices, in plain language, not a parts list.',
   },
   {
     title: 'Complete and test',
@@ -34,8 +56,17 @@ const PROCESS = [
 export default function ServicesPage() {
   const rootRef = useRef(null);
   const reduced = useReducedMotion();
+  const [activeHeroImage, setActiveHeroImage] = useState(0);
 
   useReveals(rootRef, { reduced, start: 'top 88%' });
+
+  useEffect(() => {
+    if (reduced) return undefined;
+    const intervalId = window.setInterval(() => {
+      setActiveHeroImage((current) => (current + 1) % SERVICE_HERO_IMAGES.length);
+    }, 5000);
+    return () => window.clearInterval(intervalId);
+  }, [reduced]);
 
   const phoneHref = siteConfig.phone
     ? `tel:${siteConfig.phone.replace(/[^\d+]/g, '')}`
@@ -93,8 +124,7 @@ export default function ServicesPage() {
 
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-7">
-              <div className="eyebrow fade-up mb-5 inline-flex items-center gap-3 border border-white/20 bg-white/10 px-4 py-2 text-white/90 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.6)] backdrop-blur-sm">
-                <span aria-hidden="true" className="h-px w-7 bg-iso-orange" />
+              <div className="eyebrow fade-up mb-5 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-white/90 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.6)] backdrop-blur-sm">
                 HVAC Services
               </div>
 
@@ -113,7 +143,7 @@ export default function ServicesPage() {
               </h1>
 
               <p className="fade-up mt-6 max-w-[54ch] text-[1rem] leading-[1.75] text-white/85 sm:text-[1.04rem]">
-                Every service on this page is HVAC — no plumbing, no electrical, no side quests.
+                Every service on this page is HVAC, no plumbing, no electrical, no side quests.
                 Browse the seven categories, open a sub-service, and compare the installation,
                 replacement, repair and tune-up options inside it.
               </p>
@@ -165,72 +195,59 @@ export default function ServicesPage() {
               </div>
             </div>
 
-            <div className="fade-up lg:col-span-5">
-              <div className="relative overflow-hidden border border-white/15 bg-white/[0.07] shadow-[0_34px_80px_-48px_rgba(0,0,0,0.75)] backdrop-blur-md">
-                <span
+            <div className="fade-up relative mt-3 flex flex-col items-center lg:col-span-5 lg:mt-5">
+              <figure className="relative h-[23rem] w-full max-w-[23rem] overflow-hidden rounded-xl border border-white/15 bg-white/[0.07] shadow-[0_30px_75px_-42px_rgba(0,0,0,0.8)] sm:h-[25rem] lg:h-[26rem]">
+                {SERVICE_HERO_IMAGES.map((slide, index) => (
+                  <img
+                    key={slide.src}
+                    src={slide.src}
+                    alt={activeHeroImage === index ? slide.alt : ''}
+                    aria-hidden={activeHeroImage !== index}
+                    width="1200"
+                    height="1600"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 motion-reduce:transition-none ${
+                      activeHeroImage === index ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
+                ))}
+                <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-iso-orange to-iso-blue"
+                  className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/10 to-navy-deep/5"
                 />
-
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
-                  <p className="font-display text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-iso-blue">
-                    Service index
-                  </p>
-                  <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 font-display text-[0.52rem] font-semibold uppercase tracking-[0.14em] text-white/60">
-                    7 categories
-                  </span>
+                <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-iso-orange to-iso-blue" />
+                <div className="absolute left-4 top-4 border border-white/20 bg-navy-deep/70 px-3 py-2 font-display text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-white/85 backdrop-blur-sm sm:left-5 sm:top-5">
+                  {String(activeHeroImage + 1).padStart(2, '0')} / {String(SERVICE_HERO_IMAGES.length).padStart(2, '0')}
                 </div>
-
-                <ul className="divide-y divide-white/10">
-                  {serviceCategories.map((item, index) => {
-                    const Icon = getIcon(item.icon);
-                    const styles = toneOf(item.tone);
-
-                    return (
-                      <li key={item.id}>
-                        <Link
-                          to={item.href}
-                          className="group flex items-center gap-3 px-5 py-3 transition duration-200 hover:bg-white/[0.07]"
-                        >
-                          <span className="font-display text-[0.55rem] font-semibold tracking-[0.12em] text-white/30">
-                            {String(index + 1).padStart(2, '0')}
-                          </span>
-                          <span className="grid h-8 w-8 shrink-0 place-items-center border border-white/15 bg-white/[0.06] text-white/75 transition group-hover:text-white">
-                            <Icon className="h-3.5 w-3.5" strokeWidth={1.9} aria-hidden="true" />
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block font-display text-[0.84rem] font-semibold leading-tight text-white/85 transition group-hover:text-white">
-                              {item.label}
-                            </span>
-                            <span className="mt-0.5 block text-[0.62rem] uppercase tracking-[0.12em] text-white/35">
-                              {item.leaf
-                                ? 'Single service'
-                                : `${categoryServiceCount(item)} sub-services`}
-                            </span>
-                          </span>
-                          <span
-                            aria-hidden="true"
-                            className={`h-1.5 w-1.5 shrink-0 rounded-full ${styles.dot} opacity-80`}
-                          />
-                          <ArrowRight
-                            className="h-3.5 w-3.5 shrink-0 text-white/25 transition group-hover:translate-x-0.5 group-hover:text-white/70"
-                            aria-hidden="true"
-                          />
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-
-                <div className="border-t border-white/10 bg-white/[0.03] px-5 py-3">
-                  <p className="text-[0.72rem] leading-relaxed text-white/45">
-                    Not sure which one fits?{' '}
-                    <Link to="/contact-us" className="font-semibold text-iso-orange transition hover:text-white">
-                      Describe the issue
-                    </Link>{' '}
-                    and we&apos;ll route it.
+                <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                  <p className="font-display text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-iso-blue">
+                    {SERVICE_HERO_IMAGES[activeHeroImage].label}
                   </p>
-                </div>
+                  <p className="mt-2 max-w-[18ch] text-[clamp(1.35rem,3vw,2rem)] font-bold leading-tight text-white">
+                    {SERVICE_HERO_IMAGES[activeHeroImage].caption}
+                  </p>
+                </figcaption>
+              </figure>
+
+              <div className="mt-3 flex items-center justify-center gap-1.5" role="group" aria-label="Choose HVAC service image">
+                {SERVICE_HERO_IMAGES.map((slide, index) => (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    aria-label={`Show image ${index + 1}: ${slide.alt}`}
+                    aria-pressed={activeHeroImage === index}
+                    onClick={() => setActiveHeroImage(index)}
+                    className="grid h-8 w-8 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`h-2 w-2 rounded-full transition-colors duration-300 ${
+                        activeHeroImage === index ? 'bg-iso-orange' : 'bg-white/45 hover:bg-white/80'
+                      }`}
+                    />
+                  </button>
+                ))}
               </div>
             </div>
           </div>
@@ -334,7 +351,7 @@ export default function ServicesPage() {
               </h2>
             </div>
             <p className="fade-up max-w-[36ch] border-l-2 border-iso-orange/70 pl-4 text-[0.84rem] leading-[1.7] text-iso-charcoal/65">
-              The same rhythm for a repair, a replacement or a maintenance check — so nothing gets
+              The same rhythm for a repair, a replacement or a maintenance check, so nothing gets
               skipped.
             </p>
           </div>
@@ -382,8 +399,8 @@ export default function ServicesPage() {
               Start with the symptom. We&apos;ll find the service.
             </h2>
             <p className="fade-up max-w-[46ch] text-[0.92rem] leading-relaxed text-iso-charcoal/65">
-              Tell us what the space is doing — warm air, weak airflow, a noise, a moisture problem
-              — and we&apos;ll confirm the right next step.
+              Tell us what the space is doing, warm air, weak airflow, a noise, a moisture problem
+             , and we&apos;ll confirm the right next step.
             </p>
             <div className="fade-up flex flex-wrap items-center justify-center gap-3">
               <Button

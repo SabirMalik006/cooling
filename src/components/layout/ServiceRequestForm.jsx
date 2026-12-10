@@ -1,27 +1,9 @@
-import { useState } from 'react';
-import { Send, Clock, Wrench, MapPin, Phone, CheckCircle2, AlertCircle } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Send, Clock, Wrench, MapPin, Phone, AlertCircle, X } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import { coverageRegions } from '../../data/serviceAreas';
-import { activeServices, flatServices } from '../../data/services';
-
-const SERVICE_GROUPS = [
-  {
-    label: 'Service categories',
-    options: activeServices.map((service) => ({
-      value: service.id,
-      label: service.label,
-    })),
-  },
-  {
-    label: 'Specific services',
-    options: flatServices
-      .filter((service) => service.categoryId !== service.id)
-      .map((service) => ({
-        value: service.href,
-        label: `${service.categoryLabel} — ${service.label}`,
-      })),
-  },
-];
+import { flatServices, serviceCategories } from '../../data/services';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const NAME_RE = /^[A-Za-z][A-Za-z .'-]*$/;
@@ -59,22 +41,52 @@ function Field({ id, label, optional, error, children }) {
 }
 
 export default function ServiceRequestForm() {
-  const [values, setValues] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    zipcode: '',
-    service: '',
-    message: '',
+  const [values, setValues] = useState(() => {
+    const requestedService = new URLSearchParams(window.location.search).get('service');
+    const requestedCategory = serviceCategories.find((category) => category.id === requestedService);
+    const requestedSubService = flatServices.find((service) => service.href === requestedService);
+    const requestedLeafService = requestedCategory?.leaf
+      ? flatServices.find((service) => service.categoryId === requestedCategory.id)
+      : undefined;
+
+    return {
+      name: '',
+      email: '',
+      phone: '',
+      zipcode: '',
+      'service-category': requestedCategory?.id || requestedSubService?.categoryId || '',
+      service: requestedSubService?.href || requestedLeafService?.href || '',
+      'service-action': '',
+      message: '',
+    };
   });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
+  const confirmationRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const selectedCategory = serviceCategories.find(
+    (category) => category.id === values['service-category'],
+  );
+  const availableServices = selectedCategory
+    ? flatServices.filter((service) => service.categoryId === selectedCategory.id)
+    : [];
+  const selectedService = availableServices.find((service) => service.href === values.service);
+  const availableActions = selectedService?.actions || [];
+
+  useEffect(() => {
+    const dialog = confirmationRef.current;
+    if (!dialog) return;
+
+    if (status === 'submitted' && !dialog.open) dialog.showModal();
+    else if (status !== 'submitted' && dialog.open) dialog.close();
+  }, [status]);
 
   const validate = (field, value) => {
     switch (field) {
       case 'name': {
         if (!value.trim()) return 'Please enter your name.';
-        if (!NAME_RE.test(value.trim())) return 'Letters only — no numbers or symbols.';
+        if (!NAME_RE.test(value.trim())) return 'Letters only, no numbers or symbols.';
         if (value.trim().length < 2) return 'Name looks too short.';
         return '';
       }
@@ -95,8 +107,16 @@ export default function ServiceRequestForm() {
         if (!/^\d{5}$/.test(value.trim())) return 'ZIP code must be exactly 5 digits.';
         return '';
       }
+      case 'service-category': {
+        if (!value) return 'Please select a service type.';
+        return '';
+      }
       case 'service': {
         if (!value) return 'Please select a service.';
+        return '';
+      }
+      case 'service-action': {
+        if (availableActions.length > 0 && !value) return 'Please select a type of work.';
         return '';
       }
       default:
@@ -115,12 +135,27 @@ export default function ServiceRequestForm() {
   const handleChange = (event) => {
     const { name, value } = event.target;
     const clean = sanitize(name, value);
-    setValues((prev) => ({ ...prev, [name]: clean }));
+    const updates = { [name]: clean };
+    if (name === 'service-category') {
+      const category = serviceCategories.find((item) => item.id === clean);
+      const leafService = category?.leaf
+        ? flatServices.find((service) => service.categoryId === category.id)
+        : undefined;
+      updates.service = leafService?.href || '';
+      updates['service-action'] = '';
+    } else if (name === 'service') {
+      updates['service-action'] = '';
+    }
+    setValues((prev) => ({ ...prev, ...updates }));
     setErrors((prev) => {
-      if (!prev[name]) return prev;
-      const next = { ...prev, [name]: validate(name, clean) };
-      if (!next[name]) delete next[name];
-      return next;
+      const next = { ...prev };
+      Object.keys(updates).forEach((field) => {
+        if (field !== name) delete next[field];
+      });
+      if (!prev[name]) return next;
+      const nextErrors = { ...next, [name]: validate(name, clean) };
+      if (!nextErrors[name]) delete nextErrors[name];
+      return nextErrors;
     });
     if (status === 'submitted') setStatus('idle');
   };
@@ -146,7 +181,12 @@ export default function ServiceRequestForm() {
     });
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
-      const first = document.getElementById(`request-${Object.keys(nextErrors)[0]}`);
+      const firstInvalidField = Object.keys(nextErrors)[0];
+      const fieldId =
+        firstInvalidField === 'service'
+          ? 'request-specific-service'
+          : `request-${firstInvalidField}`;
+      const first = document.getElementById(fieldId);
       if (first) first.focus();
       return;
     }
@@ -189,7 +229,7 @@ export default function ServiceRequestForm() {
                 Tell us what your space needs
               </h2>
               <p className="mt-2 text-[0.86rem] leading-relaxed text-white/75">
-                Share a few details and we’ll follow up with clear next steps — no autoresponders,
+                Share a few details and we’ll follow up with clear next steps, no autoresponders,
                 no guesswork.
               </p>
 
@@ -283,7 +323,7 @@ export default function ServiceRequestForm() {
 
           <div className="border-t border-navy/10 bg-iso-soft-white px-6 py-3.5 sm:px-7">
             <p className="text-[0.76rem] leading-relaxed text-iso-charcoal/65">
-              Prefer to talk? Call us directly — we&apos;ll answer, confirm your ZIP, and lock in a
+              Prefer to talk? Call us directly, we&apos;ll answer, confirm your ZIP, and lock in a
               time.
             </p>
           </div>
@@ -372,28 +412,27 @@ export default function ServiceRequestForm() {
             </Field>
 
             <div className="sm:col-span-2">
-              <Field id="request-service" label="Service" error={errors.service}>
+              <Field
+                id="request-service-category"
+                label="Service type"
+                error={errors['service-category']}
+              >
                 <div className="relative">
                   <select
-                    id="request-service"
-                    name="service"
-                    value={values.service}
+                    id="request-service-category"
+                    name="service-category"
+                    value={values['service-category']}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    aria-invalid={Boolean(errors.service)}
-                    className={`${INPUT_BASE} appearance-none pr-10 ${errors.service ? INPUT_BAD : INPUT_OK}`}
+                    aria-invalid={Boolean(errors['service-category'])}
+                    className={`${INPUT_BASE} appearance-none pr-10 ${errors['service-category'] ? INPUT_BAD : INPUT_OK}`}
                   >
-                    <option value="">Select a service</option>
-                    {SERVICE_GROUPS.map((group) => (
-                      <optgroup key={group.label} label={group.label}>
-                        {group.options.map((option) => (
-                          <option key={option.value} value={option.value}>
-                            {option.label}
-                          </option>
-                        ))}
-                      </optgroup>
+                    <option value="">Select a service type</option>
+                    {serviceCategories.map((category) => (
+                      <option key={category.id} value={category.id}>
+                        {category.label}
+                      </option>
                     ))}
-                    <option value="other">Something else / Not sure</option>
                   </select>
                   <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-navy/40" aria-hidden="true">
                     ▾
@@ -401,6 +440,70 @@ export default function ServiceRequestForm() {
                 </div>
               </Field>
             </div>
+
+            {selectedCategory && !selectedCategory.leaf ? (
+              <div className="sm:col-span-2">
+                <Field
+                  id="request-specific-service"
+                  label="Specific service"
+                  error={errors.service}
+                >
+                  <div className="relative">
+                    <select
+                      id="request-specific-service"
+                      name="service"
+                      value={values.service}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      aria-invalid={Boolean(errors.service)}
+                      className={`${INPUT_BASE} appearance-none pr-10 ${errors.service ? INPUT_BAD : INPUT_OK}`}
+                    >
+                      <option value="">Select a specific service</option>
+                      {availableServices.map((service) => (
+                        <option key={service.href} value={service.href}>
+                          {service.label}
+                        </option>
+                      ))}
+                    </select>
+                    <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-navy/40" aria-hidden="true">
+                      ▾
+                    </span>
+                  </div>
+                </Field>
+              </div>
+            ) : null}
+
+            {selectedService && availableActions.length > 0 ? (
+              <div className="sm:col-span-2">
+                <Field
+                  id="request-service-action"
+                  label="Type of work"
+                  error={errors['service-action']}
+                >
+                  <div className="relative">
+                    <select
+                      id="request-service-action"
+                      name="service-action"
+                      value={values['service-action']}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      aria-invalid={Boolean(errors['service-action'])}
+                      className={`${INPUT_BASE} appearance-none pr-10 ${errors['service-action'] ? INPUT_BAD : INPUT_OK}`}
+                    >
+                      <option value="">Select a type of work</option>
+                      {availableActions.map((action) => (
+                        <option key={action.id} value={action.id}>
+                          {action.label}
+                        </option>
+                      ))}
+                    </select>
+                    <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-navy/40" aria-hidden="true">
+                      ▾
+                    </span>
+                  </div>
+                </Field>
+              </div>
+            ) : null}
 
             <div className="sm:col-span-2">
               <Field id="request-message" label="Message" optional>
@@ -424,17 +527,10 @@ export default function ServiceRequestForm() {
                 <Send className="h-4 w-4" aria-hidden="true" />
               </button>
 
-              {status === 'submitted' ? (
-                <p className="flex items-start gap-2 text-[0.8rem] leading-relaxed text-iso-blue">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Request captured in your browser. Connect a backend to deliver it.</span>
-                </p>
-              ) : (
-                <p className="flex items-start gap-2 text-[0.78rem] leading-relaxed text-navy/45">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>We’ll review your details and follow up with next steps.</span>
-                </p>
-              )}
+              <p className="flex items-start gap-2 text-[0.78rem] leading-relaxed text-navy/45">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Need help? Call us directly about your service request.</span>
+              </p>
             </div>
           </form>
 
@@ -450,6 +546,131 @@ export default function ServiceRequestForm() {
           </div>
         </div>
       </div>
+
+      <dialog
+        ref={confirmationRef}
+        aria-labelledby="request-confirmation-title"
+        aria-describedby="request-confirmation-description"
+        className="service-confirmation-dialog m-auto w-[calc(100%-2rem)] max-w-lg border-0 bg-transparent p-0 text-navy"
+        onClose={() => setStatus('idle')}
+        onCancel={(event) => {
+          event.preventDefault();
+          confirmationRef.current?.close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            confirmationRef.current?.close();
+          }
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        {status === 'submitted' ? (
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: 'easeOut' }}
+            className="relative overflow-hidden border border-white/70 bg-gradient-to-br from-white via-white to-iso-pale-orange p-6 shadow-[0_35px_90px_-35px_rgba(5,18,42,0.65)] sm:p-8"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full bg-iso-blue/10 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-16 -left-12 h-44 w-44 rounded-full bg-iso-orange/15 blur-3xl"
+            />
+            <button
+              type="button"
+              onClick={() => confirmationRef.current?.close()}
+              aria-label="Close confirmation"
+              className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-navy/10 bg-white/80 text-navy/55 transition hover:bg-white hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iso-orange"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+
+            <div className="relative flex flex-col items-center text-center">
+              <div className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-iso-blue/15 to-iso-orange/15 text-iso-blue ring-1 ring-white/80 shadow-[0_16px_34px_-18px_rgba(7,133,214,0.65)]">
+                <motion.svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                  className="h-9 w-9"
+                  initial={prefersReducedMotion ? false : { scale: 0.7, rotate: -10, opacity: 0 }}
+                  animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                  transition={{
+                    delay: prefersReducedMotion ? 0 : 0.08,
+                    duration: prefersReducedMotion ? 0 : 0.32,
+                    ease: 'backOut',
+                  }}
+                >
+                  <motion.circle
+                    cx="12"
+                    cy="12"
+                    r="9"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    initial={prefersReducedMotion ? false : { pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.38, ease: 'easeOut' }}
+                  />
+                  <motion.path
+                    d="m8 12 2.5 2.5 5.5-5.5"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    initial={prefersReducedMotion ? false : { pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{
+                      delay: prefersReducedMotion ? 0 : 0.24,
+                      duration: prefersReducedMotion ? 0 : 0.3,
+                      ease: 'easeOut',
+                    }}
+                  />
+                </motion.svg>
+              </div>
+
+              <p className="mt-6 font-display text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-iso-orange">
+                Service details complete
+              </p>
+              <h2
+                id="request-confirmation-title"
+                className="mx-auto mt-2 max-w-sm text-[1.8rem] font-bold leading-tight text-navy sm:text-[2rem]"
+              >
+                Thanks for filling out the form!
+              </h2>
+              <p
+                id="request-confirmation-description"
+                className="mx-auto mt-3 max-w-md text-[0.95rem] leading-relaxed text-iso-charcoal/75"
+              >
+                Your details have reached our team. We will contact you as soon as possible.
+              </p>
+
+              <div className="mx-auto mt-7 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:flex-row">
+                {siteConfig.phone ? (
+                  <a
+                    href={`tel:${siteConfig.phone.replace(/[^\d+]/g, '')}`}
+                    className="inline-flex min-h-12 w-full flex-1 items-center justify-center gap-2.5 bg-iso-orange px-5 py-3 font-display text-[0.7rem] font-bold uppercase tracking-[0.14em] text-white shadow-[0_14px_30px_-14px_rgba(244,90,10,0.9)] transition hover:-translate-y-0.5 hover:bg-iso-orange/90"
+                  >
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    Call {siteConfig.phone}
+                  </a>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => confirmationRef.current?.close()}
+                  className="inline-flex min-h-12 w-full flex-1 items-center justify-center border border-navy/15 bg-white/80 px-5 py-3 font-display text-[0.7rem] font-bold uppercase tracking-[0.14em] text-navy transition hover:bg-white"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        ) : null}
+      </dialog>
     </div>
   );
 }

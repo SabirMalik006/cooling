@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ScrollTrigger } from './animations/gsap';
 import useScrollToHash from './hooks/useScrollToHash';
+import LenisProvider, { useLenisRef } from './components/layout/LenisProvider';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import HomePage from './pages/HomePage';
@@ -15,7 +16,8 @@ import AdminPage from './pages/AdminPage';
 import LegalPage from './pages/LegalPage';
 
 function RoutesWithScroll() {
-  useScrollToHash();
+  const lenisRef = useLenisRef();
+  useScrollToHash(lenisRef);
 
   const { pathname } = useLocation();
   const isAdmin = pathname.startsWith('/admin');
@@ -63,10 +65,12 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <RoutesWithScroll />
+      <LenisProvider>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <RoutesWithScroll />
+      </LenisProvider>
     </BrowserRouter>
   );
 }

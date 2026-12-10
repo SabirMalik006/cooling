@@ -26,7 +26,7 @@ export default function ServiceCard({
   return (
     <Link
       to={to}
-      aria-label={`${label} — ${linkLabel}`}
+      aria-label={`${label}, ${linkLabel}`}
       style={{ transitionDelay: delay }}
       className={`fade-up group relative flex h-full flex-col overflow-hidden border border-navy/10 bg-white p-5 shadow-[0_18px_45px_-42px_rgba(20,44,86,0.65)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_-38px_rgba(20,44,86,0.5)] sm:p-6 ${styles.hoverBorder} ${className}`}
     >

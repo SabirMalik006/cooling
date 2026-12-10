@@ -5,7 +5,7 @@ import useReducedMotion from '../../hooks/useReducedMotion';
 import { testimonials, reviewsHeading, reviewsNote } from '../../data/testimonials';
 import SectionHeading from '../ui/SectionHeading';
 
-/* desktop thread geometry — matches the viewBox of the SVG below */
+/* desktop thread geometry, matches the viewBox of the SVG below */
 const VIEW_W = 1200;
 const VIEW_H = 520;
 const POINTS = [
@@ -122,7 +122,7 @@ export default function ReviewsThreadSection() {
             tone="light"
             eyebrow="Reviews"
             lines={headingLines}
-            lead="The thread connects each experience with the next — comfort, communication and service that continues after the visit."
+            lead="The thread connects each experience with the next, comfort, communication and service that continues after the visit."
           />
 
           <div className="fade-up mt-5 max-w-[46ch] border border-white/15 bg-white/5 p-5 text-center">
@@ -224,7 +224,7 @@ export default function ReviewsThreadSection() {
 
         <div className="fade-up mt-14 flex flex-wrap items-center gap-4 border-t border-white/12 pt-8">
           <span className="text-[0.7rem] uppercase tracking-[0.2em] text-white/45">
-            Comfort is personal — so is the service behind it
+            Comfort is personal, so is the service behind it
           </span>
           <span className="h-px flex-1 bg-white/15" aria-hidden="true" />
           <a

@@ -224,11 +224,6 @@
     ]
   },
   {
-    "name": "Southern Md Facility",
-    "state": "MD",
-    "zips": []
-  },
-  {
     "name": "Fort Howard",
     "state": "MD",
     "zips": [
@@ -305,7 +300,9 @@
   {
     "name": "Simpsonville",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21150"
+    ]
   },
   {
     "name": "Greenbelt",
@@ -366,7 +363,9 @@
   {
     "name": "Mayo",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21106"
+    ]
   },
   {
     "name": "Harwood",
@@ -524,7 +523,9 @@
   {
     "name": "Riderwood",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21139"
+    ]
   },
   {
     "name": "Nottingham",
@@ -571,7 +572,9 @@
   {
     "name": "Brooklandville",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21022"
+    ]
   },
   {
     "name": "Stevenson",
@@ -639,7 +642,9 @@
   {
     "name": "Chase",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21027"
+    ]
   },
   {
     "name": "Takoma Park",
@@ -710,11 +715,6 @@
     ]
   },
   {
-    "name": "Suburb Maryland Fac",
-    "state": "MD",
-    "zips": []
-  },
-  {
     "name": "Glenelg",
     "state": "MD",
     "zips": [
@@ -752,7 +752,9 @@
   {
     "name": "Lisbon",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21765"
+    ]
   },
   {
     "name": "Glenwood",
@@ -816,7 +818,9 @@
   {
     "name": "Long Green",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21092"
+    ]
   },
   {
     "name": "Garrett Park",
@@ -837,13 +841,6 @@
     "state": "MD",
     "zips": [
       "21087"
-    ]
-  },
-  {
-    "name": "Washington Navy Yard",
-    "state": "DC",
-    "zips": [
-      "20374"
     ]
   },
   {
@@ -1102,12 +1099,16 @@
   {
     "name": "Butler",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21023"
+    ]
   },
   {
     "name": "Benson",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21018"
+    ]
   },
   {
     "name": "Clinton",
@@ -1180,7 +1181,9 @@
   {
     "name": "Boring",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21020"
+    ]
   },
   {
     "name": "Fallston",
@@ -1251,13 +1254,6 @@
     "state": "MD",
     "zips": [
       "21111"
-    ]
-  },
-  {
-    "name": "West Mclean",
-    "state": "VA",
-    "zips": [
-      "22102"
     ]
   },
   {
@@ -1351,13 +1347,6 @@
     ]
   },
   {
-    "name": "Greenway",
-    "state": "MD",
-    "zips": [
-      "20770"
-    ]
-  },
-  {
     "name": "Damascus",
     "state": "MD",
     "zips": [
@@ -1381,7 +1370,9 @@
   {
     "name": "Price",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21656"
+    ]
   },
   {
     "name": "Newcomb",
@@ -1445,13 +1436,6 @@
     "state": "MD",
     "zips": [
       "21657"
-    ]
-  },
-  {
-    "name": "Merrifield",
-    "state": "VA",
-    "zips": [
-      "22031"
     ]
   },
   {
@@ -1561,11 +1545,6 @@
     ]
   },
   {
-    "name": "Mount Vernon",
-    "state": "VA",
-    "zips": []
-  },
-  {
     "name": "Springfield",
     "state": "VA",
     "zips": [
@@ -1626,7 +1605,9 @@
   {
     "name": "Unionville",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21792"
+    ]
   },
   {
     "name": "Street",
@@ -1664,11 +1645,6 @@
     "zips": [
       "20838"
     ]
-  },
-  {
-    "name": "Newington",
-    "state": "VA",
-    "zips": []
   },
   {
     "name": "Freeland",
@@ -1736,7 +1712,9 @@
   {
     "name": "Barstow",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "20610"
+    ]
   },
   {
     "name": "Sterling",
@@ -1876,20 +1854,6 @@
     ]
   },
   {
-    "name": "Dulles",
-    "state": "VA",
-    "zips": [
-      "20166"
-    ]
-  },
-  {
-    "name": "Bealsville",
-    "state": "MD",
-    "zips": [
-      "20611"
-    ]
-  },
-  {
     "name": "Perry Point",
     "state": "MD",
     "zips": [
@@ -1906,7 +1870,9 @@
   {
     "name": "Lineboro",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21088"
+    ]
   },
   {
     "name": "Lorton",
@@ -2006,7 +1972,9 @@
   {
     "name": "Bethlehem",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21609"
+    ]
   },
   {
     "name": "Occoquan",
@@ -2098,7 +2066,9 @@
   {
     "name": "Templeville",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21670"
+    ]
   },
   {
     "name": "Walkersville",
@@ -2138,7 +2108,9 @@
   {
     "name": "Ladiesburg",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21759"
+    ]
   },
   {
     "name": "Keymar",
@@ -2171,7 +2143,9 @@
   {
     "name": "New Midway",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21775"
+    ]
   },
   {
     "name": "Saint Leonard",
@@ -2396,7 +2370,9 @@
   {
     "name": "Loveville",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "20656"
+    ]
   },
   {
     "name": "Welcome",
@@ -2417,13 +2393,6 @@
     "state": "MD",
     "zips": [
       "21755"
-    ]
-  },
-  {
-    "name": "Dhs",
-    "state": "MD",
-    "zips": [
-      "20747"
     ]
   },
   {
@@ -2492,7 +2461,9 @@
   {
     "name": "Mount Victoria",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "20661"
+    ]
   },
   {
     "name": "Dowell",
@@ -2569,13 +2540,6 @@
     "state": "MD",
     "zips": [
       "20662"
-    ]
-  },
-  {
-    "name": "Woodside",
-    "state": "MD",
-    "zips": [
-      "20852"
     ]
   },
   {
@@ -2679,12 +2643,16 @@
   {
     "name": "Compton",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "20627"
+    ]
   },
   {
     "name": "Brownsville",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "21715"
+    ]
   },
   {
     "name": "Patuxent River",
@@ -2731,7 +2699,9 @@
   {
     "name": "Rock Point",
     "state": "MD",
-    "zips": []
+    "zips": [
+      "20682"
+    ]
   },
   {
     "name": "Abell",

@@ -1,5 +1,5 @@
 /**
- * HVAC service catalogue — the single source of truth for the services pages.
+ * HVAC service catalogue, the single source of truth for the services pages.
  *
  * Structure (three levels):
  *   serviceCategories[]  → broad service (e.g. Cooling Services)
@@ -18,7 +18,7 @@
  * `icon` refers to a Lucide icon name registered in components/ui/iconRegistry.js.
  * `image` maps to a photo in components/pages that render category artwork.
  *
- * Leaf categories (HVAC Maintenance, Air Duct Cleaning) have no children — their
+ * Leaf categories (HVAC Maintenance, Air Duct Cleaning) have no children, their
  * category route renders the single service detail directly.
  */
 
@@ -169,7 +169,7 @@ const COOLING_SERVICES = category({
   tone: 'cooling',
   image: 'cooling',
   summary:
-    'Air conditioning, air handlers and zoning — installed, replaced, repaired and tuned for dependable summer comfort.',
+    'Air conditioning, air handlers and zoning, installed, replaced, repaired and tuned for dependable summer comfort.',
   description:
     'Cooling work is about more than a cold coil. We look at the load on the space, the condition of the equipment and the way air moves through the building. Whether it is a new install or a system that has stopped keeping up, the goal is the same: predictable comfort without constant service calls.',
   children: [
@@ -201,7 +201,7 @@ const COOLING_SERVICES = category({
       shortLabel: 'Air Handler',
       icon: 'Fan',
       summary:
-        'Indoor air handler installation, replacement and repair — the blower and coil side of the cooling system.',
+        'Indoor air handler installation, replacement and repair, the blower and coil side of the cooling system.',
       description:
         'The air handler is where the cooling cycle meets the ductwork. A clean coil, a correctly set blower and a clear drain line are what turn a running condenser into comfortable air at the registers. We service the whole indoor side, not just the box outside.',
       actions: makeActions(['installation', 'replacement', 'repair']),
@@ -240,9 +240,9 @@ const HEATING_SERVICES = category({
   tone: 'heating',
   image: 'heating',
   summary:
-    'Boilers, furnaces, heat pumps and heating zones — kept safe, efficient and ready for the cold.',
+    'Boilers, furnaces, heat pumps and heating zones, kept safe, efficient and ready for the cold.',
   description:
-    'Heating is a safety system as much as a comfort system. We inspect the full path — fuel, ignition, venting, distribution and controls — before recommending a repair or replacement. The aim is warmth that arrives predictably and equipment that is safe to live with.',
+    'Heating is a safety system as much as a comfort system. We inspect the full path, fuel, ignition, venting, distribution and controls, before recommending a repair or replacement. The aim is warmth that arrives predictably and equipment that is safe to live with.',
   children: [
     subService({
       id: 'zoning-system-heating',
@@ -269,7 +269,7 @@ const HEATING_SERVICES = category({
       summary:
         'Boiler installation, replacement and repair for hydronic heating systems.',
       description:
-        'Boilers deliver heat through water, so pressure, temperature and circulation matter as much as the burner. We work through the whole loop — boiler, controls, pumps, piping and radiators — to find why a zone is cold or why the system is cycling.',
+        'Boilers deliver heat through water, so pressure, temperature and circulation matter as much as the burner. We work through the whole loop, boiler, controls, pumps, piping and radiators, to find why a zone is cold or why the system is cycling.',
       actions: makeActions(['installation', 'replacement', 'repair']),
       signs: [
         'Radiators or baseboards stay cold while the boiler is running',
@@ -335,7 +335,7 @@ const INDOOR_AIR_QUALITY = category({
       summary:
         'Air purification installation, replacement and repair for cleaner air through the HVAC system.',
       description:
-        'Air purification adds filtration or treatment to the air already moving through the system. The right option depends on the equipment, the ductwork and what you are trying to remove — dust, pollen, smoke or odours.',
+        'Air purification adds filtration or treatment to the air already moving through the system. The right option depends on the equipment, the ductwork and what you are trying to remove, dust, pollen, smoke or odours.',
       actions: makeActions(['installation', 'replacement', 'repair']),
       signs: [
         'Dust builds up quickly on surfaces and around registers',
@@ -491,7 +491,7 @@ const COMMERCIAL_HVAC = category({
   tone: 'systems',
   image: 'systems',
   summary:
-    'Heating and cooling for commercial spaces — installation, replacement and repair planned around the building’s schedule.',
+    'Heating and cooling for commercial spaces, installation, replacement and repair planned around the building’s schedule.',
   description:
     'Commercial comfort has different constraints: occupancy hours, tenant expectations, rooftop access and the cost of downtime. We plan commercial work around the way the building operates, not the other way around, and keep the scope clear from assessment through commissioning.',
   children: [
@@ -580,7 +580,7 @@ export const TONE_LABELS = {
   systems: 'Systems',
 };
 
-/** Top-level categories — keeps the home wheel, footer and request form working. */
+/** Top-level categories, keeps the home wheel, footer and request form working. */
 export const activeServices = serviceCategories;
 
 /** Leaf categories + every sub-service, flattened. */

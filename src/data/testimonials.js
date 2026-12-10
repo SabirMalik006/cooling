@@ -47,6 +47,6 @@ export const testimonials = [
 export const reviewsHeading = 'Comfort Is Personal. So Is Great Service.';
 
 export const reviewsNote =
-  'Placeholder layout — verified customer reviews will replace this copy before launch.';
+  'Placeholder layout, verified customer reviews will replace this copy before launch.';
 
 export default testimonials;

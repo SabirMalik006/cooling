@@ -1,4 +1,4 @@
-﻿import { useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, MapPin, Phone, Search, X } from 'lucide-react';
 
 import useReveals from '../animations/useReveals';
@@ -10,16 +10,11 @@ import { townStates } from '../data/townDirectory';
 import Button from '../components/ui/Button';
 import { RegionTownsMarquee } from '../components/sections/ServiceAreasMarquee';
 
-const COVERAGE_MAP_EMBED = 'https://www.google.com/maps?ll=39.114264,-76.629017&z=9&t=m&output=embed';
 const COVERAGE_REGION_TEXT = coverageRegions
   .map((region) => region.label)
   .join(', ')
   .replace(/, ([^,]+)$/, ' & $1');
-const COVERAGE_MAP_MARKERS = [
-  { label: 'Maryland', left: '66%', top: '30%' },
-  { label: 'Washington, DC', left: '28%', top: '49%' },
-  { label: 'Virginia', left: '42%', top: '68%' },
-];
+const CoverageMap = lazy(() => import('../components/sections/CoverageMap'));
 
 export default function ServiceAreasPage() {
   const rootRef = useRef(null);
@@ -99,7 +94,7 @@ export default function ServiceAreasPage() {
 
               <p className="fade-up mt-6 max-w-[54ch] text-[1rem] leading-[1.75] text-white/85 sm:text-[1.04rem]">
                 We take heating and cooling requests across{' '}
-                {COVERAGE_REGION_TEXT} â€” planned from{' '}
+                {COVERAGE_REGION_TEXT}. Our service area is planned from{' '}
                 {hq.city}, {hq.stateAbbr}. Search the town list below, or send your ZIP and
                 we&apos;ll confirm before anything is scheduled.
               </p>
@@ -141,50 +136,34 @@ export default function ServiceAreasPage() {
                   </span>
                 </div>
 
-                <div className="relative mt-4 min-h-[18rem] overflow-hidden rounded-xl border border-white/15 bg-iso-ice shadow-[0_18px_42px_-24px_rgba(0,0,0,0.65)]">
-                  <iframe
-                    title={`Google Map of the ${siteConfig.name} service coverage region around ${siteConfig.address.city}, ${siteConfig.address.stateAbbr}`}
-                    src={COVERAGE_MAP_EMBED}
-                    loading="lazy"
-                    allowFullScreen
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="absolute inset-0 h-full w-full border-0"
-                  />
-
-                  <div className="pointer-events-none absolute inset-0">
-                    {COVERAGE_MAP_MARKERS.map((marker) => (
-                      <div
-                        key={marker.label}
-                        style={{ left: marker.left, top: marker.top }}
-                        className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1"
-                      >
-                        <span className="h-3 w-3 rounded-full border-2 border-white bg-iso-orange shadow-[0_0_0_4px_rgba(244,90,10,0.3)]" />
-                        <span className="whitespace-nowrap rounded-full border border-white/20 bg-navy-deep/90 px-2 py-1 font-display text-[0.52rem] font-semibold uppercase tracking-[0.08em] text-white shadow-lg backdrop-blur-sm">
-                          {marker.label}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+                <div
+                  role="region"
+                  aria-label="Interactive service coverage map for Maryland, Washington DC, and Virginia"
+                  className="relative mt-4 min-h-[18rem] overflow-hidden rounded-xl border border-white/15 bg-iso-ice shadow-[0_18px_42px_-24px_rgba(0,0,0,0.65)]"
+                >
+                  <Suspense fallback={<div className="absolute inset-0 bg-iso-ice" />}>
+                    <CoverageMap />
+                  </Suspense>
 
                   <div className="pointer-events-none absolute bottom-3 left-3 max-w-[15rem] rounded-lg border border-white/20 bg-navy-deep/90 px-3.5 py-2.5 shadow-[0_18px_40px_-28px_rgba(20,44,86,0.9)] backdrop-blur-sm">
                     <p className="font-display text-[0.54rem] font-semibold uppercase tracking-[0.18em] text-iso-orange">
                       Coverage
                     </p>
                     <p className="mt-1 text-[0.74rem] leading-snug text-white">
-                      {coverageRegions.map((region) => region.label).join(' Â· ')}
+                      {COVERAGE_REGION_TEXT}
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
                   <p className="text-[0.8rem] leading-relaxed text-white/65">
-                    Enter your ZIP â€” we confirm the area before anything is scheduled.
+                    Enter your ZIP. We confirm the area before anything is scheduled.
                   </p>
                   <a
                     href="#town-finder"
                     className="font-display text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-iso-orange transition hover:text-white"
                   >
-                    Find your town â†’
+                    Find your town
                   </a>
                 </div>
               </div>
@@ -215,8 +194,7 @@ export default function ServiceAreasPage() {
         <div className="shell relative">
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
             <div className="fade-up inline-flex items-center gap-2 rounded-full border border-navy/12 bg-white px-4 py-1.5 font-display text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-iso-orange shadow-[0_14px_34px_-28px_rgba(20,44,86,0.7)]">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-iso-orange" />
-              Town finder
+              Search your town
             </div>
 
             <h2
@@ -274,21 +252,14 @@ export default function ServiceAreasPage() {
               ))}
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-iso-orange/30 bg-iso-orange/10 px-4 py-1.5 font-display text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-iso-orange">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-iso-orange motion-safe:animate-pulse" />
-                {query.trim() ? (
-                  <>
-                    <span className="font-bold">{towns.length}</span> matches
-                  </>
-                ) : (
-                  'All towns'
-                )}
-              </span>
-              <span className="hidden rounded-full border border-navy/12 bg-white px-4 py-1.5 font-display text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-iso-charcoal/60 sm:inline-flex">
-                Maryland Â· DC Â· Virginia
-              </span>
-            </div>
+            {query.trim() && (
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5">
+                <span className="inline-flex items-center gap-2 rounded-full border border-iso-orange/30 bg-iso-orange/10 px-4 py-1.5 font-display text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-iso-orange">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-iso-orange motion-safe:animate-pulse" />
+                  <span className="font-bold">{towns.length}</span> matches
+                </span>
+              </div>
+            )}
           </div>
 
           <div className="fade-up mx-auto mt-7 max-w-6xl">
@@ -299,11 +270,11 @@ export default function ServiceAreasPage() {
                   Towns we take requests for
                 </span>
                 <span className="rounded-full border border-navy/10 bg-white px-3 py-1 font-display text-[0.54rem] font-semibold uppercase tracking-[0.16em] text-iso-charcoal/50">
-                  Aâ€“Z
+                  A-Z
                 </span>
               </div>
 
-              <div className="no-scrollbar relative max-h-[26rem] overflow-y-auto px-4 py-4 sm:px-5 sm:py-5">
+              <div className="no-scrollbar relative max-h-[30rem] overflow-y-auto px-4 py-4 sm:px-5 sm:py-5">
                 {query.trim() && towns.length > 0 && (
                   <div
                     role="status"
@@ -317,7 +288,7 @@ export default function ServiceAreasPage() {
                       />
                       <div>
                         <p className="font-display text-[0.98rem] font-bold text-navy">
-                          Good news â€” we take service requests for{' '}
+                          Good news: we take service requests for{' '}
                           {towns.length === 1
                             ? `${towns[0].name}, ${towns[0].state}`
                             : 'the areas shown below'}.
@@ -350,16 +321,24 @@ export default function ServiceAreasPage() {
                 )}
 
                 {towns.length > 0 ? (
-                  <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                  <ul className="grid auto-rows-auto grid-cols-2 gap-2 sm:auto-rows-fr sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                     {towns.map((town) => (
-                      <li key={town.name}>
-                        <span className="flex items-start gap-2 rounded-xl border border-navy/8 bg-iso-soft-white px-3.5 py-2.5 text-[0.82rem] leading-snug text-iso-charcoal/85 transition duration-200 hover:-translate-y-0.5 hover:border-iso-orange/50 hover:bg-white hover:text-navy hover:shadow-[0_14px_28px_-22px_rgba(244,90,10,0.55)]">
+                      <li key={town.name} className="h-full min-w-0">
+                        <span className="flex h-full w-full flex-col items-center justify-center gap-1 rounded-xl border border-navy/8 bg-iso-soft-white px-3.5 py-2.5 text-center text-[0.72rem] leading-snug text-iso-charcoal/85 transition duration-200 hover:-translate-y-0.5 hover:border-iso-orange/50 hover:bg-white hover:text-navy hover:shadow-[0_14px_28px_-22px_rgba(244,90,10,0.55)] sm:text-[0.82rem] lg:py-1.5">
                           <MapPin
                             className="h-3.5 w-3.5 shrink-0 text-iso-orange/70 transition group-hover:text-iso-orange"
                             strokeWidth={1.9}
                             aria-hidden="true"
                           />
-                          <span className="min-w-0">{town.name}<span className="ml-1.5 text-[0.68rem] text-iso-charcoal/55">{town.state}</span>{town.zips.length > 0 && <span className="mt-0.5 block break-words text-[0.68rem] text-iso-charcoal/55">ZIP {town.zips.join(', ')}</span>}</span>
+                          <span className="min-w-0 break-words text-center">
+                            {town.name}{' '}
+                            <span className="ml-1.5 text-[0.6rem] text-iso-charcoal/55 sm:text-[0.68rem]">{town.state}</span>
+                            {town.zips.length > 0 && (
+                              <span className="mt-0.5 block text-[0.6rem] text-iso-charcoal/55 sm:text-[0.68rem]">
+                                ZIP {town.zips[0]}
+                              </span>
+                            )}
+                          </span>
                         </span>
                       </li>
                     ))}
@@ -374,7 +353,7 @@ export default function ServiceAreasPage() {
                     </span>
                     <div>
                       <p className="font-display text-[1.05rem] font-bold text-navy">
-                        No town matches â€œ{query.trim()}â€
+                        No town matches "{query.trim()}"
                       </p>
                       <p className="mx-auto mt-1.5 max-w-[46ch] text-[0.88rem] leading-relaxed text-iso-charcoal/70">
                         Before scheduling, call us to confirm whether we serve your area. We&apos;ll
@@ -394,14 +373,10 @@ export default function ServiceAreasPage() {
                 )}
               </div>
 
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-white via-white/80 to-transparent"
-              />
             </div>
 
             <p className="mx-auto mt-4 max-w-[62ch] text-center text-[0.76rem] leading-relaxed text-iso-charcoal/55">
-              Towns are listed for confirmation â€” every request is checked against our{' '}
+              Towns are listed for confirmation. Every request is checked against our{' '}
               {hq.city}, {hq.stateAbbr} base before a visit is scheduled.
             </p>
           </div>

@@ -1,8 +1,10 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { ArrowDown, CalendarCheck, ClipboardList, ShieldCheck } from 'lucide-react';
 
 import useReveals from '../animations/useReveals';
 import useReducedMotion from '../hooks/useReducedMotion';
+import { useLenisRef } from '../components/layout/LenisProvider';
 import ServiceRequestForm from '../components/layout/ServiceRequestForm';
 import ServiceAreasMarquee from '../components/sections/ServiceAreasMarquee';
 import LocationSection from '../components/sections/LocationSection';
@@ -28,11 +30,32 @@ const HIGHLIGHTS = [
 export default function ContactUsPage() {
   const rootRef = useRef(null);
   const reduced = useReducedMotion();
+  const lenisRef = useLenisRef();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash !== '#request-service' || !location.search.includes('service=')) return undefined;
+
+    const timer = window.setTimeout(() => {
+      const section = document.getElementById('request-service');
+      if (section && lenisRef?.current) {
+        lenisRef.current.scrollTo(section, { immediate: reduced });
+      } else {
+        section?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      }
+    }, 450);
+
+    return () => window.clearTimeout(timer);
+  }, [location.hash, location.search, reduced, lenisRef]);
 
   const scrollToForm = () => {
     const section = document.getElementById('request-service');
     if (!section) return;
-    section.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    if (lenisRef?.current) {
+      lenisRef.current.scrollTo(section, { immediate: reduced });
+    } else {
+      section.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    }
     const firstField = section.querySelector('input, select, textarea');
     if (firstField) {
       window.setTimeout(() => firstField.focus({ preventScroll: true }), reduced ? 0 : 700);
@@ -101,7 +124,7 @@ export default function ContactUsPage() {
 
               <p className="fade-up mt-6 max-w-[52ch] text-[1rem] leading-[1.75] text-white/85 drop-shadow-[0_2px_10px_rgba(8,23,47,0.45)] sm:text-[1.06rem]">
                 Tell us what your space needs and choose the service that fits. We review every
-                request and come back with clear next steps — no autoresponders, no guesswork. To
+                request and come back with clear next steps, no autoresponders, no guesswork. To
                 get our services in your town, fill out the form below and we&apos;ll take it from
                 there.
               </p>

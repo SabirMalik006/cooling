@@ -54,7 +54,7 @@ export const townDirectory = serviceAreasSorted.map((name) => {
 export const townStates = [
   { label: 'All states', value: 'all' },
   { label: 'Maryland', value: 'MD' },
-  { label: 'Washington, DC', value: 'DC' },
+  { label: 'Washington DC', value: 'DC' },
   { label: 'Virginia', value: 'VA' },
 ];
 

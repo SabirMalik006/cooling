@@ -19,13 +19,12 @@ import Button from '../ui/Button';
 import ServiceRequestForm from '../layout/ServiceRequestForm';
 import ActionTabs from './ActionTabs';
 import { toneOf } from './tone';
-import { serviceAlt, serviceImage } from './media';
 
 const WHY_ISO = [
   {
     icon: ClipboardList,
     title: 'Diagnose first',
-    body: 'We find the cause before recommending parts, repairs or replacement — no guesswork.',
+    body: 'We find the cause before recommending parts, repairs or replacement, no guesswork.',
   },
   {
     icon: Wrench,
@@ -175,88 +174,72 @@ export default function ServiceDetailView({ parent, service }) {
             </div>
 
             <div className="fade-up lg:col-span-5">
-              <div className="relative overflow-hidden border border-navy/10 bg-white shadow-[0_34px_80px_-55px_rgba(20,44,86,0.7)]">
+              <div className="relative flex h-full min-h-[22rem] flex-col justify-between overflow-hidden border border-white/15 bg-navy-deep p-5 text-white shadow-[0_34px_80px_-48px_rgba(8,23,47,0.85)] sm:p-7">
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 top-0 z-10 h-[3px] bg-gradient-to-r ${styles.accent}`}
+                  className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${styles.accent}`}
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-iso-blue/20 blur-3xl"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-iso-orange/15 blur-3xl"
                 />
 
-                <figure className="relative">
-                  <img
-                    src={serviceImage(parent.image)}
-                    alt={serviceAlt(parent.image)}
-                    width={1000}
-                    height={625}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-44 w-full object-cover sm:h-52"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/25 to-transparent"
-                  />
-                  <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
-                    <span className="inline-flex items-center gap-2 border border-white/15 bg-navy-deep/70 px-2.5 py-1.5 font-display text-[0.54rem] font-semibold uppercase tracking-[0.16em] text-white/80 backdrop-blur-sm">
-                      <Icon className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-                      {parent.shortLabel}
+                <div className="relative">
+                  <div className="flex items-center gap-3">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center border border-white/15 bg-white/[0.07] text-iso-orange">
+                      <Phone className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
                     </span>
-                    <span className="rounded-full border border-white/15 bg-navy-deep/60 px-2.5 py-1 font-display text-[0.54rem] font-semibold uppercase tracking-[0.14em] text-white/70 backdrop-blur-sm">
-                      {TONE_LABELS[parent.tone]}
-                    </span>
-                  </figcaption>
-                </figure>
+                    <p className="font-display text-[0.58rem] font-semibold uppercase tracking-[0.2em] text-iso-blue">
+                      Talk to a technician
+                    </p>
+                  </div>
+                  <h2 className="mt-4 max-w-[19ch] text-[1.5rem] font-bold leading-[1.15] tracking-tight text-white sm:text-[1.7rem]">
+                    A real reply, not an autoresponder.
+                  </h2>
 
-                <div className="p-5 sm:p-6">
-                  <p className="font-display text-[0.56rem] font-semibold uppercase tracking-[0.2em] text-navy/45">
-                    At a glance
-                  </p>
-
-                  <dl className="mt-3 divide-y divide-navy/10">
-                    <div className="flex items-center justify-between gap-4 py-2.5">
-                      <dt className="text-[0.8rem] text-iso-charcoal/60">Service type</dt>
-                      <dd className="font-display text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-navy">
-                        {TONE_LABELS[parent.tone]}
-                      </dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-4 py-2.5">
-                      <dt className="text-[0.8rem] text-iso-charcoal/60">Options</dt>
-                      <dd className="font-display text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-navy">
-                        {actions.length ? `${actions.length} available` : 'Direct service'}
-                      </dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-4 py-2.5">
-                      <dt className="text-[0.8rem] text-iso-charcoal/60">Category</dt>
-                      <dd className="text-right font-display text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-navy">
-                        {parent.shortLabel}
-                      </dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-4 py-2.5">
-                      <dt className="text-[0.8rem] text-iso-charcoal/60">Coverage</dt>
-                      <dd className="font-display text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-navy">
-                        MD · DC · VA
-                      </dd>
-                    </div>
-                  </dl>
-
-                  {phoneHref && siteConfig.phone && (
+                  {phoneHref && siteConfig.phone ? (
                     <a
                       href={phoneHref}
-                      className="group mt-4 flex items-center gap-3 border border-navy/10 bg-iso-soft-white px-4 py-3 transition hover:border-navy/25 hover:bg-white"
+                      className="mt-4 flex items-center gap-3 border border-white/15 bg-white/[0.06] px-4 py-3 transition hover:border-white/35 hover:bg-white/10"
                     >
                       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-iso-orange text-white">
                         <Phone className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
                       </span>
                       <span className="min-w-0">
-                        <span className="block font-display text-[0.5rem] font-semibold uppercase tracking-[0.2em] text-iso-charcoal/50">
-                          Talk to a technician
+                        <span className="block font-display text-[0.5rem] font-semibold uppercase tracking-[0.18em] text-white/50">
+                          Call now
                         </span>
-                        <span className="mt-0.5 block font-display text-[0.95rem] font-bold text-navy">
+                        <span className="mt-0.5 block font-display text-[1rem] font-bold text-white">
                           {siteConfig.phone}
                         </span>
                       </span>
                     </a>
-                  )}
+                  ) : null}
                 </div>
+
+                <ul className="relative mt-5 space-y-2.5 border-t border-white/10 pt-5">
+                  {[
+                    'We confirm scope and timing before scheduling',
+                    'Your ZIP is checked against the coverage area',
+                    'Clear next steps after the visit',
+                  ].map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-[0.8rem] leading-relaxed text-white/70"
+                    >
+                      <Check
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-iso-orange"
+                        strokeWidth={2.2}
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
@@ -373,97 +356,101 @@ export default function ServiceDetailView({ parent, service }) {
                 </div>
               )}
 
-              <div className="fade-up mt-10">
-                <div className="flex items-center gap-3">
-                  <span aria-hidden="true" className="h-px w-8 bg-iso-orange" />
-                  <p className="font-display text-[0.58rem] font-semibold uppercase tracking-[0.2em] text-navy/55">
-                    Why ISO Mechanical
-                  </p>
-                </div>
-                <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                  {WHY_ISO.map((item) => {
-                    const WhyIcon = item.icon;
-                    return (
-                      <div
-                        key={item.title}
-                        className="border border-navy/10 bg-white p-4 transition duration-300 hover:-translate-y-0.5 hover:border-navy/25 hover:shadow-[0_18px_40px_-30px_rgba(20,44,86,0.45)]"
-                      >
-                        <span className="grid h-9 w-9 place-items-center rounded-full border border-iso-orange/25 bg-iso-orange/10 text-iso-orange">
-                          <WhyIcon className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
-                        </span>
-                        <h3 className="mt-3 font-display text-[0.98rem] font-bold leading-snug text-navy">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1.5 text-[0.82rem] leading-[1.65] text-iso-charcoal/65">
-                          {item.body}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
             </div>
 
             <aside className="lg:col-span-4">
               <div className="sticky top-28 space-y-5">
-                <div className="relative overflow-hidden border border-navy/10 bg-navy-deep p-5 text-white shadow-[0_30px_70px_-48px_rgba(8,23,47,0.9)] sm:p-6">
+                <div className="relative overflow-hidden border border-navy/10 bg-white p-5 shadow-[0_24px_60px_-48px_rgba(20,44,86,0.65)] sm:p-6">
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-iso-orange to-iso-blue"
+                    className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${styles.accent}`}
                   />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-iso-blue/20 blur-2xl"
-                  />
+                  <p className="font-display text-[0.56rem] font-semibold uppercase tracking-[0.2em] text-navy/45">
+                    {actions.length ? 'Available options' : 'Service focus'}
+                  </p>
+                  <h3 className="mt-2 text-[1.15rem] font-bold leading-snug text-navy">
+                    {actions.length ? `Options for ${service.label}` : `Visit focus`}
+                  </h3>
 
-                  <div className="relative">
-                    <p className="font-display text-[0.56rem] font-semibold uppercase tracking-[0.2em] text-iso-blue">
-                      Talk to a technician
-                    </p>
-                    <p className="mt-1.5 text-[1.05rem] font-bold leading-snug text-white">
-                      A real reply, not an autoresponder.
-                    </p>
-
-                    {phoneHref && siteConfig.phone && (
-                      <a
-                        href={phoneHref}
-                        className="mt-4 flex items-center gap-3 border border-white/15 bg-white/[0.06] px-4 py-3 transition hover:border-white/35 hover:bg-white/10"
-                      >
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-iso-orange text-white">
-                          <Phone className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block font-display text-[0.5rem] font-semibold uppercase tracking-[0.18em] text-white/50">
-                            Call now
+                  {actions.length > 0 ? (
+                    <ul className="mt-4 space-y-2">
+                      {actions.map((action, index) => (
+                        <li
+                          key={action.id}
+                          className="flex items-center gap-3 border border-navy/10 bg-iso-soft-white px-3 py-2.5"
+                        >
+                          <span
+                            className={`grid h-8 w-8 shrink-0 place-items-center ${styles.softBg} font-display text-[0.56rem] font-bold ${styles.text}`}
+                          >
+                            {String(index + 1).padStart(2, '0')}
                           </span>
-                          <span className="mt-0.5 block font-display text-[1rem] font-bold text-white">
-                            {siteConfig.phone}
+                          <span className="font-display text-[0.78rem] font-semibold text-navy">
+                            {action.label}
                           </span>
-                        </span>
-                      </a>
-                    )}
-
-                    <ul className="mt-4 space-y-2.5 border-t border-white/10 pt-4">
-                      {[
-                        'We confirm scope and timing before scheduling',
-                        'Your ZIP is checked against the coverage area',
-                        'Clear next steps after the visit',
-                      ].map((item) => (
-                        <li key={item} className="flex items-start gap-2.5 text-[0.8rem] leading-relaxed text-white/65">
-                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-iso-orange" strokeWidth={2.2} aria-hidden="true" />
-                          <span>{item}</span>
                         </li>
                       ))}
                     </ul>
+                  ) : (
+                    <>
+                      <p className="mt-2 text-[0.8rem] leading-relaxed text-iso-charcoal/60">
+                        A quick look at what this service covers.
+                      </p>
+                      <ul className="mt-4 space-y-2">
+                        {includes.slice(0, 3).map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2.5 text-[0.78rem] leading-relaxed text-iso-charcoal/70"
+                          >
+                            <Check
+                              className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${styles.text}`}
+                              strokeWidth={2.2}
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      {includes.length > 3 ? (
+                        <p className="mt-2 text-[0.68rem] font-semibold text-navy/45">
+                          + {includes.length - 3} more included items
+                        </p>
+                      ) : null}
+                    </>
+                  )}
 
-                    <Button
-                      href="#request-service"
-                      variant="primary"
-                      className="mt-5 w-full justify-center px-5 py-3 text-[0.68rem] tracking-[0.15em]"
-                    >
-                      Request a visit
-                    </Button>
-                  </div>
+                  <Button
+                    href="#request-service"
+                    variant="primary"
+                    className="mt-5 w-full justify-center px-5 py-3 text-[0.68rem] tracking-[0.15em]"
+                  >
+                    Request this service
+                  </Button>
+                </div>
+
+                <div className="border border-navy/10 bg-iso-soft-white p-5 shadow-[0_20px_50px_-45px_rgba(20,44,86,0.45)] sm:p-6">
+                  <p className="font-display text-[0.56rem] font-semibold uppercase tracking-[0.2em] text-navy/45">
+                    Why ISO Mechanical
+                  </p>
+                  <ul className="mt-4 space-y-4">
+                    {WHY_ISO.map((item) => {
+                      const WhyIcon = item.icon;
+                      return (
+                        <li key={item.title} className="flex items-start gap-3">
+                          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-iso-orange/25 bg-iso-orange/10 text-iso-orange">
+                            <WhyIcon className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block font-display text-[0.82rem] font-bold leading-snug text-navy">
+                              {item.title}
+                            </span>
+                            <span className="mt-1 block text-[0.74rem] leading-[1.6] text-iso-charcoal/65">
+                              {item.body}
+                            </span>
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
 
                 {siblings.length > 0 && (

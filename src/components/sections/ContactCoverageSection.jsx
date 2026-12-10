@@ -27,7 +27,7 @@ export default function ContactCoverageSection({ requestHref = '#request-service
               id="contact-coverage-heading"
               eyebrow="Proudly serving our community"
               lines={['Proudly Serving', 'These Local Areas']}
-              lead={`${coverageRegions.length} regions, all handled from our ${siteConfig.address.city} base — coverage is confirmed with your ZIP before anything is booked.`}
+              lead={`${coverageRegions.length} regions, all handled from our ${siteConfig.address.city} base, coverage is confirmed with your ZIP before anything is booked.`}
               className="max-w-[32rem]"
             />
 

@@ -1,11 +1,12 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Facebook, Instagram, Linkedin } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import { activeServices } from '../../data/services';
 import { communities, hq } from '../../data/serviceAreas';
 import useReveals from '../../animations/useReveals';
 import useReducedMotion from '../../hooks/useReducedMotion';
+import { useLenisRef } from './LenisProvider';
 import logo from '../../assets/iso-mechanical-logo.jpg';
 
 const year = new Date().getFullYear();
@@ -41,8 +42,29 @@ function ColumnHeading({ children }) {
 export default function Footer() {
   const rootRef = useRef(null);
   const reduced = useReducedMotion();
+  const lenisRef = useLenisRef();
+  const { pathname } = useLocation();
 
   useReveals(rootRef, { reduced, start: 'top 92%' });
+
+  const isCurrentPage = (href) =>
+    href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+  const scrollToTopWhenCurrent = (event, href) => {
+    if (pathname === href) {
+      event.preventDefault();
+      if (lenisRef?.current) {
+        lenisRef.current.scrollTo(0, { immediate: reduced });
+      } else {
+        window.scrollTo({ top: 0, left: 0, behavior: reduced ? 'auto' : 'smooth' });
+      }
+    }
+  };
+  const footerLinkClass = (href) =>
+    `link-underline block rounded-md px-2.5 py-1.5 text-[0.9rem] transition hover:text-white ${
+      isCurrentPage(href)
+        ? 'bg-iso-orange font-bold text-white shadow-[0_8px_24px_-12px_rgba(244,90,10,0.9)] ring-1 ring-inset ring-iso-orange'
+        : 'text-white/65'
+    }`;
 
   return (
     <footer
@@ -78,7 +100,7 @@ export default function Footer() {
               <span className="grid h-24 w-24 shrink-0 place-items-center overflow-hidden bg-white ring-1 ring-white/20">
                 <img
                   src={logo}
-                  alt="ISO Mechanical — Heating & Cooling Services"
+                  alt="ISO Mechanical, Heating & Cooling Services"
                   className="h-full w-full object-contain"
                   width={96}
                   height={96}
@@ -141,7 +163,9 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     to={item.href}
-                    className="link-underline text-[0.9rem] text-white/65 transition hover:text-white"
+                    onClick={(event) => scrollToTopWhenCurrent(event, item.href)}
+                    aria-current={isCurrentPage(item.href) ? 'page' : undefined}
+                    className={footerLinkClass(item.href)}
                   >
                     {item.label}
                   </Link>
@@ -151,7 +175,9 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     to={item.href}
-                    className="link-underline text-[0.9rem] text-white/65 transition hover:text-white"
+                    onClick={(event) => scrollToTopWhenCurrent(event, item.href)}
+                    aria-current={isCurrentPage(item.href) ? 'page' : undefined}
+                    className={footerLinkClass(item.href)}
                   >
                     {item.label}
                   </Link>
@@ -167,7 +193,9 @@ export default function Footer() {
                 <li key={service.id}>
                   <Link
                     to={service.href}
-                    className="link-underline text-[0.9rem] text-white/65 transition hover:text-white"
+                    onClick={(event) => scrollToTopWhenCurrent(event, service.href)}
+                    aria-current={isCurrentPage(service.href) ? 'page' : undefined}
+                    className={footerLinkClass(service.href)}
                   >
                     {service.label}
                   </Link>
@@ -176,9 +204,15 @@ export default function Footer() {
             </ul>
             <Link
               to="/services"
-              className="mt-4 inline-block font-display text-[0.62rem] font-bold uppercase tracking-[0.16em] text-iso-orange"
+              onClick={(event) => scrollToTopWhenCurrent(event, '/services')}
+              aria-current={pathname === '/services' ? 'page' : undefined}
+              className={`mt-4 inline-block rounded-md px-2.5 py-1.5 font-display text-[0.62rem] font-bold uppercase tracking-[0.16em] transition ${
+                pathname === '/services'
+                  ? 'bg-iso-orange text-white shadow-[0_8px_24px_-12px_rgba(244,90,10,0.9)] ring-1 ring-inset ring-iso-orange'
+                  : 'text-iso-orange hover:text-white'
+              }`}
             >
-              All service categories
+              See All Services
             </Link>
           </nav>
 
@@ -197,6 +231,7 @@ export default function Footer() {
                   <li key={community.name}>
                     <Link
                       to="/service-areas"
+                      onClick={(event) => scrollToTopWhenCurrent(event, '/service-areas')}
                       className="link-underline text-[0.9rem] text-white/65 transition hover:text-white"
                     >
                       {community.name}
@@ -206,7 +241,13 @@ export default function Footer() {
             </ul>
             <Link
               to="/service-areas"
-              className="mt-4 inline-block font-display text-[0.62rem] font-bold uppercase tracking-[0.16em] text-iso-blue"
+              onClick={(event) => scrollToTopWhenCurrent(event, '/service-areas')}
+              aria-current={pathname === '/service-areas' ? 'page' : undefined}
+              className={`mt-4 inline-block rounded-md px-2.5 py-1.5 font-display text-[0.62rem] font-bold uppercase tracking-[0.16em] transition ${
+                pathname === '/service-areas'
+                  ? 'bg-iso-orange text-white shadow-[0_8px_24px_-12px_rgba(244,90,10,0.9)] ring-1 ring-inset ring-iso-orange'
+                  : 'text-iso-blue hover:text-white'
+              }`}
             >
               Coverage details
             </Link>

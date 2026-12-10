@@ -87,7 +87,7 @@ export default function ServicesMegaMenu({
     if (!wrapperRef.current?.contains(event.relatedTarget)) setOpen(false);
   };
 
-  const triggerClasses = `link-underline inline-flex items-center gap-1.5 pb-1 font-display text-[0.72rem] font-semibold uppercase tracking-[0.13em] transition-colors duration-300 ${
+  const triggerClasses = `link-underline inline-flex h-10 items-center gap-1.5 font-display text-[0.72rem] font-semibold uppercase tracking-[0.13em] transition-colors duration-300 ${
     overHero
       ? isActive
         ? 'text-white'
@@ -100,7 +100,7 @@ export default function ServicesMegaMenu({
   return (
     <div
       ref={wrapperRef}
-      className="relative"
+      className="relative flex h-10 items-center"
       onMouseEnter={openMenu}
       onMouseLeave={scheduleClose}
       onBlur={handleBlur}

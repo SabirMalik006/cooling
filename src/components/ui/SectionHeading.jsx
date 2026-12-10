@@ -1,6 +1,6 @@
 /**
  * Editorial section heading: marker, eyebrow, masked headline lines, lead copy.
- * `lines` drives the mask reveal — one `.reveal-line` per line of type.
+ * `lines` drives the mask reveal, one `.reveal-line` per line of type.
  */
 export default function SectionHeading({
   eyebrow,

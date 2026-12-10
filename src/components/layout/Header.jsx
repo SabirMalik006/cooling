@@ -102,7 +102,7 @@ export default function Header() {
           <Link
             to="/"
             className="group flex items-center gap-3"
-            aria-label={`${siteConfig.name} — home`}
+            aria-label={`${siteConfig.name}, home`}
           >
             <span
               className={`grid h-12 w-12 shrink-0 place-items-center overflow-hidden bg-white transition ring-1 ${
@@ -111,7 +111,7 @@ export default function Header() {
             >
               <img
                 src={logo}
-                alt="ISO Mechanical — Heating & Cooling Services"
+                alt="ISO Mechanical, Heating & Cooling Services"
                 className="h-full w-full object-contain"
                 width={48}
                 height={48}
@@ -159,7 +159,7 @@ export default function Header() {
                   to={item.href}
                   data-active={isActive}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`link-underline pb-1 font-display text-[0.72rem] font-semibold uppercase tracking-[0.13em] transition-colors duration-300 ${
+                  className={`link-underline inline-flex h-10 items-center font-display text-[0.72rem] font-semibold uppercase tracking-[0.13em] transition-colors duration-300 ${
                     overHero
                       ? isActive
                         ? 'text-white'

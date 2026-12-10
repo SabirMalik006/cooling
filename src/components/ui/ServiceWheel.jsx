@@ -24,11 +24,6 @@ const TONE = {
 
 const MARKER_TRACK = 160;
 
-function getIndexForRotation(rotation, step, count) {
-  if (count < 1) return 0;
-  return ((Math.round(-rotation / step) % count) + count) % count;
-}
-
 function DialFace({ count }) {
   const steps = Array.from({ length: count }, (_, index) => index * (360 / count));
   const knurl = Array.from({ length: 72 }, (_, index) => index * 5);
@@ -203,6 +198,7 @@ export default function ServiceWheel({ services, activeIndex, onSelect, autoRota
 
   const handlePointerDown = (event) => {
     if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    if (event.target.closest('button')) return;
     dragRef.current = { active: true, lastAngle: pointerAngle(event) };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
@@ -218,12 +214,6 @@ export default function ServiceWheel({ services, activeIndex, onSelect, autoRota
     dragRef.current.lastAngle = angle;
     const rotation = rotationRef.current + delta;
     setRotation(rotation);
-
-    const nextIndex = getIndexForRotation(rotation, step, count);
-    if (nextIndex !== activeIndexRef.current) {
-      activeIndexRef.current = nextIndex;
-      onSelect(nextIndex);
-    }
   };
 
   const handlePointerEnd = () => {
@@ -316,7 +306,7 @@ export default function ServiceWheel({ services, activeIndex, onSelect, autoRota
         </ol>
       </div>
 
-      {/* upright hub — reads like the centre of a physical selector knob */}
+      {/* upright hub, reads like the centre of a physical selector knob */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 grid h-[calc(var(--wheel-size)*0.46)] w-[calc(var(--wheel-size)*0.46)] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-navy-ink/90 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12),inset_0_-20px_40px_-20px_rgba(0,0,0,0.9),0_24px_60px_-30px_rgba(0,0,0,0.95)] backdrop-blur-sm">
         <span
           aria-hidden="true"

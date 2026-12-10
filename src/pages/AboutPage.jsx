@@ -111,7 +111,7 @@ const COVERAGE_POINTS = [
   {
     icon: MapPin,
     title: 'Regional coverage',
-    body: 'Homes and light commercial spaces across Maryland, Washington, DC and Virginia — with every request confirmed against our Millersville base before it is booked.',
+    body: 'Homes and light commercial spaces across Maryland, Washington DC and Virginia, with every request confirmed against our Millersville base before it is booked.',
   },
   {
     icon: BadgeCheck,
@@ -126,7 +126,7 @@ const COVERAGE_POINTS = [
   {
     icon: Truck,
     title: 'Fast, reliable response',
-    body: 'Every request is reviewed and routed promptly, and you get a real reply with scope and next steps — not an autoresponder.',
+    body: 'Every request is reviewed and routed promptly, and you get a real reply with scope and next steps, not an autoresponder.',
   },
   {
     icon: Handshake,
@@ -135,7 +135,7 @@ const COVERAGE_POINTS = [
   },
 ];
 
-// Placeholder owner profile — swap the name, copy and credentials for the real
+// Placeholder owner profile, swap the name, copy and credentials for the real
 // details when the admin editing screen is wired up.
 const OWNER = {
   name: 'M. IQBAL MIRZA',
@@ -143,9 +143,9 @@ const OWNER = {
   years: '20+',
   yearsLabel: 'Years in the trade',
   intro:
-    'ISO Mechanical started the way most good trades do: one owner, one van, and a habit of finishing what he started. After years on installs and service calls around Anne Arundel County, he built the company around one rule — diagnose first, explain honestly, then recommend.',
+    'ISO Mechanical started the way most good trades do: one owner, one van, and a habit of finishing what he started. After years on installs and service calls around Anne Arundel County, he built the company around one rule, diagnose first, explain honestly, then recommend.',
   quote: 'A system should make sense to the person paying for it.',
-  body: 'Today he still reviews plans and walks the jobs that need a second look, working directly with homeowners and property managers across Maryland, DC and Virginia. No call centre, no script — the person who answers for the work signs off on it.',
+  body: 'Today he still reviews plans and walks the jobs that need a second look, working directly with homeowners and property managers across Maryland, DC and Virginia. No call centre, no script, the person who answers for the work signs off on it.',
   credentials: ['Licensed & insured', '20+ years in heating & cooling', 'Based in Millersville, MD'],
 };
 
@@ -153,7 +153,7 @@ const MISSION_PILLARS = [
   {
     icon: Target,
     title: 'Comfort with purpose',
-    body: 'Every recommendation starts with how the space is used, so heating and cooling work for the people inside it — not just the equipment.',
+    body: 'Every recommendation starts with how the space is used, so heating and cooling work for the people inside it, not just the equipment.',
   },
   {
     icon: Compass,
@@ -163,7 +163,7 @@ const MISSION_PILLARS = [
   {
     icon: HeartHandshake,
     title: 'Care that lasts',
-    body: 'A job is finished when the system performs and the customer understands it — with follow-through that does not end at the door.',
+    body: 'A job is finished when the system performs and the customer understands it, with follow-through that does not end at the door.',
   },
 ];
 
@@ -231,7 +231,7 @@ export default function AboutPage() {
 
             <p className="fade-up mt-6 max-w-[52ch] text-[1rem] leading-[1.75] text-white/85 sm:text-[1.04rem]">
               ISO Mechanical is a heating and cooling service based in {siteConfig.address.city},{' '}
-              {siteConfig.address.state} — planned around the way your space is actually used, for
+              {siteConfig.address.state}, planned around the way your space is actually used, for
               homes and light commercial buildings alike.
             </p>
 
@@ -254,7 +254,7 @@ export default function AboutPage() {
               <Button href="/contact-us" variant="primary">
                 {siteConfig.cta.primary.label}
               </Button>
-              <Button href="/#services" variant="light">
+              <Button href="/services" variant="light">
                 Explore Our Services
               </Button>
               {phoneHref && siteConfig.phone && (
@@ -295,7 +295,7 @@ export default function AboutPage() {
                   className="mt-1.5 h-8 w-px shrink-0 bg-iso-orange"
                 />
                 <p className="text-[0.82rem] leading-relaxed text-white/85">
-                  Work starts with the system in front of us — not with a default answer.
+                  Work starts with the system in front of us, not with a default answer.
                 </p>
               </figcaption>
             </figure>
@@ -345,7 +345,7 @@ export default function AboutPage() {
               </p>
               <p className="fade-up mt-4 max-w-[54ch] text-[0.98rem] leading-[1.8] text-iso-charcoal/70">
                 Every space behaves differently. A south-facing room, an older duct run, a building
-                with a busy schedule — the right heating and cooling solution reflects how the space
+                with a busy schedule, the right heating and cooling solution reflects how the space
                 is used, not a template. That is the standard ISO Mechanical upholds, delivering
                 reliable heating and cooling solutions from our base in {hq.city}, {hq.stateAbbr},
                 to communities across Maryland, Washington, D.C., and Virginia.
@@ -403,7 +403,7 @@ export default function AboutPage() {
                           Anchored in {hq.city}, {hq.state}
                         </p>
                         <p className="mt-1.5 text-[0.85rem] leading-relaxed text-white/85">
-                          A space that feels right in every season — without you having to think
+                          A space that feels right in every season, without you having to think
                           about the equipment that keeps it that way.
                         </p>
                       </div>
@@ -464,7 +464,7 @@ export default function AboutPage() {
             <div className="lg:col-span-5 lg:pb-1">
               <p className="fade-up max-w-[46ch] text-[0.92rem] leading-[1.7] text-white/70">
                 Residential and light commercial customers across {coverageRegions.length} regions
-                get the same heating, cooling and indoor air quality service from the same team —
+                get the same heating, cooling and indoor air quality service from the same team ,
                 planned in {hq.city} and delivered wherever the work is.
               </p>
             </div>
@@ -521,7 +521,7 @@ export default function AboutPage() {
                     Tell us the zip code, and we will confirm whether it is in our range or not.
                   </p>
                   <Button
-                    href="/contact-us"
+                    href="/service-areas#town-finder"
                     variant="primary"
                     className="mt-3 w-full justify-center rounded-full px-5 py-2.5 text-[0.68rem] tracking-[0.14em]"
                   >
@@ -761,11 +761,11 @@ export default function AboutPage() {
 
               <p className="fade-up mt-5 max-w-[54ch] text-[1rem] leading-[1.75] text-iso-charcoal/85">
                 Our mission is simple: heating and cooling work people can trust. From the first
-                conversation to the finished job — clear answers, careful workmanship, and systems
+                conversation to the finished job, clear answers, careful workmanship, and systems
                 that feel right in every season.
               </p>
               <p className="fade-up mt-3 max-w-[54ch] text-[0.95rem] leading-[1.75] text-iso-charcoal/70">
-                So we look beyond the equipment — the home, the property and the people in it — to
+                So we look beyond the equipment, the home, the property and the people in it, to
                 build solutions that are practical, honest and made to last.
               </p>
 

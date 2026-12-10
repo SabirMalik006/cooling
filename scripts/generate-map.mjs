@@ -77,7 +77,7 @@ const markers = [
   { id: 'millersville', label: 'Millersville', lat: 39.0534, lon: -76.5275, primary: true },
   { id: 'baltimore', label: 'Baltimore', lat: 39.2904, lon: -76.6122 },
   { id: 'annapolis', label: 'Annapolis', lat: 38.9784, lon: -76.4922 },
-  { id: 'washington', label: 'Washington, DC', lat: 38.9072, lon: -77.0369 },
+  { id: 'washington', label: 'Washington DC', lat: 38.9072, lon: -77.0369 },
 ];
 
 const out = `/**

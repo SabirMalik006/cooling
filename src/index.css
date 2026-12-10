@@ -73,6 +73,10 @@
   }
 }
 
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
 @layer components {
   .town-search-input::-webkit-search-cancel-button {
     display: none;
@@ -274,34 +278,8 @@
 }
 
 .partner-logos-section__heading {
-  margin: 0 auto 1.1rem;
-  max-width: 42rem;
-  text-align: center;
-}
-
-.partner-logos-section__eyebrow {
-  color: #e56d35;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.partner-logos-section__heading h2 {
-  margin: 0.45rem 0 0;
-  color: #172b49;
-  font-family: var(--font-display, inherit);
-  font-size: clamp(1.65rem, 3vw, 2.4rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.1;
-}
-
-.partner-logos-section__heading p {
-  margin: 0.55rem 0 0;
-  color: #697487;
-  font-size: 0.92rem;
-  line-height: 1.65;
+  margin: 0 auto 1.75rem;
+  max-width: 48rem;
 }
 
 .partner-logos-section__rows {
@@ -345,7 +323,7 @@
   box-sizing: border-box;
   display: flex;
   width: clamp(10.25rem, 16vw, 12.5rem);
-  height: 6rem;
+  height: 6.5rem;
   flex: 0 0 auto;
   flex-direction: column;
   align-items: center;
@@ -388,74 +366,30 @@
   line-height: 1.35;
 }
 
-.partner-logo__bbb-mark,
-.partner-logo__elite-mark,
-.partner-logo__nate-mark,
-.partner-logo__angi-mark,
-.partner-logo__mitsubishi-mark,
-.partner-logo__bryant-mark,
-.partner-logo__goodman-mark,
-.partner-logo__rheem-mark,
-.partner-logo__carrier-mark,
-.partner-logo__trane-mark,
-.partner-logo__weil-mark,
-.partner-logo__aosmith-mark,
-.partner-logo__york-mark,
-.partner-logo__daikin-mark {
-  display: grid;
+.partner-logo__image {
+  display: block;
+  width: 9rem;
+  max-width: 100%;
+  height: 3.1rem;
   flex: 0 0 auto;
-  place-items: center;
-}
-
-.partner-logo__bbb-mark {
-  width: 2.5rem;
-  height: 2.2rem;
   border-radius: 0.15rem;
-  background: #08789b;
-  color: #fff;
-  font-size: 0.76rem;
-  font-weight: 900;
+  object-fit: contain;
+  object-position: center;
 }
 
-.partner-logo__elite-mark {
-  width: 3.15rem;
-  height: 3.2rem;
-  clip-path: polygon(50% 0, 100% 11%, 91% 76%, 50% 100%, 9% 76%, 0 11%);
-  background: linear-gradient(#243447 0 40%, #ee8b35 40% 72%, #f5f1e9 72%);
-  color: #fff;
-  font-size: 0.48rem;
-  font-weight: 800;
-  line-height: 1.15;
-  text-align: center;
+.partner-logo__image--crop {
+  object-fit: cover;
 }
-
-.partner-logo__elite-mark b { color: #fff; font-size: 0.53rem; }
-.partner-logo__nate-mark { width: 3.25rem; height: 3.25rem; border: 0.35rem solid #d6aa38; border-radius: 50%; background: #34317b; color: #fff; font-size: 0.85rem; font-weight: 900; }
-.partner-logo__angi-mark { width: 2.65rem; height: 2.65rem; border: 2px solid #d7464e; color: #d7464e; font-size: 2rem; font-weight: 900; line-height: 1; }
-.partner-logo__angi-mark b { font-size: 0.72rem; }
-.partner-logo__mitsubishi-mark { width: 2.55rem; height: 2.25rem; position: relative; }
-.partner-logo__mitsubishi-mark i { position: absolute; display: block; width: 0.62rem; height: 1.45rem; background: #e11e2d; }
-.partner-logo__mitsubishi-mark i:nth-child(1) { top: 0; left: calc(50% - 0.31rem); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.partner-logo__mitsubishi-mark i:nth-child(2) { left: 0.28rem; bottom: 0; transform: rotate(60deg); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.partner-logo__mitsubishi-mark i:nth-child(3) { right: 0.28rem; bottom: 0; transform: rotate(-60deg); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.partner-logo__bryant-mark { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 50%; background: #c93842; color: #fff; font-family: Georgia, serif; font-size: 1.35rem; font-weight: 800; font-style: italic; }
-.partner-logo__goodman-mark { width: 2.55rem; height: 2rem; border: 0.18rem solid #c93542; border-radius: 0.35rem; background: #fff; color: #c93542; font-size: 1.15rem; font-weight: 900; }
-.partner-logo__rheem-mark { width: 2.5rem; height: 2.5rem; border: 0.2rem solid #d9484b; border-radius: 50%; color: #d9484b; font-family: Georgia, serif; font-size: 1.7rem; font-weight: 700; }
-.partner-logo__carrier-mark { width: 2.5rem; height: 2.5rem; border: 2px solid #3574b8; border-radius: 50%; color: #3574b8; font-family: Georgia, serif; font-size: 1.5rem; font-style: italic; font-weight: 700; }
-.partner-logo__trane-mark { color: #d74343; font-size: 1.8rem; font-weight: 900; font-style: italic; letter-spacing: -0.1em; transform: rotate(90deg); }
-.partner-logo__weil-mark { width: 2.3rem; height: 2.1rem; border: 2px solid #326694; color: #326694; font-size: 1.1rem; font-weight: 900; }
-.partner-logo__aosmith-mark { width: 2.15rem; height: 2.15rem; border-radius: 50%; background: #278064; color: white; font-size: 0.83rem; font-weight: 900; }
-.partner-logo__york-mark { width: 2.4rem; height: 2.4rem; clip-path: polygon(50% 0, 100% 20%, 90% 82%, 50% 100%, 10% 82%, 0 20%); background: #315f95; color: #fff; font-size: 1.2rem; font-weight: 900; }
-.partner-logo__daikin-mark { color: #1383bd; font-size: 2.55rem; font-weight: 900; font-style: italic; transform: skew(-14deg); }
 
 @keyframes partner-logos-scroll {
-  to { transform: translateX(-50%); }
+  to { transform: translateX(-25%); }
 }
 
 @media (max-width: 640px) {
   .partner-logos-section { padding: 2.5rem 0 2.2rem; }
   .partner-logos-section__heading { padding: 0 1.1rem; }
-  .partner-logo { width: 9.5rem; height: 5.6rem; padding: 0.4rem; }
+  .partner-logo { width: 9.5rem; height: 6rem; padding: 0.4rem; }
+  .partner-logo__image { height: 2.8rem; }
   .partner-marquee__group { gap: 0.6rem; padding-right: 0.6rem; }
 }
 
@@ -658,6 +592,27 @@
   scrollbar-width: none;
 }
 
+.service-confirmation-dialog {
+  max-height: calc(100dvh - 2rem);
+}
+
+.service-confirmation-dialog::backdrop {
+  background: rgba(10, 23, 48, 0.72);
+  backdrop-filter: blur(7px);
+  animation: service-confirmation-backdrop-in 220ms ease-out both;
+}
+
+@keyframes service-confirmation-backdrop-in {
+  from {
+    background-color: rgba(10, 23, 48, 0);
+    backdrop-filter: blur(0);
+  }
+  to {
+    background-color: rgba(10, 23, 48, 0.72);
+    backdrop-filter: blur(7px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -697,4 +652,36 @@
     animation: none;
     opacity: 0.5;
   }
+
+  .service-confirmation-dialog::backdrop {
+    animation: none;
+  }
+}
+
+.coverage-map .leaflet-control-attribution {
+  border-radius: 4px 0 0;
+  background: rgba(255, 255, 255, 0.82);
+  color: #414141;
+  font-size: 9px;
+}
+
+.coverage-map .leaflet-control-attribution a {
+  color: #142c56;
+}
+
+.coverage-map-tooltip {
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 9999px !important;
+  background: rgba(12, 28, 58, 0.92) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  color: #fff !important;
+  padding: 4px 8px !important;
+  font: 600 0.52rem/1.2 'DM Sans', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.coverage-map-tooltip::before {
+  display: none;
 }

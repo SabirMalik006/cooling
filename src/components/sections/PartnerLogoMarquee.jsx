@@ -1,47 +1,35 @@
+import { useRef } from 'react';
+import useReveals from '../../animations/useReveals';
+import useReducedMotion from '../../hooks/useReducedMotion';
+
 export const credentials = [
-  { name: 'BBB Accredited Business', kind: 'bbb' },
-  { name: 'Elite Service - HomeAdvisor', kind: 'elite' },
-  { name: 'NATE Certified', kind: 'nate' },
-  { name: 'Angi Super Service Award 2025', kind: 'angi' },
-  { name: 'Mitsubishi Electric', kind: 'mitsubishi' },
-  { name: 'Bryant Factory Authorized Dealer', kind: 'bryant' },
+  { name: 'BBB Accredited Business', kind: 'bbb', logo: '/WhatsApp%20Image%202026-12-09%20at%206.03.41%20PM.jpeg' },
+  { name: 'Elite Service - HomeAdvisor', kind: 'elite', logo: '/WhatsApp%20Image%202026-12-09%20at%206.04.35%20PM.jpeg' },
+  { name: 'NATE Certified', kind: 'nate', logo: '/WhatsApp%20Image%202026-12-09%20at%205.56.58%20PM.jpeg' },
+  { name: 'Mitsubishi Electric', kind: 'mitsubishi', logo: '/WhatsApp%20Image%202026-12-09%20at%206.00.59%20PM.jpeg' },
 ];
 
 export const equipmentBrands = [
-  { name: 'Goodman', kind: 'goodman' },
-  { name: 'Rheem', kind: 'rheem' },
-  { name: 'Carrier', kind: 'carrier' },
-  { name: 'Trane', kind: 'trane' },
-  { name: 'Weil-McLain', kind: 'weil' },
-  { name: 'A. O. Smith', kind: 'aosmith' },
-  { name: 'York', kind: 'york' },
-  { name: 'Mitsubishi Electric', kind: 'mitsubishi' },
-  { name: 'Daikin AC', kind: 'daikin' },
+  { name: 'Goodman', kind: 'goodman', logo: '/goodman-logo.png' },
+  { name: 'Rheem', kind: 'rheem', logo: '/WhatsApp%20Image%202026-12-09%20at%206.05.42%20PM.jpeg' },
+  { name: 'Carrier', kind: 'carrier', logo: '/WhatsApp%20Image%202026-12-09%20at%206.00.24%20PM.jpeg' },
+  { name: 'Trane', kind: 'trane', logo: '/WhatsApp%20Image%202026-12-09%20at%206.06.10%20PM.jpeg' },
+  { name: 'Weil-McLain', kind: 'weil', logo: '/WhatsApp%20Image%202026-12-09%20at%206.06.29%20PM.jpeg' },
+  { name: 'A. O. Smith', kind: 'aosmith', logo: '/WhatsApp%20Image%202026-12-09%20at%206.07.35%20PM.jpeg', crop: true },
+  { name: 'Mitsubishi Electric', kind: 'mitsubishi', logo: '/WhatsApp%20Image%202026-12-09%20at%206.00.59%20PM.jpeg' },
+  { name: 'Daikin AC', kind: 'daikin', logo: '/daikin-logo.png' },
 ];
 
-function LogoMark({ kind }) {
-  if (kind === 'bbb') return <span className="partner-logo__bbb-mark">BBB</span>;
-  if (kind === 'elite') return <span className="partner-logo__elite-mark">ELITE<br /><b>SERVICE</b></span>;
-  if (kind === 'nate') return <span className="partner-logo__nate-mark">NATE</span>;
-  if (kind === 'angi') return <span className="partner-logo__angi-mark">A</span>;
-  if (kind === 'mitsubishi') return <span className="partner-logo__mitsubishi-mark" aria-hidden="true"><i /><i /><i /></span>;
-  if (kind === 'bryant') return <span className="partner-logo__bryant-mark">B</span>;
-  if (kind === 'goodman') return <span className="partner-logo__goodman-mark">G</span>;
-  if (kind === 'rheem') return <span className="partner-logo__rheem-mark">R</span>;
-  if (kind === 'carrier') return <span className="partner-logo__carrier-mark">C</span>;
-  if (kind === 'trane') return <span className="partner-logo__trane-mark">///</span>;
-  if (kind === 'weil') return <span className="partner-logo__weil-mark">W</span>;
-  if (kind === 'aosmith') return <span className="partner-logo__aosmith-mark">AO</span>;
-  if (kind === 'york') return <span className="partner-logo__york-mark">Y</span>;
-  if (kind === 'daikin') return <span className="partner-logo__daikin-mark">D</span>;
-  return null;
-}
-
 function PartnerLogo({ item }) {
-
   return (
-    <div className={`partner-logo partner-logo--${item.kind}`} aria-label={item.name}>
-      <LogoMark kind={item.kind} />
+    <div className={`partner-logo partner-logo--${item.kind}`}>
+      <img
+        className={`partner-logo__image${item.crop ? ' partner-logo__image--crop' : ''}`}
+        src={item.logo}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
       <span className="partner-logo__copy">
         <strong>{item.name}</strong>
       </span>
@@ -53,8 +41,8 @@ function LogoRow({ items, label, reverse = false }) {
   return (
     <div className={`partner-marquee${reverse ? ' partner-marquee--reverse' : ''}`} role="group" aria-label={label}>
       <div className="partner-marquee__track">
-        {[0, 1].map((copy) => (
-          <div className="partner-marquee__group" key={copy} aria-hidden={copy === 1 || undefined}>
+        {Array.from({ length: 4 }, (_, copy) => copy).map((copy) => (
+          <div className="partner-marquee__group" key={copy} aria-hidden={copy > 0 || undefined}>
             {items.map((item, index) => <PartnerLogo item={item} key={`${copy}-${item.kind}-${index}`} />)}
           </div>
         ))}
@@ -64,13 +52,25 @@ function LogoRow({ items, label, reverse = false }) {
 }
 
 export default function PartnerLogoMarquee() {
+  const rootRef = useRef(null);
+  const reduced = useReducedMotion();
+  useReveals(rootRef, { reduced, start: 'top 85%' });
+
   return (
-    <section className="partner-logos-section" aria-labelledby="partner-logos-title">
+    <section ref={rootRef} className="partner-logos-section" aria-labelledby="partner-logos-title">
       <div className="shell">
         <div className="partner-logos-section__heading">
-          <span className="partner-logos-section__eyebrow">Brands &amp; credentials</span>
-          <h2 id="partner-logos-title">Systems and names you know.</h2>
-          <p>We work with all major HVAC brands. Ask us about the system you already own.</p>
+          <div className="mx-auto flex max-w-md flex-col items-center justify-center gap-4 text-center">
+            <div className="rounded-lg border border-border bg-card px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              Partners
+            </div>
+            <h2 id="partner-logos-title" className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              Our Partners
+            </h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              We work with all major HVAC brands. Ask us about the system you already own.
+            </p>
+          </div>
         </div>
       </div>
       <div className="partner-logos-section__rows">

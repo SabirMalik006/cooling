@@ -6,7 +6,6 @@ import useReducedMotion from '../../hooks/useReducedMotion';
 import { siteConfig } from '../../data/siteConfig';
 import { hq, coverageLead, coverageNote, coverageRegions } from '../../data/serviceAreas';
 import { mapMeta, mapPaths } from '../../data/marylandMap';
-import SectionHeading from '../ui/SectionHeading';
 import Button from '../ui/Button';
 
 const CONTEXT_STATES = [
@@ -19,7 +18,7 @@ const CONTEXT_STATES = [
 
 const SERVICE_REGIONS = [
   { key: 'maryland', label: 'Maryland', color: '#F45A0A', fillOpacity: 0.18 },
-  { key: 'districtOfColumbia', label: 'Washington, DC', color: '#142C56', fillOpacity: 0.55 },
+  { key: 'districtOfColumbia', label: 'Washington DC', color: '#142C56', fillOpacity: 0.55 },
   { key: 'virginia', label: 'Virginia', color: '#0785D6', fillOpacity: 0.18 },
 ];
 
@@ -102,18 +101,16 @@ export default function ServiceAreasSection() {
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-navy/10" />
 
       <div className="shell relative">
-        <SectionHeading
-          as="h2"
-          align="center"
-          id="areas-heading"
-          className="mx-auto max-w-3xl"
-          eyebrow="Service Areas"
-          eyebrowClassName="rounded-full border border-navy/10 bg-white px-4 py-2 shadow-sm"
-          showMarker={false}
-          eyebrowTextClassName="text-[0.82rem] font-bold tracking-[0.16em] text-navy"
-          lines={['Rooted in Millersville,', 'Ready for Maryland.']}
-          lead={coverageNote}
-        />
+        <div className="mx-auto flex max-w-md flex-col items-center justify-center gap-4 text-center">
+          <div className="rounded-lg border border-border bg-card px-4 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            Service Areas
+          </div>
+          <h2 id="areas-heading" className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <span className="block">Rooted in Millersville,</span>
+            <span className="block">Ready for Maryland.</span>
+          </h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">{coverageNote}</p>
+        </div>
 
         <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-stretch lg:gap-8 xl:gap-10">
           <div className="lg:col-span-5">
@@ -160,8 +157,8 @@ export default function ServiceAreasSection() {
                 </div>
 
                 <div className="mt-auto pt-6">
-                  <Button href="/contact-us" variant="primary">
-                    Schedule your service
+                  <Button href="/service-areas#town-finder" variant="primary">
+                    Check my area
                   </Button>
                 </div>
               </div>
@@ -187,7 +184,7 @@ export default function ServiceAreasSection() {
                 <svg
                   viewBox={`0 0 ${mapMeta.viewWidth} ${mapMeta.viewHeight}`}
                   role="img"
-                  aria-label={`Map highlighting Maryland, Washington, DC, and Virginia service regions near ${hq.city}`}
+                  aria-label={`Map highlighting Maryland, Washington DC, and Virginia service regions near ${hq.city}`}
                   className="mx-auto h-auto w-full max-h-[22rem] sm:max-h-[26rem] lg:max-h-[24rem] xl:max-h-[27rem]"
                   preserveAspectRatio="xMidYMid meet"
                 >
