@@ -1,6 +1,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from './avatar';
 import { InfiniteSlider } from './InfiniteSlider';
 import { cn } from '../../lib/utils';
+import { useEffect, useRef, useState } from 'react';
 
 export const testimonials = [
   {
@@ -73,6 +74,79 @@ const secondColumn = testimonials.slice(3, 6);
 const thirdColumn = testimonials.slice(6, 9);
 
 export function TestimonialsSection() {
+  const mobileTrackRef = useRef(null);
+  const resumeTimerRef = useRef(null);
+  const [activeMobileIndex, setActiveMobileIndex] = useState(0);
+
+  useEffect(() => {
+    const track = mobileTrackRef.current;
+    if (!track || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    let paused = false;
+    const interval = window.setInterval(() => {
+      if (paused) return;
+      setActiveMobileIndex((current) => {
+        const next = (current + 1) % testimonials.length;
+        const cards = track.querySelectorAll('[data-mobile-testimonial]');
+        cards[next]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        return next;
+      });
+    }, 4200);
+
+    const pause = () => {
+      paused = true;
+      window.clearTimeout(resumeTimerRef.current);
+      resumeTimerRef.current = window.setTimeout(() => {
+        paused = false;
+      }, 6500);
+    };
+
+    track.addEventListener('pointerdown', pause);
+    track.addEventListener('wheel', pause, { passive: true });
+
+    return () => {
+      window.clearInterval(interval);
+      window.clearTimeout(resumeTimerRef.current);
+      track.removeEventListener('pointerdown', pause);
+      track.removeEventListener('wheel', pause);
+    };
+  }, []);
+
+  useEffect(() => {
+    const track = mobileTrackRef.current;
+    if (!track) return undefined;
+
+    const updateActiveIndex = () => {
+      const cards = [...track.querySelectorAll('[data-mobile-testimonial]')];
+      if (!cards.length) return;
+      const trackCenter = track.scrollLeft + track.clientWidth / 2;
+      let closestIndex = 0;
+      let closestDistance = Number.POSITIVE_INFINITY;
+
+      cards.forEach((card, index) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const distance = Math.abs(cardCenter - trackCenter);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIndex = index;
+        }
+      });
+      setActiveMobileIndex(closestIndex);
+    };
+
+    track.addEventListener('scroll', updateActiveIndex, { passive: true });
+    return () => track.removeEventListener('scroll', updateActiveIndex);
+  }, []);
+
+  const moveMobileTrack = (nextIndex) => {
+    const track = mobileTrackRef.current;
+    if (!track) return;
+    const cards = track.querySelectorAll('[data-mobile-testimonial]');
+    const safeIndex = (nextIndex + testimonials.length) % testimonials.length;
+    cards[safeIndex]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    setActiveMobileIndex(safeIndex);
+  };
+
   return (
     <section id="reviews" className="relative bg-background py-12 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
@@ -89,17 +163,51 @@ export function TestimonialsSection() {
         </div>
 
         <div
+          ref={mobileTrackRef}
           className="testimonials-mobile-track no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-5 md:hidden"
           role="region"
           aria-label="Homeowner testimonials, swipe to view more"
         >
-          {testimonials.map((testimonial) => (
+          {testimonials.map((testimonial, index) => (
             <TestimonialsCard
               key={`mobile-${testimonial.name}`}
               testimonial={testimonial}
-              className="w-[min(84vw,360px)] max-w-none shrink-0 snap-center"
+              data-mobile-testimonial
+              data-mobile-index={index}
+              className="testimonial-mobile-card w-[min(84vw,360px)] max-w-none shrink-0 snap-center"
             />
           ))}
+        </div>
+
+        <div className="mt-2 flex items-center justify-between md:hidden" aria-label="Testimonial controls">
+          <button
+            type="button"
+            className="testimonial-control"
+            onClick={() => moveMobileTrack(activeMobileIndex - 1)}
+            aria-label="Previous testimonial"
+          >
+            <span aria-hidden="true">&larr;</span>
+          </button>
+          <div className="flex items-center gap-1.5" aria-label="Choose testimonial">
+            {testimonials.map((testimonial, index) => (
+              <button
+                key={`dot-${testimonial.name}`}
+                type="button"
+                className={cn('testimonial-dot', activeMobileIndex === index && 'testimonial-dot--active')}
+                onClick={() => moveMobileTrack(index)}
+                aria-label={`Show testimonial ${index + 1}`}
+                aria-current={activeMobileIndex === index ? 'true' : undefined}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            className="testimonial-control"
+            onClick={() => moveMobileTrack(activeMobileIndex + 1)}
+            aria-label="Next testimonial"
+          >
+            <span aria-hidden="true">&rarr;</span>
+          </button>
         </div>
 
         <div
